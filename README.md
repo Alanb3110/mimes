@@ -4,6 +4,8 @@
 
 Ouvre `index.html` dans un navigateur. Tire une carte, puis cache-la pour faire deviner le mime. Le chrono facultatif masque aussi la carte. Touche **Suivante** et passe le téléphone. Le prochain joueur touche **Voir ma carte**.
 
+Touche le menu des thèmes, coche un ou plusieurs thèmes et valide. Le total indiqué tient compte du filtre 7 ans. Avec plusieurs thèmes, le jeu mélange toutes leurs catégories et chaque carte a la même probabilité d’être tirée. Avec un seul thème, tu peux choisir une catégorie. Le navigateur mémorise les thèmes sélectionnés.
+
 Sur une carte spéciale, **Trouvé** donne un gage au mime et **Pas trouvé** donne un gage au groupe. Cacher le gage masque aussi la réponse.
 
 Les cartes à gage arrivent tous les 4 à 6 tirages. Par défaut, une étoile les signale. Dans les réglages, active **Gages surprises** pour découvrir après chaque résultat s’il y a un gage. Le changement s’applique au prochain tirage. **Passer** saute le tour sans attribuer de gage.
@@ -39,5 +41,6 @@ Pour les contrôles de mise en page, ouvrir [le banc d’essai](https://alanb311
 - [x] V1.1 — Passage du téléphone, réglages mémorisés, chronomètre et suivi des tirages.
 - [x] V1.2 — Gages surprises facultatifs, nouveaux thèmes et sélection 7 ans élargie.
 - [x] V1.3 — **Refonte esthétique**. Illustrations originales, cartes par thème, commandes adaptées à chaque tour et mise en page paysage.
+- [x] V1.4 — Sélection de plusieurs thèmes, compteur de cartes et mémorisation du mélange.
 - [ ] Ajouter le jeu hors connexion et le maintien de l’écran allumé, avec vibrations facultatives si disponibles.
 - [ ] V2.0 — Proposer des équipes, des manches et des points en option, tout en conservant le jeu immédiat.

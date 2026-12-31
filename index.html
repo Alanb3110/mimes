@@ -57,13 +57,40 @@ h1 em{color:var(--hot);font-weight:normal}
 .selectors{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);gap:10px}
 .select-wrap{position:relative;min-width:0}
 .select-wrap:after{content:'';position:absolute;right:15px;top:calc(50% - 6px);width:7px;height:7px;border:solid var(--lav);border-width:0 2px 2px 0;transform:rotate(45deg);pointer-events:none}
-select{appearance:none;-webkit-appearance:none;background:var(--panel);border:1px solid var(--line);border-radius:15px;width:100%;height:50px;padding:0 34px 0 15px;font-size:15px;text-overflow:ellipsis}
+select,.theme-trigger{appearance:none;-webkit-appearance:none;background:var(--panel);border:1px solid var(--line);border-radius:15px;width:100%;height:50px;padding:0 34px 0 15px;font-size:15px;text-overflow:ellipsis}
 .category select{color:#eadffc}
+.theme-trigger{overflow:hidden;white-space:nowrap;text-align:left}
+#short-theme{display:none}
+.selectors.mixed{grid-template-columns:minmax(0,1fr)}
+.theme-list{display:grid;gap:8px;padding:16px 18px 0}
+.theme-list label{
+ display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:10px;align-items:center;
+ padding:12px;min-height:56px;border:1px solid var(--line);border-radius:15px;
+ background:#322840;cursor:pointer;font-size:15px;font-weight:650
+}
+.theme-list label:has(:checked){background:#49354a;border-color:var(--hot)}
+.theme-list span{font-size:21px}
+.theme-list small{font-weight:550;color:var(--secondary);font-variant-numeric:tabular-nums}
+.theme-list input{width:22px;height:22px;margin:0}
+.picker-footer{padding:14px 18px 18px;text-align:center}
+#picker-info{font-size:13px;color:var(--secondary);margin-bottom:12px}
+#apply-themes{width:100%;border-radius:15px;min-height:49px;color:var(--ink);background:var(--hot);font-weight:800}
+@media(max-width:370px),(max-height:490px){
+ .theme-list{gap:6px;padding:10px 10px 0}
+ .theme-list label{font-size:13px;gap:6px;min-height:46px;padding:8px}
+ .picker-footer{padding:10px}
+ #theme-picker .sheet-head{padding:6px 12px}
+ #theme-picker h2{font-size:24px}
+}
+@media(min-width:500px) and (max-height:490px){
+ .theme-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #theme-picker{width:min(650px,95vw)}
+}
 .short-label{display:none}
 .selectors .select-wrap{container-type:inline-size}
-@container (max-width:202px){
- .selectors .select-wrap:not(.category)>select{color:transparent}
- .selectors .select-wrap:not(.category)>.short-label{display:block}
+@container (max-width:232px){
+ #theme-label{display:none}
+ #theme #short-theme{display:inline}
 }
 @container (max-width:146px){
  .selectors .category>select{color:transparent}
@@ -166,7 +193,7 @@ select{appearance:none;-webkit-appearance:none;background:var(--panel);border:1p
 .reset-game{min-height:48px;width:100%}
 @media(max-width:440px){
  .selectors,.actions,.outcomes{gap:7px}
- select{font-size:13px;padding:0 24px 0 9px}.select-wrap:after{right:11px}
+ select,.theme-trigger{font-size:13px;padding:0 24px 0 9px}.select-wrap:after{right:11px}
  .timer-detail{display:none}.timerbar{gap:6px}.timer-copy{font-size:11px}
  .card{padding:19px 20px}.tag,.recipient{font-size:10px}.card-bottom{font-size:11px}
  .special-badge{padding:4px 7px;letter-spacing:0}
@@ -176,7 +203,7 @@ select{appearance:none;-webkit-appearance:none;background:var(--panel);border:1p
  .app{padding-inline:10px}.brand-mark{width:34px}.timer-copy span{display:none}
  .actions button,.outcome{font-size:14px}.timer-start{font-size:13px;padding-inline:9px}
  .privacy:before,.draw:not(.first):before{display:none}
- select{font-size:12px}.card{padding:16px}.card-bottom{font-size:10px}
+ select,.theme-trigger{font-size:12px}.card{padding:16px}.card-bottom{font-size:10px}
  .setting-row{gap:6px}.sheet-body{padding:12px}
 }
 @media(max-height:700px){
@@ -185,7 +212,7 @@ select{appearance:none;-webkit-appearance:none;background:var(--panel);border:1p
  .controls{gap:7px}.actions button,.reveal{min-height:49px}.actions .first{min-height:54px}
  .card{padding-block:15px;margin-top:0}.card-body{gap:10px}
  .art{width:min(47%,23dvh)}.prompt{font-size:31px}.hint{font-size:13px}
- select{height:44px}.control-note{font-size:11px}.outcome{min-height:43px}
+ select,.theme-trigger{height:44px}.control-note{font-size:11px}.outcome{min-height:43px}
 }
 @media(max-height:580px){
  .app{--gap:7px}.card-body{padding-block:5px;gap:7px}.controls{gap:5px}.hint{font-size:12px}
@@ -199,7 +226,7 @@ select{appearance:none;-webkit-appearance:none;background:var(--panel);border:1p
  .controls{grid-column:2;grid-row:2;align-content:center;gap:10px}
  .timer-copy{display:none}.timer-start{flex:1}.actions button,.outcome{font-size:14px}
  .card.handoff .art{display:none}.brand-mark{height:36px;width:36px}h1{font-size:25px}
- .play-info{flex-wrap:wrap;font-size:12px}.select-wrap select{font-size:12px;padding-inline:7px 20px}
+ .play-info{flex-wrap:wrap;font-size:12px}.select-wrap select,.theme-trigger{font-size:12px;padding-inline:7px 20px}
  .select-wrap:after{right:9px}.card{padding-inline:16px}.draw.first{font-size:18px}
  .privacy:before,.draw:not(.first):before{display:none}
 }
@@ -302,7 +329,7 @@ select{appearance:none;-webkit-appearance:none;background:var(--panel);border:1p
  <rect x="5" y="7" width="28" height="35" rx="6" transform="rotate(-14 19 24)" fill="#bea2ff"/>
  <g transform="rotate(10 29 24)"><rect x="15" y="5" width="28" height="37" rx="6" fill="#ff9568"/><path d="M24 17v3m10-3v3m-12 5q7 12 14 0" fill="none" stroke-width="3" stroke-linecap="round"/></g>
 </svg><h1>Mime <em>à la carte</em></h1></div><button class="icon-button" id="open-settings" aria-label="Réglages et règles" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="3" fill="#282230"/><circle cx="15" cy="17" r="3" fill="#282230"/></svg></button></header>
-<div class="selectors"><div class="select-wrap"><label class="sr-only" for="theme">Thème</label><select id="theme"><option value="expressions">💬 Expressions absurdes</option><option value="halloween">🎃 Halloween</option><option value="animals">🐧 Animaux décalés</option><option value="daily">🙃 Petites galères</option></select><span class="short-label" id="short-theme" aria-hidden="true"></span></div><div class="select-wrap category"><label class="sr-only" for="category">Catégorie</label><select id="category"><option value="all">Tout mélanger</option><option value="easy">Classiques</option><option value="scene">Bien imagées</option><option value="crazy">Grivoises</option></select><span class="short-label" id="short-category" aria-hidden="true"></span></div></div>
+<div class="selectors" id="selectors"><div class="select-wrap"><button id="theme" class="theme-trigger" aria-haspopup="dialog" aria-controls="theme-picker"><span id="theme-label"></span><span id="short-theme" aria-hidden="true"></span></button></div><div class="select-wrap category" id="category-wrap"><label class="sr-only" for="category">Catégorie</label><select id="category"><option value="all">Tout mélanger</option><option value="easy">Classiques</option><option value="scene">Bien imagées</option><option value="crazy">Grivoises</option></select><span class="short-label" id="short-category" aria-hidden="true"></span></div></div>
 <section class="card" id="card" aria-label="Carte de jeu" aria-live="polite" aria-atomic="true">
 <div class="card-top"><span class="tag" id="tag">À toi de jouer</span><span class="special-badge" id="special-badge" hidden>✦ Carte à gage</span></div>
 <div class="card-body" id="card-body"><svg class="art" viewBox="0 0 268 184" aria-hidden="true"><use href="#flourish"/><use id="icon" href="#pair"/></svg><p class="recipient" id="recipient" hidden></p><h2 class="prompt" id="prompt">Prêt à mimer ?</h2><p class="hint" id="hint">Tire une carte et fais-la deviner sans prononcer un mot.</p><button class="reveal" id="reveal" hidden>Voir ma carte</button></div>
@@ -316,6 +343,16 @@ select{appearance:none;-webkit-appearance:none;background:var(--panel);border:1p
 <p class="control-note" id="control-note">500 cartes · 4 thèmes</p>
 </div>
 </main>
+<dialog class="settings" id="theme-picker" aria-labelledby="picker-title">
+ <div class="sheet-head"><h2 id="picker-title">Choisis tes thèmes</h2><button class="icon-button" id="cancel-themes" aria-label="Annuler">✕</button></div>
+ <div class="theme-list">
+  <label><span aria-hidden="true">💬</span>Expressions absurdes<small id="count-expressions"></small><input type="checkbox" id="pick-expressions"></label>
+  <label><span aria-hidden="true">🎃</span>Halloween<small id="count-halloween"></small><input type="checkbox" id="pick-halloween"></label>
+  <label><span aria-hidden="true">🐧</span>Animaux décalés<small id="count-animals"></small><input type="checkbox" id="pick-animals"></label>
+  <label><span aria-hidden="true">🙃</span>Petites galères<small id="count-daily"></small><input type="checkbox" id="pick-daily"></label>
+ </div>
+ <div class="picker-footer"><p id="picker-info" role="status"></p><button id="apply-themes">Valider</button></div>
+</dialog>
 <dialog class="settings" id="settings" aria-labelledby="settings-title"><div class="sheet-head"><h2 id="settings-title">Le jeu, à votre façon</h2><button class="icon-button" id="close-settings" aria-label="Fermer les réglages">✕</button></div><div class="sheet-body">
 <p class="theme-note" id="theme-note"></p>
 <div class="setting-row"><div><label for="duration">Durée d’un mime</label><p>Le chrono démarre quand tu le décides.</p></div><div class="select-wrap"><select id="duration"><option value="0">Sans chrono</option><option value="30">30 secondes</option><option value="60" selected>60 secondes</option><option value="90">90 secondes</option><option value="120">120 secondes</option></select></div></div>
@@ -970,13 +1007,15 @@ const cards = Object.entries(themes).flatMap(([theme, data]) =>
   group.cards.map(card => ({...card, theme, level}))));
 const $ = id => document.getElementById(id);
 const preferencesKey = 'mimes.preferences.v1';
-let theme='expressions', level='all', kidsOnly=false;
+const themeKeys=Object.keys(themes);
+const themeIcons={expressions:'💬',halloween:'🎃',animals:'🐧',daily:'🙃'};
+let selectedThemes=['expressions'], level='all', kidsOnly=false;
 let current=null, hidden=false, handoff=false;
 let surpriseTurn=false, isSpecial=false, outcome=null, currentDare=null, dareBag=[], untilSpecial=nextSpecial();
 let remainingMs=0, deadline=0, interval=null, timerState='ready';
 let fitRequest=null;
 const played = new Set();
-const lastByTheme = new Map();
+let lastCardId=null;
 
 function storageWarning(){
  $('storage-note').textContent='Stockage indisponible. Vérifie le filtre 7 ans à chaque ouverture.';
@@ -987,10 +1026,12 @@ function restorePreferences(){
   prefs = JSON.parse(localStorage.getItem(preferencesKey)) || {};
  } catch { storageWarning(); }
  const valid = (id,value) => Array.from($(id).options).some(option => option.value === value);
- theme = valid('theme',prefs.theme) ? prefs.theme : 'expressions';
+ // Les versions précédentes mémorisaient un seul thème.
+ const saved=Array.isArray(prefs.themes)?prefs.themes:[prefs.theme];
+ const known=themeKeys.filter(key=>saved.includes(key));
+ if(known.length)selectedThemes=known;
  level = valid('category',prefs.level) ? prefs.level : 'all';
  kidsOnly = prefs.kidsOnly === true;
- $('theme').value = theme;
  $('kids-only').checked = kidsOnly;
  $('specials').checked = prefs.specials !== false;
  $('surprise').checked = prefs.surprise === true;
@@ -1000,7 +1041,7 @@ function restorePreferences(){
 function savePreferences(){
  try {
   localStorage.setItem(preferencesKey, JSON.stringify({
-   theme, level, kidsOnly, specials:$('specials').checked, surprise:$('surprise').checked, duration:$('duration').value
+   themes:selectedThemes, level, kidsOnly, specials:$('specials').checked, surprise:$('surprise').checked, duration:$('duration').value
   }));
  } catch { storageWarning(); }
 }
@@ -1008,7 +1049,9 @@ function savePreferences(){
 function needsResult(){return Boolean(current && !outcome && (surpriseTurn || isSpecial));}
 function nextSpecial(){return 4+Math.floor(Math.random()*3);}
 function shuffle(list){const out=[...list];for(let i=out.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[out[i],out[j]]=[out[j],out[i]];}return out;}
-function themePool(){return cards.filter(c=>c.theme===theme&&(!kidsOnly||c.kidFriendly));}
+function themePool(keys=selectedThemes){
+ return cards.filter(c=>keys.includes(c.theme)&&(!kidsOnly||c.kidFriendly));
+}
 function pool(){return themePool().filter(c=>level==='all'||c.level===level);}
 function nextCard(){
  const eligible = pool();
@@ -1016,12 +1059,12 @@ function nextCard(){
  if (!available.length) {
   // Seule la sélection épuisée recommence, même si d’autres thèmes ont été joués.
   for (const card of eligible) played.delete(card.id);
-  available = eligible.length > 1 ? eligible.filter(card => card.id !== lastByTheme.get(theme)) : eligible;
+  available = eligible.length > 1 ? eligible.filter(card => card.id !== lastCardId) : eligible;
  }
  const card = available[Math.floor(Math.random()*available.length)];
  if (card) {
   played.add(card.id);
-  lastByTheme.set(theme,card.id);
+  lastCardId=card.id;
  }
  return card;
 }
@@ -1089,7 +1132,9 @@ function render(){
  $('hide').hidden=!current;
  $('draw').classList.toggle('first',welcome);
  $('control-note').hidden=welcome;
- $('card').setAttribute('data-theme',theme);
+ const mixed=selectedThemes.length>1;
+ const theme=current?.theme || (mixed?'mix':selectedThemes[0]);
+ $('card').setAttribute('data-theme',hidden?'secret':theme);
  $('card').classList.toggle('welcome',welcome);
  $('card').classList.toggle('secret',hidden);
  $('card-body').scrollTop=0;
@@ -1097,7 +1142,7 @@ function render(){
  const showDare=Boolean(outcome && currentDare);
  $('card').classList.toggle('special',announced);
  $('card').classList.toggle('dare',showDare&&!hidden);
- const artwork={expressions:'pair',animals:'bird',daily:'rain',halloween:'boo'};
+ const artwork={mix:'deck',expressions:'pair',animals:'bird',daily:'rain',halloween:'boo'};
  const illustration=handoff?'deck':hidden?'secret':showDare?'gift':artwork[theme];
  $('icon').setAttribute('href','#'+illustration);
  $('special-badge').hidden=!(announced || (showDare && !hidden));
@@ -1109,7 +1154,7 @@ function render(){
   $('prompt').textContent='Passe le téléphone';
   $('hint').textContent='À toi de mimer ? Garde l’écran pour toi.';
  }else if(!current){
-  $('tag').textContent=kidsOnly?'Sélection 7 ans':themes[theme].label;
+  $('tag').textContent=kidsOnly?'Sélection 7 ans':mixed?'Thèmes mélangés':themes[theme].label;
   $('prompt').textContent=selection.length?'Prêt à mimer ?':'Aucune carte pour ce filtre';$('hint').textContent=selection.length?'Tire une carte et fais-la deviner sans prononcer un mot.':'Change de catégorie ou désactive le filtre 7 ans.';
  }else if(hidden){
   $('tag').textContent=outcome?(showDare?'Gage caché':'Réponse cachée'):'À vous de deviner';
@@ -1125,7 +1170,7 @@ function render(){
   $('prompt').textContent=outcome==='found'?currentDare.solo:currentDare.group;
   $('hint').textContent='C’était « '+current.text+' »';
  }else{
-  $('tag').textContent=group.label+' · à mimer';
+  $('tag').textContent=(mixed?themes[theme].label:group.label)+' · à mimer';
   $('prompt').textContent=current.text;
   $('hint').textContent=announced?'Trouvé : gage au mime. Sinon : au groupe.':themes[theme].hint;
  }
@@ -1189,17 +1234,24 @@ function resolve(result){
 }
 function resetGame(){
  played.clear();
- lastByTheme.clear();
+ lastCardId=null;
  dareBag=[];
  untilSpecial=nextSpecial();
  prepareTurn();
 }
 function updateTheme(){
+ const mixed=selectedThemes.length>1;
+ const theme=selectedThemes[0];
+ // Les catégories sont propres à chaque thème (par exemple « Grivoises » et « En spectacle »).
+ if(mixed)level='all';
+ $('selectors').classList.toggle('mixed',mixed);
+ $('category-wrap').hidden=mixed;
+ $('category').disabled=mixed;
  const available=themePool();
  if(level!=='all'&&!available.some(c=>c.level===level))level='all';
  const adultCount=available.filter(c=>c.theme==='expressions' && c.level==='crazy').length;
  const detail=adultCount?' dont '+adultCount+' grivoises':'';
- $('theme-note').textContent=kidsOnly?available.length+' cartes dans la sélection 7 ans. À adapter à l’enfant.':available.length+' cartes'+detail+'. '+themes[theme].hint;
+ $('theme-note').textContent=kidsOnly?available.length+' cartes dans la sélection 7 ans. À adapter à l’enfant.':available.length+' cartes'+detail+'. '+(mixed?'Les thèmes cochés sont mélangés.':themes[theme].hint);
  const labels={all:'Tout mélanger',...Object.fromEntries(Object.entries(themes[theme].groups).map(([key,value])=>[key,value.label]))};
  for(const option of $('category').options){
   const count=option.value==='all'?available.length:available.filter(c=>c.level===option.value).length;
@@ -1207,7 +1259,11 @@ function updateTheme(){
   option.disabled=count===0;
  }
  $('category').value=level;
- $('short-theme').textContent={expressions:'Expressions',animals:'Animaux',daily:'Galères',halloween:'Halloween'}[theme];
+ const names=selectedThemes.map(key=>themes[key].label);
+ const icons=selectedThemes.map(key=>themeIcons[key]).join(' ');
+ $('theme').setAttribute('aria-label','Thèmes · '+names.join(', '));
+ $('theme-label').textContent=icons+'  '+(mixed?names.length+' thèmes':names[0]);
+ $('short-theme').textContent=mixed?names.length+' thèmes':{expressions:'Expressions',animals:'Animaux',daily:'Galères',halloween:'Halloween'}[theme];
  const shortLabels={all:'Mélange',Classiques:'Classiques','Bien imagées':'Imagées','À la maison':'Maison','En vadrouille':'En balade','En spectacle':'Spectacle'};
  $('short-category').textContent=level==='all'?shortLabels.all:shortLabels[labels[level]]||labels[level];
 }
@@ -1216,7 +1272,44 @@ function changeSelection(){
  savePreferences();
  prepareTurn();
 }
-$('theme').addEventListener('change',()=>{theme=$('theme').value;level='all';changeSelection();});
+function checkedThemes(){
+ return themeKeys.filter(key=>$('pick-'+key).checked);
+}
+function sameThemes(keys){
+ return keys.length===selectedThemes.length && keys.every((key,i)=>key===selectedThemes[i]);
+}
+function previewThemes(){
+ const keys=checkedThemes();
+ const selection=sameThemes(keys)?pool():themePool(keys);
+ const adultCount=selection.filter(c=>c.theme==='expressions' && c.level==='crazy').length;
+ const detail=kidsOnly?' · Filtre 7 ans':adultCount?' · '+adultCount+' grivoises':'';
+ $('picker-info').textContent=!keys.length?'Coche au moins un thème.':
+  (keys.length>1?'Toutes les catégories':sameThemes(keys)&&level!=='all'?themes[keys[0]].groups[level].label:'Un seul thème')+detail;
+ $('apply-themes').disabled=!selection.length;
+ $('apply-themes').textContent=selection.length?'Valider · '+selection.length+' cartes':'Valider';
+}
+$('theme').addEventListener('click',()=>{
+ if(current)hidden=true;
+ pauseTimer();
+ render();
+ for(const key of themeKeys){
+  $('pick-'+key).checked=selectedThemes.includes(key);
+  $('count-'+key).textContent=themePool([key]).length;
+ }
+ previewThemes();
+ $('theme-picker').showModal();
+});
+for(const key of themeKeys)$('pick-'+key).addEventListener('change',previewThemes);
+$('cancel-themes').addEventListener('click',()=>$('theme-picker').close());
+$('apply-themes').addEventListener('click',()=>{
+ const keys=checkedThemes();
+ if(!keys.length)return;
+ $('theme-picker').close();
+ if(sameThemes(keys))return;
+ selectedThemes=keys;
+ level='all';
+ changeSelection();
+});
 $('category').addEventListener('change',()=>{level=$('category').value;changeSelection();});
 $('kids-only').addEventListener('change',()=>{kidsOnly=$('kids-only').checked;changeSelection();});
 $('draw').addEventListener('click',()=>{
@@ -1266,8 +1359,14 @@ $('open-settings').addEventListener('click',()=>{
  $('settings').showModal();
 });
 $('close-settings').addEventListener('click',()=>$('settings').close());
-$('settings').addEventListener('click',event=>{if(event.target===$('settings')){const box=$('settings').getBoundingClientRect();if(event.clientX<box.left||event.clientX>box.right||event.clientY<box.top||event.clientY>box.bottom)$('settings').close();}});
-$('settings').addEventListener('close',fitCard);
+for(const dialog of [$('settings'),$('theme-picker')]){
+ dialog.addEventListener('click',event=>{
+  if(event.target!==dialog)return;
+  const box=dialog.getBoundingClientRect();
+  if(event.clientX<box.left||event.clientX>box.right||event.clientY<box.top||event.clientY>box.bottom)dialog.close();
+ });
+ dialog.addEventListener('close',fitCard);
+}
 document.addEventListener('visibilitychange',()=>{if(timerState==='running')tick();});
 if(typeof ResizeObserver!=='undefined')new ResizeObserver(fitCard).observe($('card-body'));
 window.addEventListener('resize',fitCard);

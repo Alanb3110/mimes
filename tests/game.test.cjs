@@ -44,6 +44,13 @@ function game(storage = new Map()) {
   return { ui: elements, read, advance(ms) { now += ms; tick?.(); } };
 }
 
+const keys=['expressions','halloween','animals','daily'];
+function choose(ui,...choices){
+  ui.theme.click();
+  for(const key of keys)ui['pick-'+key].change(choices.includes(key));
+  ui['apply-themes'].click();
+}
+
 test('Catalogue et 31 sélections, sans doublon ni carte adulte dans le filtre enfant', () => {
   const {ui, read} = game();
   const cards = read('cards');
@@ -54,7 +61,7 @@ test('Catalogue et 31 sélections, sans doublon ni carte adulte dans le filtre e
   for (const kids of [false, true]) {
     ui['kids-only'].change(kids);
     for (const theme of ['expressions','halloween','animals','daily']) {
-      ui.theme.change(theme);
+      choose(ui,theme);
       for (const {value,disabled} of ui.category.options) {
         assert.equal(disabled, kids && theme === 'expressions' && value === 'crazy');
         if (disabled) continue;
@@ -102,16 +109,16 @@ test('Le filtre et les réglages survivent au rechargement, sans révéler de ca
   assert.equal(ui.status.textContent, '0 / 50 cartes');
   ui.duration.change('30');
   ui.specials.change(false);
-  ui.theme.change('halloween');
+  choose(ui,'halloween');
   ui.category.change('scene');
   const next = game(storage).ui;
-  assert.equal(next.theme.value, 'halloween');
+  assert.match(next['theme-label'].textContent,/Halloween/);
   assert.equal(next.category.value, 'scene');
   assert.equal(next.status.textContent, '0 / 30 cartes');
   assert.equal(next.clock.textContent, '0:30');
   assert.equal(next.specials.checked, false);
   assert.equal(next['kids-only'].checked, true);
-  next.theme.change('expressions');
+  choose(next,'expressions');
   assert.equal(next.category.options[3].disabled, true);
   assert.equal(next.status.textContent, '0 / 50 cartes');
 });
@@ -138,9 +145,9 @@ test('Changement de filtre, passage du téléphone et nouvelle partie', () => {
   assert.equal(ui.start.disabled,true);
   ui.draw.click();
   assert.equal(read('current'),null);
-  ui.theme.change('halloween');
+  choose(ui,'halloween');
   ui.reveal.click();
-  ui.theme.change('expressions');
+  choose(ui,'expressions');
   assert.equal(ui.status.textContent,'1 / 170 cartes');
   ui.category.change('easy');
   assert.equal(ui.status.textContent,'1 / 65 cartes');
@@ -205,9 +212,9 @@ test('Les thèmes proposés et leurs effectifs correspondent aux sélections', (
   const {ui,read} = game();
   assert.equal(read('dares.length'),30);
   assert.equal(read('dares.every(d=>d.solo && d.group)'),true);
-  assert.deepEqual(ui.theme.options.map(o=>o.value),['expressions','halloween','animals','daily']);
+  assert.deepEqual(Object.keys(ui).filter(id=>id.startsWith('pick-')).map(id=>id.slice(5)),keys);
   for (const [key,total,kids] of [['expressions',170,50],['halloween',210,105],['animals',60,40],['daily',60,40]]) {
-    ui.theme.change(key);
+    choose(ui,key);
     assert.equal(read('pool().length'),total);
     ui['kids-only'].change(true);
     assert.equal(read('pool().length'),kids);
@@ -288,7 +295,7 @@ test('Le visuel et les commandes suivent le tour sans dévoiler un gage surprise
   assert.equal(ui.quick.hidden,false);
   ui.surprise.change(true);
   for (const [theme,art] of Object.entries({animals:'bird',daily:'rain',expressions:'pair',halloween:'boo'})){
-    ui.theme.change(theme);
+    choose(ui,theme);
     ui.reset.click();
     assert.equal(ui.icon.href,'#'+art);
     ui.draw.click();
@@ -323,9 +330,82 @@ test('Les menus compacts restent synchronisés avec les filtres complets',()=>{
   ui.category.change('scene');
   assert.equal(ui['short-category'].textContent,'Imagées');
   assert.equal(ui.category.options[2].textContent,'Bien imagées');
-  ui.theme.change('animals');
+  choose(ui,'animals');
   assert.equal(ui['short-theme'].textContent,'Animaux');
   assert.equal(ui['short-category'].textContent,'Mélange');
   ui.category.change('crazy');
   assert.equal(ui['short-category'].textContent,'Spectacle');
+});
+
+test('Tous les mélanges, avec et sans filtre enfant, sans doublon ni thème exclu',()=>{
+  const counts=[170,210,60,60], family=[50,105,40,40];
+  for(const kids of [false,true])for(let mask=1;mask<16;mask++){
+    const {ui,read}=game();
+    const chosen=keys.filter((k,i)=>mask&(1<<i));
+    const total=chosen.reduce((n,k)=>n+(kids?family:counts)[keys.indexOf(k)],0);
+    ui['kids-only'].change(kids);
+    choose(ui,...chosen);
+    assert.equal(ui['category-wrap'].hidden,chosen.length>1);
+    assert.equal(ui.status.textContent,'0 / '+total+' cartes');
+    const seen=new Set();
+    ui.specials.change(false);
+    for(let i=0;i<total;i++){
+      (i===0?ui.draw:ui.reveal).click();
+      const card=read('current');
+      assert.ok(chosen.includes(card.theme));
+      assert.ok(!kids||card.kidFriendly);
+      assert.ok(!seen.has(card.id));
+      seen.add(card.id);
+      assert.equal(ui.card['data-theme'],card.theme);
+      assert.equal(ui.hint.textContent,read('themes[current.theme].hint'));
+      ui.draw.click();
+    }
+    const last=[...seen].at(-1);
+    ui.reveal.click();
+    assert.notEqual(read('current.id'),last);
+  }
+});
+
+test('Le choix libre est mémorisé et les anciens réglages sont conservés',()=>{
+  const storage=new Map([['mimes.preferences.v1',JSON.stringify({theme:'animals',level:'scene',kidsOnly:true})]]);
+  const {ui}=game(storage);
+  assert.equal(ui.category.value,'scene');
+  assert.match(ui['theme-label'].textContent,/Animaux/);
+  choose(ui,'expressions','animals','daily');
+  const next=game(storage).ui;
+  assert.equal(next.status.textContent,'0 / 130 cartes');
+  assert.equal(next['category-wrap'].hidden,true);
+  next.theme.click();
+  assert.equal(next['pick-halloween'].checked,false);
+  assert.equal(next['apply-themes'].textContent,'Valider · 130 cartes');
+  next['cancel-themes'].click();
+  next['kids-only'].change(false);
+  assert.equal(next.status.textContent,'0 / 290 cartes');
+  choose(next,'daily');
+  assert.equal(next['category-wrap'].hidden,false);
+  assert.equal(next.category.options[1].textContent,'Chez soi');
+});
+
+test('Une sélection vide ou annulée et une validation sans modification préservent le tour',()=>{
+  const {ui,read}=game();
+  ui.category.change('easy');
+  ui.draw.click();
+  const id=read('current.id');
+  ui.start.click();
+  ui.theme.click();
+  assert.equal(read('timerState'),'paused');
+  ui['pick-expressions'].change(false);
+  assert.equal(ui['apply-themes'].disabled,true);
+  ui['pick-daily'].change(true);
+  ui['cancel-themes'].click();
+  ui.theme.click();
+  assert.equal(ui['pick-daily'].checked,false);
+  assert.equal(ui['pick-expressions'].checked,true);
+  ui['apply-themes'].click();
+  assert.equal(read('current.id'),id);
+  assert.equal(ui.category.value,'easy');
+  assert.equal(ui.status.textContent,'1 / 65 cartes');
+  choose(ui,'expressions','animals');
+  assert.equal(ui.status.textContent,'1 / 230 cartes');
+  assert.equal(ui.prompt.textContent,'Passe le téléphone');
 });
