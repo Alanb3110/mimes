@@ -315,3 +315,17 @@ test('Le visuel et les commandes suivent le tour sans dévoiler un gage surprise
   }
   assert.fail('Gage non révélé');
 });
+
+test('Les menus compacts restent synchronisés avec les filtres complets',()=>{
+  const {ui}=game();
+  assert.equal(ui['short-theme'].textContent,'Expressions');
+  assert.equal(ui['short-category'].textContent,'Mélange');
+  ui.category.change('scene');
+  assert.equal(ui['short-category'].textContent,'Imagées');
+  assert.equal(ui.category.options[2].textContent,'Bien imagées');
+  ui.theme.change('animals');
+  assert.equal(ui['short-theme'].textContent,'Animaux');
+  assert.equal(ui['short-category'].textContent,'Mélange');
+  ui.category.change('crazy');
+  assert.equal(ui['short-category'].textContent,'Spectacle');
+});

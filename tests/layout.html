@@ -39,7 +39,7 @@ run.onclick=async()=>{
    await settle();
    const root=doc.documentElement;
    const bad=[];
-   for(const node of doc.querySelectorAll('main, .card, .card-body, .controls, .actions, .outcomes, button, .timerbar, .prompt, .hint, .reveal, .recipient, .selectors')){
+   for(const node of doc.querySelectorAll('main, .card, .card-body, .controls, .actions, .outcomes, button, .timerbar, .prompt, .hint, .reveal, .recipient, .short-label, .selectors')){
     const r=node.getBoundingClientRect();
     if(!r.width||!r.height)continue;
     if(r.left < -1 || r.right>root.clientWidth+1 || r.top < -1 || r.bottom>root.clientHeight+1 ||

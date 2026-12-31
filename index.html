@@ -59,6 +59,20 @@ h1 em{color:var(--hot);font-weight:normal}
 .select-wrap:after{content:'';position:absolute;right:15px;top:calc(50% - 6px);width:7px;height:7px;border:solid var(--lav);border-width:0 2px 2px 0;transform:rotate(45deg);pointer-events:none}
 select{appearance:none;-webkit-appearance:none;background:var(--panel);border:1px solid var(--line);border-radius:15px;width:100%;height:50px;padding:0 34px 0 15px;font-size:15px;text-overflow:ellipsis}
 .category select{color:#eadffc}
+.short-label{display:none}
+.selectors .select-wrap{container-type:inline-size}
+@container (max-width:202px){
+ .selectors .select-wrap:not(.category)>select{color:transparent}
+ .selectors .select-wrap:not(.category)>.short-label{display:block}
+}
+@container (max-width:146px){
+ .selectors .category>select{color:transparent}
+ .selectors .category>.short-label{display:block}
+}
+.selectors option{background:var(--panel);color:var(--cream)}
+.selectors option:disabled{color:#b4a4c6}
+.short-label{position:absolute;top:50%;left:10px;transform:translateY(-50%);pointer-events:none;color:var(--cream);font-weight:700;font-size:clamp(11px,8cqw,14px)}
+@media(forced-colors:active){.selectors .select-wrap .short-label{display:none}}
 .card{
  --paper:#fff1d4;--trim:#b06146;
  position:relative;display:grid;grid-template-rows:auto minmax(0,1fr) auto;grid-template-columns:minmax(0,1fr);min-height:0;
@@ -288,7 +302,7 @@ select{appearance:none;-webkit-appearance:none;background:var(--panel);border:1p
  <rect x="5" y="7" width="28" height="35" rx="6" transform="rotate(-14 19 24)" fill="#bea2ff"/>
  <g transform="rotate(10 29 24)"><rect x="15" y="5" width="28" height="37" rx="6" fill="#ff9568"/><path d="M24 17v3m10-3v3m-12 5q7 12 14 0" fill="none" stroke-width="3" stroke-linecap="round"/></g>
 </svg><h1>Mime <em>à la carte</em></h1></div><button class="icon-button" id="open-settings" aria-label="Réglages et règles" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="3" fill="#282230"/><circle cx="15" cy="17" r="3" fill="#282230"/></svg></button></header>
-<div class="selectors"><div class="select-wrap"><label class="sr-only" for="theme">Thème</label><select id="theme"><option value="expressions">💬 Expressions absurdes</option><option value="halloween">🎃 Halloween</option><option value="animals">🐧 Animaux décalés</option><option value="daily">🙃 Petites galères</option></select></div><div class="select-wrap category"><label class="sr-only" for="category">Catégorie</label><select id="category"><option value="all">Tout mélanger</option><option value="easy">Classiques</option><option value="scene">Bien imagées</option><option value="crazy">Grivoises</option></select></div></div>
+<div class="selectors"><div class="select-wrap"><label class="sr-only" for="theme">Thème</label><select id="theme"><option value="expressions">💬 Expressions absurdes</option><option value="halloween">🎃 Halloween</option><option value="animals">🐧 Animaux décalés</option><option value="daily">🙃 Petites galères</option></select><span class="short-label" id="short-theme" aria-hidden="true"></span></div><div class="select-wrap category"><label class="sr-only" for="category">Catégorie</label><select id="category"><option value="all">Tout mélanger</option><option value="easy">Classiques</option><option value="scene">Bien imagées</option><option value="crazy">Grivoises</option></select><span class="short-label" id="short-category" aria-hidden="true"></span></div></div>
 <section class="card" id="card" aria-label="Carte de jeu" aria-live="polite" aria-atomic="true">
 <div class="card-top"><span class="tag" id="tag">À toi de jouer</span><span class="special-badge" id="special-badge" hidden>✦ Carte à gage</span></div>
 <div class="card-body" id="card-body"><svg class="art" viewBox="0 0 268 184" aria-hidden="true"><use href="#flourish"/><use id="icon" href="#pair"/></svg><p class="recipient" id="recipient" hidden></p><h2 class="prompt" id="prompt">Prêt à mimer ?</h2><p class="hint" id="hint">Tire une carte et fais-la deviner sans prononcer un mot.</p><button class="reveal" id="reveal" hidden>Voir ma carte</button></div>
@@ -1193,6 +1207,9 @@ function updateTheme(){
   option.disabled=count===0;
  }
  $('category').value=level;
+ $('short-theme').textContent={expressions:'Expressions',animals:'Animaux',daily:'Galères',halloween:'Halloween'}[theme];
+ const shortLabels={all:'Mélange',Classiques:'Classiques','Bien imagées':'Imagées','À la maison':'Maison','En vadrouille':'En balade','En spectacle':'Spectacle'};
+ $('short-category').textContent=level==='all'?shortLabels.all:shortLabels[labels[level]]||labels[level];
 }
 function changeSelection(){
  updateTheme();
