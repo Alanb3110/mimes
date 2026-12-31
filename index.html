@@ -27,25 +27,26 @@
 <body>
 <main class="app">
 <header class="header"><div class="brand"><span class="brand-mark" aria-hidden="true">✦</span><div><h1>Mime à la carte</h1><p>Pas un mot. Tout un spectacle.</p></div></div><button class="icon-button" id="open-settings" aria-label="Réglages et règles" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="3" fill="#282230"/><circle cx="15" cy="17" r="3" fill="#282230"/></svg></button></header>
-<div class="selectors"><div class="select-wrap"><label class="sr-only" for="theme">Thème</label><select id="theme"><option value="expressions">🤪 Expressions absurdes</option><option value="halloween">🎃 Halloween</option></select></div><div class="select-wrap category"><label class="sr-only" for="category">Catégorie</label><select id="category"><option value="all">Tout mélanger</option><option value="easy">Classiques</option><option value="scene">Bien imagées</option><option value="crazy">Grivoises</option></select></div></div>
+<div class="selectors"><div class="select-wrap"><label class="sr-only" for="theme">Thème</label><select id="theme"><option value="expressions">🤪 Expressions absurdes</option><option value="halloween">🎃 Halloween</option><option value="animals">🐧 Animaux décalés</option><option value="daily">🙃 Petites galères</option></select></div><div class="select-wrap category"><label class="sr-only" for="category">Catégorie</label><select id="category"><option value="all">Tout mélanger</option><option value="easy">Classiques</option><option value="scene">Bien imagées</option><option value="crazy">Grivoises</option></select></div></div>
 <section class="card" id="card" aria-label="Carte de jeu" aria-live="polite" aria-atomic="true">
 <div class="card-top"><span class="tag" id="tag">À toi de jouer</span><span class="special-badge" id="special-badge" hidden>✦ Carte à gage</span></div>
 <div class="card-body" id="card-body"><div class="card-icon" id="icon" aria-hidden="true">🤪</div><p class="recipient" id="recipient" hidden></p><h2 class="prompt" id="prompt">On tire la première ?</h2><p class="hint" id="hint">Garde la carte pour toi, puis fais deviner sans un mot.</p><button class="reveal" id="reveal" hidden>Voir ma carte</button></div>
-<div class="card-bottom"><span class="deck-count" id="status">0 / 140 cartes</span><span class="bottom-note" id="bottom-note">Sans paroles</span></div>
+<div class="card-bottom"><span class="deck-count" id="status">0 / 170 cartes</span><span class="bottom-note" id="bottom-note">Sans paroles</span></div>
 </section>
 <div class="controls" id="controls">
 <div class="timerbar" id="timerbar"><output class="clock" id="clock" aria-label="Temps restant">1:00</output><div class="timer-copy"><strong id="timer-label">À ton rythme</strong><span id="timer-detail">Chrono facultatif</span></div><button class="timer-start" id="start" disabled>▶ Chrono</button><button class="timer-reset" id="reset-timer" aria-label="Réinitialiser le chrono" disabled>↺</button></div>
 <div class="actions"><button class="privacy" id="hide" aria-pressed="false" aria-controls="card" disabled>🙈 Cacher la carte</button><button class="draw" id="draw">🎲 Tirer une carte</button></div>
-<div class="outcomes" id="outcomes" role="group" aria-label="Résultat de la carte spéciale" hidden><button class="outcome" id="found">✓ Trouvé</button><button class="outcome missed" id="missed">✕ Pas trouvé</button></div>
-<p class="control-note" id="control-note">350 cartes · 2 thèmes · gages surprises</p>
+<div class="outcomes" id="outcomes" role="group" aria-label="Résultat du mime" hidden><button class="outcome" id="found">✓ Trouvé</button><button class="outcome missed" id="missed">✕ Pas trouvé</button></div>
+<p class="control-note" id="control-note">500 cartes · 4 thèmes</p>
 </div>
 </main>
 <dialog class="settings" id="settings" aria-labelledby="settings-title"><div class="sheet-head"><h2 id="settings-title">Le jeu, à votre façon</h2><button class="icon-button" id="close-settings" aria-label="Fermer les réglages">✕</button></div><div class="sheet-body">
 <p class="theme-note" id="theme-note"></p>
 <div class="setting-row"><div><label for="duration">Durée d’un mime</label><p>Le chrono démarre quand tu le décides.</p></div><div class="select-wrap"><select id="duration"><option value="0">Sans chrono</option><option value="30">30 secondes</option><option value="60" selected>60 secondes</option><option value="90">90 secondes</option><option value="120">120 secondes</option></select></div></div>
 <div class="setting-row"><div><label for="kids-only">Accessible à 7 ans</label><p id="kids-note">Sélection indicative : mots simples et situations concrètes, sans expressions grivoises.</p></div><input type="checkbox" id="kids-only" aria-describedby="kids-note"></div>
-<div class="setting-row"><div><label for="specials">Cartes à gage</label><p id="special-note">Une surprise tous les 4 à 6 tirages.</p></div><input type="checkbox" id="specials" checked aria-describedby="special-note"></div>
-<div class="rules"><h3>✦ Comment ça marche ?</h3><p>Tire une carte, lis-la pour toi et cache-la avant de montrer l’écran. Démarrer le chrono la cache aussi. Après « Suivante », passe le téléphone. Le prochain joueur touche « Voir ma carte ».</p><p>Sur une <strong>carte à gage</strong>, mime normalement, puis indique le résultat :</p><p><strong>✓ Trouvé → celui qui mime a un gage.</strong><br><strong>✕ Pas trouvé → les autres joueurs ont un gage.</strong></p><p>Le gage est révélé après le résultat. À zéro au chrono, vous confirmez vous-mêmes si le mime a été trouvé à temps.</p><p>Vous pouvez passer un mime ou un gage. Changer de filtre conserve les cartes déjà jouées. Quand une sélection est épuisée, elle est remélangée au prochain tirage.</p></div>
+<div class="setting-row"><div><label for="specials">Cartes à gage</label><p id="special-note">Un gage tous les 4 à 6 tirages.</p></div><input type="checkbox" id="specials" checked aria-describedby="special-note"></div>
+<div class="setting-row" id="surprise-row"><div><label for="surprise">Gages surprises</label><p id="surprise-note">Dès le prochain tirage, indiquez le résultat à chaque tour pour découvrir si la carte cache un gage.</p></div><input type="checkbox" id="surprise" aria-describedby="surprise-note"></div>
+<div class="rules"><h3>✦ Comment ça marche ?</h3><p>Tire une carte, lis-la pour toi et cache-la avant de montrer l’écran. Démarrer le chrono la cache aussi. Après « Suivante », passe le téléphone. Le prochain joueur touche « Voir ma carte ».</p><p>En mode classique, une étoile annonce les cartes à gage. En mode surprise, rien ne les distingue avant le résultat. « Passer » saute le tour sans gage.</p><p><strong>✓ Trouvé → celui qui mime a un gage.</strong><br><strong>✕ Pas trouvé → les autres joueurs ont un gage.</strong></p><p>Ces règles s’appliquent aux cartes à gage uniquement. À zéro au chrono, vous confirmez vous-mêmes si le mime a été trouvé à temps.</p><p>Vous pouvez passer un mime ou un gage. Changer de filtre conserve les cartes déjà jouées. Quand une sélection est épuisée, elle est remélangée au prochain tirage.</p></div>
 <p class="theme-note" id="storage-note">Les réglages restent sur cet appareil. Une nouvelle partie remet tous les tirages à zéro.</p>
 <button class="reset-game" id="reset">↻ Nouvelle partie</button>
 </div></dialog>
@@ -57,8 +58,6 @@ const themes = {
   "expressions": {
     "label": "Expressions absurdes",
     "icon": "🤪",
-    "note": "140 expressions à prendre au pied de la lettre, dont 25 grivoises.",
-    "welcome": "À prendre au pied de la lettre !",
     "hint": "Mime les mots de l’expression, même si ça n’a aucun sens.",
     "groups": {
       "easy": {
@@ -114,7 +113,22 @@ const themes = {
           {"id": "exp-easy-047", "text": "Monter sur ses grands chevaux"},
           {"id": "exp-easy-048", "text": "Faire la sourde oreille"},
           {"id": "exp-easy-049", "text": "Se laver les mains de quelque chose"},
-          {"id": "exp-easy-050", "text": "Mettre de l’eau dans son vin"}
+          {"id": "exp-easy-050", "text": "Mettre de l’eau dans son vin"},
+          {"id": "exp-easy-051", "text": "Dormir comme un bébé", "kidFriendly": true},
+          {"id": "exp-easy-052", "text": "Être sage comme une image", "kidFriendly": true},
+          {"id": "exp-easy-053", "text": "Trembler comme une feuille", "kidFriendly": true},
+          {"id": "exp-easy-054", "text": "Rougir comme une tomate", "kidFriendly": true},
+          {"id": "exp-easy-055", "text": "Nager comme un poisson dans l’eau", "kidFriendly": true},
+          {"id": "exp-easy-056", "text": "Être lent comme un escargot", "kidFriendly": true},
+          {"id": "exp-easy-057", "text": "Être fort comme un lion", "kidFriendly": true},
+          {"id": "exp-easy-058", "text": "Avoir une peur bleue", "kidFriendly": true},
+          {"id": "exp-easy-059", "text": "Éclater de rire", "kidFriendly": true},
+          {"id": "exp-easy-060", "text": "Sauter de joie", "kidFriendly": true},
+          {"id": "exp-easy-061", "text": "Être dans de beaux draps"},
+          {"id": "exp-easy-062", "text": "Se faire tirer les oreilles"},
+          {"id": "exp-easy-063", "text": "Avoir les mains liées"},
+          {"id": "exp-easy-064", "text": "Tourner sept fois sa langue dans sa bouche"},
+          {"id": "exp-easy-065", "text": "Mettre les voiles"}
         ]
       },
       "scene": {
@@ -185,7 +199,22 @@ const themes = {
           {"id": "exp-scene-062", "text": "Pleurer comme une madeleine"},
           {"id": "exp-scene-063", "text": "Se noyer dans un verre d’eau", "kidFriendly": true},
           {"id": "exp-scene-064", "text": "Sucrer les fraises"},
-          {"id": "exp-scene-065", "text": "Se fendre la poire"}
+          {"id": "exp-scene-065", "text": "Se fendre la poire"},
+          {"id": "exp-scene-066", "text": "Bâiller à s’en décrocher la mâchoire", "kidFriendly": true},
+          {"id": "exp-scene-067", "text": "Courir comme un lapin", "kidFriendly": true},
+          {"id": "exp-scene-068", "text": "Être serrés comme des sardines", "kidFriendly": true},
+          {"id": "exp-scene-069", "text": "Avoir les jambes en coton", "kidFriendly": true},
+          {"id": "exp-scene-070", "text": "Voir des étoiles", "kidFriendly": true},
+          {"id": "exp-scene-071", "text": "Avoir des papillons dans le ventre", "kidFriendly": true},
+          {"id": "exp-scene-072", "text": "Être habillé comme un sac à patates"},
+          {"id": "exp-scene-073", "text": "Avoir le compas dans l’œil"},
+          {"id": "exp-scene-074", "text": "Mettre la clé sous la porte"},
+          {"id": "exp-scene-075", "text": "Rire comme une baleine"},
+          {"id": "exp-scene-076", "text": "Se mettre la rate au court-bouillon"},
+          {"id": "exp-scene-077", "text": "Avoir le nez creux"},
+          {"id": "exp-scene-078", "text": "Traîner une casserole"},
+          {"id": "exp-scene-079", "text": "Faire un fromage de quelque chose"},
+          {"id": "exp-scene-080", "text": "Prendre la poudre d’escampette"}
         ]
       },
       "crazy": {
@@ -224,8 +253,6 @@ const themes = {
   "halloween": {
     "label": "Halloween",
     "icon": "🎃",
-    "note": "210 monstres, scènes et situations d’Halloween.",
-    "welcome": "Le prochain monstre, c’est toi.",
     "hint": "Pas un mot. À toi de jouer !",
     "groups": {
       "easy": {
@@ -457,6 +484,176 @@ const themes = {
         ]
       }
     }
+  },
+  "animals": {
+    "label": "Animaux décalés",
+    "icon": "🐧",
+    "hint": "Fais deviner l’animal, puis ce qu’il fait.",
+    "groups": {
+      "easy": {
+        "label": "À la maison",
+        "icon": "🐈",
+        "cards": [
+          {"id": "ani-easy-001", "text": "Un éléphant qui se brosse les dents", "kidFriendly": true},
+          {"id": "ani-easy-002", "text": "Un chat qui joue du piano", "kidFriendly": true},
+          {"id": "ani-easy-003", "text": "Un crocodile qui croque une pomme", "kidFriendly": true},
+          {"id": "ani-easy-004", "text": "Une poule qui passe l’aspirateur", "kidFriendly": true},
+          {"id": "ani-easy-005", "text": "Un lapin qui fait son lit", "kidFriendly": true},
+          {"id": "ani-easy-006", "text": "Une girafe qui cherche ses lunettes", "kidFriendly": true},
+          {"id": "ani-easy-007", "text": "Un singe qui se coiffe", "kidFriendly": true},
+          {"id": "ani-easy-008", "text": "Un canard qui prend sa douche", "kidFriendly": true},
+          {"id": "ani-easy-009", "text": "Une souris qui soulève un énorme fromage", "kidFriendly": true},
+          {"id": "ani-easy-010", "text": "Un ours qui souffle ses bougies", "kidFriendly": true},
+          {"id": "ani-easy-011", "text": "Un chien qui met ses chaussures", "kidFriendly": true},
+          {"id": "ani-easy-012", "text": "Une tortue qui essaie de se retourner", "kidFriendly": true},
+          {"id": "ani-easy-013", "text": "Une grenouille qui saute sur un lit", "kidFriendly": true},
+          {"id": "ani-easy-014", "text": "Un poisson qui fait des bulles de savon", "kidFriendly": true},
+          {"id": "ani-easy-015", "text": "Un lion qui se sèche la crinière", "kidFriendly": true},
+          {"id": "ani-easy-016", "text": "Un paresseux qui éteint son réveil en urgence"},
+          {"id": "ani-easy-017", "text": "Un hérisson qui gonfle un ballon de baudruche"},
+          {"id": "ani-easy-018", "text": "Un phoque qui essaie d’enfiler des moufles"},
+          {"id": "ani-easy-019", "text": "Un flamant rose qui enfile un pantalon debout"},
+          {"id": "ani-easy-020", "text": "Un poulpe qui démêle des écouteurs"}
+        ]
+      },
+      "scene": {
+        "label": "En vadrouille",
+        "icon": "🐾",
+        "cards": [
+          {"id": "ani-scene-001", "text": "Un pingouin qui apprend à faire du vélo", "kidFriendly": true},
+          {"id": "ani-scene-002", "text": "Un éléphant qui saute sur un trampoline", "kidFriendly": true},
+          {"id": "ani-scene-003", "text": "Un kangourou qui joue au foot", "kidFriendly": true},
+          {"id": "ani-scene-004", "text": "Un gorille qui fait du yoga", "kidFriendly": true},
+          {"id": "ani-scene-005", "text": "Un cheval qui fait du ski", "kidFriendly": true},
+          {"id": "ani-scene-006", "text": "Un lapin qui cueille des fleurs", "kidFriendly": true},
+          {"id": "ani-scene-007", "text": "Un serpent qui glisse sur un toboggan", "kidFriendly": true},
+          {"id": "ani-scene-008", "text": "Un canard qui fait du patin à glace", "kidFriendly": true},
+          {"id": "ani-scene-009", "text": "Une vache qui conduit un tracteur", "kidFriendly": true},
+          {"id": "ani-scene-010", "text": "Un crabe qui marche sur du sable brûlant", "kidFriendly": true},
+          {"id": "ani-scene-011", "text": "Un singe qui fait du surf", "kidFriendly": true},
+          {"id": "ani-scene-012", "text": "Une girafe qui passe sous un pont", "kidFriendly": true},
+          {"id": "ani-scene-013", "text": "Une poule qui fait de la trottinette", "kidFriendly": true},
+          {"id": "ani-scene-014", "text": "Un chat qui saute dans une flaque", "kidFriendly": true},
+          {"id": "ani-scene-015", "text": "Un ours qui pêche à la ligne", "kidFriendly": true},
+          {"id": "ani-scene-016", "text": "Un paon qui tente de rentrer dans le métro"},
+          {"id": "ani-scene-017", "text": "Une taupe qui passe son permis de conduire"},
+          {"id": "ani-scene-018", "text": "Un escargot qui court un marathon"},
+          {"id": "ani-scene-019", "text": "Un chameau qui peine à ouvrir un parasol"},
+          {"id": "ani-scene-020", "text": "Un papillon qui lutte contre le vent"}
+        ]
+      },
+      "crazy": {
+        "label": "En spectacle",
+        "icon": "🦁",
+        "cards": [
+          {"id": "ani-crazy-001", "text": "Un lion qui danse en tutu", "kidFriendly": true},
+          {"id": "ani-crazy-002", "text": "Un perroquet qui joue de la batterie", "kidFriendly": true},
+          {"id": "ani-crazy-003", "text": "Un singe qui jongle avec des bananes", "kidFriendly": true},
+          {"id": "ani-crazy-004", "text": "Un éléphant qui joue de la trompette", "kidFriendly": true},
+          {"id": "ani-crazy-005", "text": "Un lapin qui sort un magicien de son chapeau", "kidFriendly": true},
+          {"id": "ani-crazy-006", "text": "Un ours qui marche sur un fil", "kidFriendly": true},
+          {"id": "ani-crazy-007", "text": "Un crocodile qui applaudit avec ses mâchoires", "kidFriendly": true},
+          {"id": "ani-crazy-008", "text": "Un chien qui chante dans un micro", "kidFriendly": true},
+          {"id": "ani-crazy-009", "text": "Une grenouille qui fait des claquettes", "kidFriendly": true},
+          {"id": "ani-crazy-010", "text": "Un pingouin qui dirige un orchestre", "kidFriendly": true},
+          {"id": "ani-crazy-011", "text": "Un mouton qui se déguise en loup"},
+          {"id": "ani-crazy-012", "text": "Un requin qui sourit pour une photo de classe"},
+          {"id": "ani-crazy-013", "text": "Un caméléon qui change de costume en coulisses"},
+          {"id": "ani-crazy-014", "text": "Une autruche qui a le trac et se cache la tête"},
+          {"id": "ani-crazy-015", "text": "Un morse qui fait tourner une assiette sur sa défense"},
+          {"id": "ani-crazy-016", "text": "Un koala qui s’endort au milieu de son numéro"},
+          {"id": "ani-crazy-017", "text": "Un mille-pattes qui répète une chorégraphie"},
+          {"id": "ani-crazy-018", "text": "Un gorille qui fait du mime dans une boîte invisible"},
+          {"id": "ani-crazy-019", "text": "Un coq qui perd sa voix au début du concert"},
+          {"id": "ani-crazy-020", "text": "Un panda qui salue et tombe de la scène"}
+        ]
+      }
+    }
+  },
+  "daily": {
+    "label": "Petites galères",
+    "icon": "🙃",
+    "hint": "Fais deviner la scène. Les détails sont facultatifs.",
+    "groups": {
+      "easy": {
+        "label": "Chez soi",
+        "icon": "🏠",
+        "cards": [
+          {"id": "vie-easy-001", "text": "Marcher sur une brique de jouet pieds nus", "kidFriendly": true},
+          {"id": "vie-easy-002", "text": "Renverser son bol de céréales", "kidFriendly": true},
+          {"id": "vie-easy-003", "text": "Coincer son pull sur sa tête", "kidFriendly": true},
+          {"id": "vie-easy-004", "text": "Chercher son doudou sous le lit", "kidFriendly": true},
+          {"id": "vie-easy-005", "text": "Faire tomber sa tartine du côté de la confiture", "kidFriendly": true},
+          {"id": "vie-easy-006", "text": "Se brosser les dents avec une brosse géante", "kidFriendly": true},
+          {"id": "vie-easy-007", "text": "Rattraper un verre qui tombe", "kidFriendly": true},
+          {"id": "vie-easy-008", "text": "Essayer d’ouvrir un pot de confiture", "kidFriendly": true},
+          {"id": "vie-easy-009", "text": "S’asseoir sur une chaise qui roule", "kidFriendly": true},
+          {"id": "vie-easy-010", "text": "Éternuer avec la bouche pleine", "kidFriendly": true},
+          {"id": "vie-easy-011", "text": "Se laver les cheveux et avoir du savon dans les yeux", "kidFriendly": true},
+          {"id": "vie-easy-012", "text": "Se brûler la langue avec une soupe", "kidFriendly": true},
+          {"id": "vie-easy-013", "text": "Essayer de dormir avec un moustique", "kidFriendly": true},
+          {"id": "vie-easy-014", "text": "Mettre ses chaussures à l’envers", "kidFriendly": true},
+          {"id": "vie-easy-015", "text": "Courir après une chaussette emportée par le vent", "kidFriendly": true},
+          {"id": "vie-easy-016", "text": "Se battre avec une housse de couette"},
+          {"id": "vie-easy-017", "text": "Chercher son téléphone avec la lampe du téléphone"},
+          {"id": "vie-easy-018", "text": "Sortir les poubelles et rester enfermé dehors"},
+          {"id": "vie-easy-019", "text": "Déplier un drap-housse pour trouver le bon coin"},
+          {"id": "vie-easy-020", "text": "Monter un meuble et découvrir une vis en trop"}
+        ]
+      },
+      "scene": {
+        "label": "Dehors",
+        "icon": "☔",
+        "cards": [
+          {"id": "vie-scene-001", "text": "Faire tomber sa boule de glace", "kidFriendly": true},
+          {"id": "vie-scene-002", "text": "Perdre une botte dans la boue", "kidFriendly": true},
+          {"id": "vie-scene-003", "text": "Courir après un ballon qui s’envole", "kidFriendly": true},
+          {"id": "vie-scene-004", "text": "Se faire arroser par le tuyau du jardin", "kidFriendly": true},
+          {"id": "vie-scene-005", "text": "Glisser sur une peau de banane", "kidFriendly": true},
+          {"id": "vie-scene-006", "text": "Essayer de faire voler un cerf-volant sans vent", "kidFriendly": true},
+          {"id": "vie-scene-007", "text": "Se prendre une boule de neige dans le dos", "kidFriendly": true},
+          {"id": "vie-scene-008", "text": "Marcher dans une crotte de chien", "kidFriendly": true},
+          {"id": "vie-scene-009", "text": "Avoir du sable dans son maillot de bain", "kidFriendly": true},
+          {"id": "vie-scene-010", "text": "Tenir un parapluie qui se retourne", "kidFriendly": true},
+          {"id": "vie-scene-011", "text": "Gonfler une bouée qui se dégonfle", "kidFriendly": true},
+          {"id": "vie-scene-012", "text": "Recevoir une vague en plein visage", "kidFriendly": true},
+          {"id": "vie-scene-013", "text": "Rater le bus de justesse", "kidFriendly": true},
+          {"id": "vie-scene-014", "text": "Se faire voler son goûter par un oiseau", "kidFriendly": true},
+          {"id": "vie-scene-015", "text": "Se coincer en haut d’un arbre", "kidFriendly": true},
+          {"id": "vie-scene-016", "text": "Tirer une valise dont une roue est bloquée"},
+          {"id": "vie-scene-017", "text": "Pousser une porte sur laquelle il faut tirer"},
+          {"id": "vie-scene-018", "text": "Déplier une carte routière en plein vent"},
+          {"id": "vie-scene-019", "text": "Rentrer ses courses sous la pluie en un seul voyage"},
+          {"id": "vie-scene-020", "text": "Essayer de plier une tente qui se déploie toute seule"}
+        ]
+      },
+      "crazy": {
+        "label": "La honte",
+        "icon": "🫣",
+        "cards": [
+          {"id": "vie-crazy-001", "text": "Rater le ballon en voulant tirer un penalty", "kidFriendly": true},
+          {"id": "vie-crazy-002", "text": "Se cogner dans une vitre toute propre", "kidFriendly": true},
+          {"id": "vie-crazy-003", "text": "Oublier les gestes de sa danse sur scène", "kidFriendly": true},
+          {"id": "vie-crazy-004", "text": "Faire un plat dans la piscine", "kidFriendly": true},
+          {"id": "vie-crazy-005", "text": "Perdre son pantalon en sautant", "kidFriendly": true},
+          {"id": "vie-crazy-006", "text": "S’endormir en classe et se réveiller en sursaut", "kidFriendly": true},
+          {"id": "vie-crazy-007", "text": "Rire avec de l’eau dans la bouche", "kidFriendly": true},
+          {"id": "vie-crazy-008", "text": "S’asseoir sur un gâteau", "kidFriendly": true},
+          {"id": "vie-crazy-009", "text": "Se tromper de cadeau et le déballer", "kidFriendly": true},
+          {"id": "vie-crazy-010", "text": "Faire tomber toutes les quilles sauf une", "kidFriendly": true},
+          {"id": "vie-crazy-011", "text": "Saluer quelqu’un qui faisait signe derrière soi"},
+          {"id": "vie-crazy-012", "text": "Rester la main en l’air après un « tape-m’en cinq » raté"},
+          {"id": "vie-crazy-013", "text": "Essayer de danser discrètement dans un ascenseur qui s’ouvre"},
+          {"id": "vie-crazy-014", "text": "Faire un discours avec le micro à l’envers"},
+          {"id": "vie-crazy-015", "text": "Poser pour une photo alors que c’est une vidéo"},
+          {"id": "vie-crazy-016", "text": "Essayer de marcher normalement après avoir trébuché"},
+          {"id": "vie-crazy-017", "text": "Aller se coucher et découvrir un invité dans son lit"},
+          {"id": "vie-crazy-018", "text": "Vouloir retenir un éternuement pendant une photo de groupe"},
+          {"id": "vie-crazy-019", "text": "Traverser la salle avec du papier toilette sous la chaussure"},
+          {"id": "vie-crazy-020", "text": "Applaudir seul en pensant que le spectacle est fini"}
+        ]
+      }
+    }
   }
 };
 const dares = [
@@ -479,7 +676,17 @@ const dares = [
 {solo:'Imite une poule qui découvre une porte automatique.',group:'Imitez tous ensemble des poules qui découvrent une porte automatique.'},
 {solo:'Fais un mini-opéra en chantant les noms de trois légumes.',group:'Chantez ensemble un mini-opéra avec les noms de trois légumes.'},
 {solo:'Fais un discours de 10 secondes dans une langue entièrement inventée.',group:'Faites une conversation de 10 secondes dans une langue entièrement inventée.'},
-{solo:'Invente un super-pouvoir inutile et montre comment il fonctionne.',group:'Inventez chacun un super-pouvoir inutile et montrez-le en un geste.'}
+{solo:'Invente un super-pouvoir inutile et montre comment il fonctionne.',group:'Inventez chacun un super-pouvoir inutile et montrez-le en un geste.'},
+{solo:'Fais la météo avec une banane imaginaire en guise de micro.',group:'Présentez la météo ensemble. Chacun joue un phénomène météo différent.'},
+{solo:'Défile comme si tes chaussures étaient en chewing-gum.',group:'Organisez un défilé de mode avec des chaussures en chewing-gum.'},
+{solo:'Mime un grille-pain qui éjecte deux tartines.',group:'Faites une vague de tartines qui sautent du grille-pain à tour de rôle.'},
+{solo:'Prends la pose d’un champion qui vient de gagner une chaussette.',group:'Posez pour une photo de famille de super-héros fatigués.'},
+{solo:'Raconte ta journée en utilisant uniquement le mot « patate ».',group:'Discutez pendant dix secondes en utilisant uniquement le mot « patate ».'},
+{solo:'Fais trois pas comme si le sol était en gelée.',group:'Traversez un pont imaginaire en gelée à la queue leu leu.'},
+{solo:'Fais semblant de lancer une balle très lourde, puis de la rattraper.',group:'Faites circuler une balle imaginaire de plus en plus lourde.'},
+{solo:'Présente une cuillère comme un trésor découvert au fond de la mer.',group:'Mimez un équipage de pirates qui découvre une cuillère en or.'},
+{solo:'Imite un chat qui essaie de ne pas éternuer.',group:'Faites une chaîne d’éternuements imaginaires, du plus petit au plus grand.'},
+{solo:'Salue le public comme une vedette au ralenti.',group:'Figez-vous en statues. Au signal, changez tous de pose en même temps.'}
 ];
 // Seules les cartes explicitement sélectionnées sont accessibles en mode 7 ans.
 const cards = Object.entries(themes).flatMap(([theme, data]) =>
@@ -489,7 +696,7 @@ const $ = id => document.getElementById(id);
 const preferencesKey = 'mimes.preferences.v1';
 let theme='expressions', level='all', kidsOnly=false;
 let current=null, hidden=false, handoff=false;
-let isSpecial=false, outcome=null, currentDare=null, dareBag=[], untilSpecial=nextSpecial();
+let surpriseTurn=false, isSpecial=false, outcome=null, currentDare=null, dareBag=[], untilSpecial=nextSpecial();
 let remainingMs=0, deadline=0, interval=null, timerState='ready';
 let fitRequest=null;
 const played = new Set();
@@ -510,15 +717,19 @@ function restorePreferences(){
  $('theme').value = theme;
  $('kids-only').checked = kidsOnly;
  $('specials').checked = prefs.specials !== false;
+ $('surprise').checked = prefs.surprise === true;
+ $('surprise-row').hidden = !$('specials').checked;
  $('duration').value = valid('duration',prefs.duration) ? prefs.duration : '60';
 }
 function savePreferences(){
  try {
   localStorage.setItem(preferencesKey, JSON.stringify({
-   theme, level, kidsOnly, specials:$('specials').checked, duration:$('duration').value
+   theme, level, kidsOnly, specials:$('specials').checked, surprise:$('surprise').checked, duration:$('duration').value
   }));
  } catch { storageWarning(); }
 }
+// L’interface d’un tour surprise reste identique avec ou sans gage.
+function needsResult(){return Boolean(current && !outcome && (surpriseTurn || isSpecial));}
 function nextSpecial(){return 4+Math.floor(Math.random()*3);}
 function shuffle(list){const out=[...list];for(let i=out.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[out[i],out[j]]=[out[j],out[i]];}return out;}
 function themePool(){return cards.filter(c=>c.theme===theme&&(!kidsOnly||c.kidFriendly));}
@@ -548,7 +759,7 @@ function paintClock(){
  $('reset-timer').disabled=$('start').disabled;
  $('start').textContent=timerState==='running'?'Ⅱ Pause':timerState==='paused'?'▶ Reprendre':timerState==='ended'?'↻ Rejouer':'▶ Chrono';
  $('timer-label').textContent=disabled?'Sans chrono':timerState==='running'?'Ça mime !':timerState==='paused'?'En pause':timerState==='ended'?'Temps écoulé':'À ton rythme';
- $('timer-detail').textContent=disabled?'Jouez à votre rythme':timerState==='ended'&&isSpecial?'Trouvé à temps ?':timerState==='running'?'À vous de deviner':timerState==='paused'?'Reprenez quand vous voulez':'Chrono facultatif';
+ $('timer-detail').textContent=disabled?'Jouez à votre rythme':timerState==='ended'&&needsResult()?'Trouvé à temps ?':timerState==='running'?'À vous de deviner':timerState==='paused'?'Reprenez quand vous voulez':'Chrono facultatif';
 }
 function resetTimer(){
  stopInterval();
@@ -561,7 +772,7 @@ function tick(){
  if(!remainingMs){
   stopInterval();
   timerState='ended';
-  $('announcement').textContent=isSpecial?'Temps écoulé. Confirmez le résultat.':'Temps écoulé.';
+  $('announcement').textContent=needsResult()?'Temps écoulé. Confirmez le résultat.':'Temps écoulé.';
  }
  paintClock();
 }
@@ -593,10 +804,12 @@ function render(){
  $('reveal').hidden=!handoff;
  $('timerbar').hidden=Boolean(outcome);
  $('card-body').scrollTop=0;
- $('card').classList.toggle('special',isSpecial&&!outcome);
+ const announced=isSpecial && !surpriseTurn && !outcome;
+ const showDare=Boolean(outcome && currentDare);
+ $('card').classList.toggle('special',announced);
  $('card').classList.toggle('result',Boolean(outcome));
- $('special-badge').hidden=!isSpecial||Boolean(outcome&&hidden);
- $('special-badge').textContent=outcome?'✦ Gage révélé':'✦ Carte à gage';
+ $('special-badge').hidden=!(announced || (showDare && !hidden));
+ $('special-badge').textContent=announced?'✦ Carte à gage':showDare&&!hidden?'✦ Gage révélé':'';
  $('recipient').hidden=true;$('recipient').textContent='';
  const group=current?themes[current.theme].groups[current.level]:null;
  if(handoff){
@@ -608,26 +821,36 @@ function render(){
   $('tag').textContent=kidsOnly?'Sélection 7 ans':'À toi de jouer';$('icon').textContent=themes[theme].icon;
   $('prompt').textContent=selection.length?'On tire la première ?':'Aucune carte pour ce filtre';$('hint').textContent=selection.length?'Garde la carte pour toi, puis fais deviner sans un mot.':'Change de catégorie ou désactive le filtre 7 ans.';
  }else if(hidden){
-  $('tag').textContent=outcome?'Gage caché':'À vous de deviner';$('icon').textContent='🙈';
+  $('tag').textContent=outcome?(showDare?'Gage caché':'Réponse cachée'):'À vous de deviner';$('icon').textContent='🙈';
   $('prompt').textContent=outcome?'Un petit secret…':'Chut… ça mime !';
-  $('hint').textContent=outcome?'Révèle le gage quand les joueurs sont prêts.':isSpecial?'Trouvé : gage au mime. Sinon : au groupe.':'La carte est cachée. À vous de trouver !';
+  $('hint').textContent=outcome?'Révèle le résultat quand tout le monde est prêt.':announced?'Trouvé : gage au mime. Sinon : au groupe.':'La carte est cachée. À vous de trouver !';
+ }else if(outcome&&!showDare){
+  $('tag').textContent='Aucun gage';
+  $('icon').textContent=outcome==='found'?'👏':'💡';
+  $('prompt').textContent=current.text;
+  $('hint').textContent=outcome==='found'?'Bien joué ! Personne n’a de gage.':'C’était ça ! Pas de gage pour cette fois.';
  }else if(outcome){
-  $('tag').textContent='Le défi d’après-mime';$('icon').textContent=outcome==='found'?'🎭':'👥';
+  $('tag').textContent=surpriseTurn?'Surprise !':'Le défi d’après-mime';$('icon').textContent=outcome==='found'?'🎭':'👥';
   $('recipient').hidden=false;$('recipient').textContent=outcome==='found'?'Le mime a un gage':'Les autres joueurs ont un gage';
   $('prompt').textContent=outcome==='found'?currentDare.solo:currentDare.group;
   $('hint').textContent='C’était « '+current.text+' »';
  }else{
   $('tag').textContent=group.label+' · à mimer';$('icon').textContent=group.icon;
   $('prompt').textContent=current.text;
-  $('hint').textContent=isSpecial?'Trouvé : gage au mime. Sinon : au groupe.':themes[theme].hint;
+  $('hint').textContent=announced?'Trouvé : gage au mime. Sinon : au groupe.':themes[theme].hint;
  }
  $('hide').disabled=!current;
  $('hide').setAttribute('aria-pressed',String(hidden));
- $('hide').textContent=hidden?(outcome?'👀 Voir le gage':'👀 Voir la carte'):(outcome?'🙈 Cacher le gage':'🙈 Cacher la carte');
+ const subject=showDare?'le gage':outcome?'la réponse':'la carte';
+ $('hide').textContent=(hidden?'👀 Voir ':'🙈 Cacher ')+subject;
  $('draw').disabled=handoff||selection.length===0;
- $('draw').textContent=!current?'🎲 Tirer une carte':isSpecial&&!outcome?'↗ Passer':'🎲 Suivante';
- $('outcomes').hidden=!current||!isSpecial||Boolean(outcome);
- $('control-note').textContent=isSpecial&&!outcome?'Indiquez le résultat pour révéler le gage.':outcome?(hidden?'Le gage et la réponse sont cachés.':'Faites le gage ou passez au tour suivant.'):kidsOnly?'Filtre 7 ans activé · réglages en haut':'Un mime sans parler · les réglages sont en haut';
+ $('draw').textContent=!current?'🎲 Tirer une carte':needsResult()?'↗ Passer':'🎲 Suivante';
+ $('outcomes').hidden=!needsResult();
+ let note=kidsOnly?'Filtre 7 ans activé · réglages en haut':'Un mime sans parler · les réglages sont en haut';
+ if(needsResult()) note=surpriseTurn?'Gage ou pas ? Indiquez le résultat.':'Indiquez le résultat pour révéler le gage.';
+ if(outcome) note=showDare?'Faites le gage ou passez au tour suivant.':'Au prochain joueur !';
+ if(outcome&&hidden) note=showDare?'Le gage et la réponse sont cachés.':'La réponse est cachée.';
+ $('control-note').textContent=note;
  $('status').textContent=count+' / '+selection.length+' cartes';
  $('bottom-note').textContent=(kidsOnly?'7 ans · ':'')+(outcome?(outcome==='found'?'Mime trouvé ✓':'Mime non trouvé'):count===selection.length?'Paquet terminé':'Sans répétition');
  paintClock();fitCard();
@@ -636,6 +859,7 @@ function animate(){const card=$('card');card.classList.remove('pop');void card.o
 function prepareTurn(){
  current=null;
  handoff=played.size>0;
+ surpriseTurn=false;
  hidden=false;
  isSpecial=false;
  outcome=null;
@@ -651,6 +875,7 @@ function draw(){
  handoff=false;
  hidden=false;
  isSpecial=false;
+ surpriseTurn=$('specials').checked && $('surprise').checked;
  if($('specials').checked && --untilSpecial<=0){
   isSpecial=true;
   untilSpecial=nextSpecial();
@@ -659,16 +884,18 @@ function draw(){
  animate();
 }
 function resolve(result){
- if(!current||!isSpecial||outcome)return;
+ if(!needsResult())return;
  stopInterval();
  timerState='ready';
  outcome=result;
  hidden=false;
- if(!dareBag.length)dareBag=shuffle(dares);
- currentDare=dareBag.pop();
+ if(isSpecial){
+  if(!dareBag.length)dareBag=shuffle(dares);
+  currentDare=dareBag.pop();
+ }
  render();
  animate();
- $('announcement').textContent=result==='found'?'Trouvé ! Celui qui mime a un gage.':'Pas trouvé. Les autres joueurs ont un gage.';
+ $('announcement').textContent=!isSpecial?'Pas de gage pour ce tour.':result==='found'?'Trouvé ! Celui qui mime a un gage.':'Pas trouvé. Les autres joueurs ont un gage.';
 }
 function resetGame(){
  played.clear();
@@ -680,7 +907,9 @@ function resetGame(){
 function updateTheme(){
  const available=themePool();
  if(level!=='all'&&!available.some(c=>c.level===level))level='all';
- $('theme-note').textContent=kidsOnly?available.length+' cartes dans la sélection 7 ans. Vocabulaire et expressions à adapter à l’enfant.':themes[theme].note;
+ const adultCount=available.filter(c=>c.theme==='expressions' && c.level==='crazy').length;
+ const detail=adultCount?' dont '+adultCount+' grivoises':'';
+ $('theme-note').textContent=kidsOnly?available.length+' cartes dans la sélection 7 ans. À adapter à l’enfant.':available.length+' cartes'+detail+'. '+themes[theme].hint;
  const labels={all:'Tout mélanger',...Object.fromEntries(Object.entries(themes[theme].groups).map(([key,value])=>[key,value.label]))};
  for(const option of $('category').options){
   const count=option.value==='all'?available.length:available.filter(c=>c.level===option.value).length;
@@ -715,10 +944,15 @@ $('missed').addEventListener('click',()=>resolve('missed'));
 $('duration').addEventListener('change',()=>{resetTimer();savePreferences();});
 $('specials').addEventListener('change',()=>{
  untilSpecial=nextSpecial();
- if(!$('specials').checked&&!outcome)isSpecial=false;
+ $('surprise-row').hidden=!$('specials').checked;
+ if(!$('specials').checked&&!outcome){
+  isSpecial=false;
+  surpriseTurn=false;
+ }
  savePreferences();
  render();
 });
+$('surprise').addEventListener('change',savePreferences);
 $('reset-timer').addEventListener('click',resetTimer);
 $('reset').addEventListener('click',()=>{resetGame();$('settings').close();});
 $('start').addEventListener('click',()=>{

@@ -6,6 +6,16 @@ Ouvre `index.html` dans un navigateur. Tire une carte, puis cache-la pour faire 
 
 Sur une carte spéciale, **Trouvé** donne un gage au mime et **Pas trouvé** donne un gage au groupe. Cacher le gage masque aussi la réponse.
 
+Les cartes à gage arrivent tous les 4 à 6 tirages. Par défaut, une étoile les signale. Dans les réglages, active **Gages surprises** pour découvrir après chaque résultat s’il y a un gage. Le changement s’applique au prochain tirage. **Passer** saute le tour sans attribuer de gage.
+
+| Thème | Cartes | Sélection 7 ans |
+| --- | ---: | ---: |
+| Expressions absurdes | 170 | 50 |
+| Halloween | 210 | 105 |
+| Animaux décalés | 60 | 40 |
+| Petites galères | 60 | 40 |
+| **Total** | **500** | **235** |
+
 Les réglages sont conservés dans le navigateur si le stockage local est disponible. La sélection 7 ans est indicative. Vérifie le filtre avant une partie en famille. Les tirages restent en mémoire pendant la partie, même en changeant de filtre. Le bouton **Nouvelle partie** ou un rechargement efface cet historique.
 
 ## Ajouter des cartes
@@ -21,3 +31,11 @@ node --test tests/game.test.cjs
 ```
 
 Les tests exécutent le script de la page avec une horloge et des contrôles simulés. Pour vérifier le rendu, ouvre aussi la page en portrait et en paysage, puis teste le passage du téléphone, le masquage du gage et la restauration des réglages.
+
+## Feuille de route
+
+- [x] V1.1 — Passage du téléphone, réglages mémorisés, chronomètre et suivi des tirages.
+- [x] V1.2 — Gages surprises facultatifs, nouveaux thèmes et sélection 7 ans élargie.
+- [ ] V1.3 — **Refonte esthétique**. Revoir la typographie, les couleurs et les illustrations des thèmes. Distinguer visuellement la carte secrète, le passage du téléphone et le gage. Garder « Cacher la carte » bien visible et vérifier la lisibilité sans défilement sur petit écran, en portrait et en paysage.
+- [ ] Ajouter le jeu hors connexion et le maintien de l’écran allumé, avec vibrations facultatives si disponibles.
+- [ ] V2.0 — Proposer des équipes, des manches et des points en option, tout en conservant le jeu immédiat.

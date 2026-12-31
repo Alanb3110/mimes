@@ -44,16 +44,16 @@ function game(storage = new Map()) {
   return { ui: elements, read, advance(ms) { now += ms; tick?.(); } };
 }
 
-test('Catalogue et 15 sélections, sans doublon ni carte adulte dans le filtre enfant', () => {
+test('Catalogue et 31 sélections, sans doublon ni carte adulte dans le filtre enfant', () => {
   const {ui, read} = game();
   const cards = read('cards');
-  assert.equal(cards.length, 350);
-  assert.equal(new Set(cards.map(c => c.id)).size, 350);
-  assert.equal(new Set(cards.map(c => c.text)).size, 350);
-  assert.equal(cards.filter(c => c.kidFriendly).length, 139);
+  assert.equal(cards.length, 500);
+  assert.equal(new Set(cards.map(c => c.id)).size, 500);
+  assert.equal(new Set(cards.map(c => c.text)).size, 500);
+  assert.equal(cards.filter(c => c.kidFriendly).length, 235);
   for (const kids of [false, true]) {
     ui['kids-only'].change(kids);
-    for (const theme of ['expressions','halloween']) {
+    for (const theme of ['expressions','halloween','animals','daily']) {
       ui.theme.change(theme);
       for (const {value,disabled} of ui.category.options) {
         assert.equal(disabled, kids && theme === 'expressions' && value === 'crazy');
@@ -99,7 +99,7 @@ test('Le filtre et les réglages survivent au rechargement, sans révéler de ca
   ui.draw.click();
   ui['kids-only'].change(true);
   assert.equal(ui.category.value, 'all');
-  assert.equal(ui.status.textContent, '0 / 34 cartes');
+  assert.equal(ui.status.textContent, '0 / 50 cartes');
   ui.duration.change('30');
   ui.specials.change(false);
   ui.theme.change('halloween');
@@ -113,7 +113,7 @@ test('Le filtre et les réglages survivent au rechargement, sans révéler de ca
   assert.equal(next['kids-only'].checked, true);
   next.theme.change('expressions');
   assert.equal(next.category.options[3].disabled, true);
-  assert.equal(next.status.textContent, '0 / 34 cartes');
+  assert.equal(next.status.textContent, '0 / 50 cartes');
 });
 
 test('Le jeu fonctionne avec un stockage bloqué ou corrompu', () => {
@@ -122,7 +122,7 @@ test('Le jeu fonctionne avec un stockage bloqué ou corrompu', () => {
     const {ui} = game(storage);
     ui['kids-only'].change(true);
     ui.draw.click();
-    assert.equal(ui.status.textContent, '1 / 34 cartes');
+    assert.equal(ui.status.textContent, '1 / 50 cartes');
     assert.match(ui['storage-note'].textContent,/indisponible/);
   }
 });
@@ -141,13 +141,13 @@ test('Changement de filtre, passage du téléphone et nouvelle partie', () => {
   ui.theme.change('halloween');
   ui.reveal.click();
   ui.theme.change('expressions');
-  assert.equal(ui.status.textContent,'1 / 140 cartes');
+  assert.equal(ui.status.textContent,'1 / 170 cartes');
   ui.category.change('easy');
-  assert.equal(ui.status.textContent,'1 / 50 cartes');
+  assert.equal(ui.status.textContent,'1 / 65 cartes');
   ui.reveal.click();
   assert.notEqual(ui.prompt.textContent,first);
   ui.reset.click();
-  assert.equal(ui.status.textContent,'0 / 50 cartes');
+  assert.equal(ui.status.textContent,'0 / 65 cartes');
   assert.equal(ui.controls.hidden,false);
 });
 
@@ -199,4 +199,84 @@ test('Le chrono conserve les fractions de seconde et s’arrête à zéro', () =
   ui.duration.change('0');
   assert.equal(ui.start.disabled,true);
   assert.equal(ui.clock.textContent,'∞');
+});
+
+test('Les thèmes proposés et leurs effectifs correspondent aux sélections', () => {
+  const {ui,read} = game();
+  assert.equal(read('dares.length'),30);
+  assert.equal(read('dares.every(d=>d.solo && d.group)'),true);
+  assert.deepEqual(ui.theme.options.map(o=>o.value),['expressions','halloween','animals','daily']);
+  for (const [key,total,kids] of [['expressions',170,50],['halloween',210,105],['animals',60,40],['daily',60,40]]) {
+    ui.theme.change(key);
+    assert.equal(read('pool().length'),total);
+    ui['kids-only'].change(true);
+    assert.equal(read('pool().length'),kids);
+    ui['kids-only'].change(false);
+  }
+});
+
+test('En mode surprise, le chrono et les contrôles ne dévoilent aucune carte spéciale', () => {
+  const storage=new Map();
+  game(storage).ui.surprise.change(true);
+  const {ui,read,advance}=game(storage);
+  assert.equal(ui.surprise.checked,true);
+  let last=0;
+  let previousHint;
+  for(let turn=1;turn<=30;turn++){
+    (turn===1?ui.draw:ui.reveal).click();
+    const card=ui.prompt.textContent;
+    assert.equal(ui['special-badge'].hidden,true);
+    assert.equal(ui.outcomes.hidden,false);
+    assert.match(ui.draw.textContent,/Passer/);
+    assert.doesNotMatch(ui.hint.textContent,/gage/i);
+    assert.match(ui['control-note'].textContent,/Gage ou pas/);
+    ui.start.click();
+    advance(60000);
+    assert.equal(ui['timer-detail'].textContent,'Trouvé à temps ?');
+    assert.equal(ui.announcement.textContent,'Temps écoulé. Confirmez le résultat.');
+    if(previousHint)assert.equal(ui.hint.textContent,previousHint);
+    previousHint=ui.hint.textContent;
+    const special=read('isSpecial');
+    const found=turn%2===0;
+    (found?ui.found:ui.missed).click();
+    assert.equal(ui.outcomes.hidden,true);
+    assert.equal(ui.timerbar.hidden,true);
+    assert.ok(turn-last<=6);
+    if(special){
+      assert.ok(turn-last>=4);
+      last=turn;
+      assert.equal(ui.recipient.textContent,found?'Le mime a un gage':'Les autres joueurs ont un gage');
+      assert.ok(ui.hint.textContent.includes(card));
+    }else{
+      assert.equal(ui.tag.textContent,'Aucun gage');
+      assert.equal(ui.prompt.textContent,card);
+      assert.equal(read('currentDare'),null);
+    }
+    ui.hide.click();
+    assert.ok(!ui.hint.textContent.includes(card));
+    assert.notEqual(ui.prompt.textContent,card);
+    ui.draw.click();
+    assert.equal(ui.prompt.textContent,'Passe le téléphone');
+  }
+  assert.ok(last>=25);
+});
+
+test('Modifier la surprise en cours de tour ne dévoile rien et désactiver les gages les retire',()=>{
+  const {ui,read}=game();
+  ui.surprise.change(true);
+  ui.draw.click();
+  ui.surprise.change(false);
+  assert.equal(ui.outcomes.hidden,false);
+  ui.draw.click();
+  ui.reveal.click();
+  assert.equal(ui.outcomes.hidden,true);
+  ui.surprise.change(true);
+  ui.specials.change(false);
+  assert.equal(ui['surprise-row'].hidden,true);
+  for(let i=0;i<10;i++){
+    ui.draw.click();
+    ui.reveal.click();
+    assert.equal(ui.outcomes.hidden,true);
+    assert.equal(read('isSpecial'),false);
+  }
 });
