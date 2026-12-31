@@ -9,12 +9,18 @@
 :root{color-scheme:dark;--bg:#111018;--panel:#201c2b;--ink:#fff7ed;--muted:#bdb2cb;--accent:#ffab66;--violet:#c9afff;--line:#ffffff20;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden}body{background:radial-gradient(ellipse at 20% 0,#6e3f682a,transparent 60%),var(--bg);color:var(--ink);display:grid;place-items:center;overscroll-behavior:none}button,select,input{font:inherit}button,select{touch-action:manipulation}button{cursor:pointer;border:0;transition:background .15s,transform .15s}button:active{transform:scale(.98)}button:disabled{opacity:.4;cursor:default}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:3px}[hidden]{display:none!important}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .app{width:100%;max-width:570px;height:100%;height:100dvh;max-height:940px;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;gap:14px;padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}.header{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px}.brand{display:flex;align-items:center;gap:10px;min-width:0}.brand-mark{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:13px;background:#ffab661a;color:var(--accent);font-size:25px;border:1px solid #ffab6633}.brand h1{font-size:21px;letter-spacing:-.7px;margin:0;font-weight:800}.brand p{margin:2px 0 0;color:var(--muted);font-size:11px;letter-spacing:.3px}.icon-button{display:grid;place-items:center;width:44px;height:44px;flex:none;background:#282230;color:var(--ink);border:1px solid var(--line);border-radius:14px}.icon-button:hover{background:#3a3045}.icon-button svg{width:21px;height:21px}.selectors{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:8px}.select-wrap{position:relative;min-width:0}.select-wrap:after{content:'⌄';position:absolute;right:13px;top:50%;transform:translateY(-55%);pointer-events:none;color:var(--muted)}select{appearance:none;-webkit-appearance:none;border:1px solid #ffffff26;border-radius:13px;background:#211c2a;color:var(--ink);width:100%;min-height:46px;padding:10px 29px 10px 12px;font-size:13px;font-weight:650;text-overflow:ellipsis}.select-wrap.category select{color:#ddd1ed;background:#19161f}
-.card{position:relative;display:grid;grid-template-rows:auto minmax(0,1fr) auto;min-height:0;padding:20px;border-radius:26px;background:radial-gradient(ellipse at 50% -10%,#654c754a,transparent 75%),#211c2b;border:1px solid #9c81af40;box-shadow:0 16px 45px #0003;overflow:hidden}.card.special{border-color:#c9afff99;background:radial-gradient(ellipse at 50% 0,#815cb75c,transparent 80%),#261c34}.card.result{border-color:#ffab6670;background:radial-gradient(ellipse at 50% 0,#ffab6624,transparent 80%),#251e29}.card-top,.card-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0;color:var(--muted);font-size:11px}.tag{text-transform:uppercase;font-size:10px;font-weight:750;letter-spacing:1.4px;overflow-wrap:anywhere}.special-badge{background:#c9afff20;color:#e3d3ff;border:1px solid #c9afff50;border-radius:7px;padding:5px 7px;font-size:10px;white-space:nowrap;font-weight:700}.card-body{display:flex;min-height:0;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:16px;padding:18px 0;overflow:auto;scrollbar-width:thin}.card-icon{font-size:52px;line-height:1.15;flex:none}.prompt{margin:0;font-weight:750;font-size:clamp(25px,6.8vw,36px);line-height:1.18;letter-spacing:-.85px;overflow-wrap:anywhere;text-wrap:balance}.hint{max-width:370px;margin:0;font-size:13px;line-height:1.45;color:var(--muted);text-wrap:balance}.recipient{margin:0;color:var(--accent);font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:1px}.card-bottom{padding-top:8px;min-height:20px}.deck-count{font-variant-numeric:tabular-nums}.bottom-note{color:#a797b6;font-size:10px}.pop{animation:arrive .2s ease-out}@keyframes arrive{from{opacity:.4;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+.card{position:relative;display:grid;grid-template-rows:auto minmax(0,1fr) auto;min-height:0;padding:20px;border-radius:26px;background:radial-gradient(ellipse at 50% -10%,#654c754a,transparent 75%),#211c2b;border:1px solid #9c81af40;box-shadow:0 16px 45px #0003;overflow:hidden}.card.special{border-color:#c9afff99;background:radial-gradient(ellipse at 50% 0,#815cb75c,transparent 80%),#261c34}.card.result{border-color:#ffab6670;background:radial-gradient(ellipse at 50% 0,#ffab6624,transparent 80%),#251e29}.card-top,.card-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0;color:var(--muted);font-size:11px}.tag{text-transform:uppercase;font-size:10px;font-weight:750;letter-spacing:1.4px;overflow-wrap:anywhere}.special-badge{background:#c9afff20;color:#e3d3ff;border:1px solid #c9afff50;border-radius:7px;padding:5px 7px;font-size:10px;white-space:nowrap;font-weight:700}.card-body{display:flex;min-height:0;flex-direction:column;justify-content:center;justify-content:safe center;align-items:center;text-align:center;gap:16px;padding:18px 0;overflow:auto;scrollbar-width:thin}.card-icon{font-size:52px;line-height:1.15;flex:none}.prompt{margin:0;font-weight:750;font-size:clamp(25px,6.8vw,36px);line-height:1.18;letter-spacing:-.85px;overflow-wrap:anywhere;text-wrap:balance}.hint{max-width:370px;margin:0;font-size:13px;line-height:1.45;color:var(--muted);text-wrap:balance}.recipient{margin:0;color:var(--accent);font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:1px}.card-bottom{padding-top:8px;min-height:20px}.deck-count{font-variant-numeric:tabular-nums}.bottom-note{color:#a797b6;font-size:10px}.pop{animation:arrive .2s ease-out}@keyframes arrive{from{opacity:.4;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
 .controls{display:grid;gap:10px;min-width:0}.timerbar{display:flex;align-items:center;gap:10px;padding:0 2px;min-height:44px}.clock{font-size:29px;font-weight:750;letter-spacing:-1px;line-height:1;font-variant-numeric:tabular-nums;min-width:67px}.clock.urgent{color:var(--accent)}.timer-copy{flex:1;min-width:0;color:var(--muted);font-size:11px;line-height:1.35}.timer-copy strong{display:block;color:var(--ink);font-size:12px;font-weight:650}.timer-start{min-height:44px;padding:10px 14px;border-radius:12px;background:#33293f;color:#f7ebff;border:1px solid #79628e;font-size:13px;font-weight:700}.timer-start:hover{background:#4c3b5c}.timer-reset{width:40px;height:40px;min-width:40px;color:var(--muted);background:transparent;border:1px solid var(--line);border-radius:12px;font-size:21px}.actions{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:8px}.privacy,.draw{min-height:56px;border-radius:15px;font-size:15px;font-weight:800;padding:12px 8px}.privacy{color:#24192f;background:#fff2df;border:1px solid #fff8ee;box-shadow:0 5px 22px #fff2df0c}.privacy:hover{background:#fffaf1}.privacy[aria-pressed=true]{background:#dcccff;border-color:#e3d5ff}.privacy:disabled{color:#c2b6ce;background:#302738;border-color:#5d4b6b;box-shadow:none}.draw{color:#2c1927;background:var(--accent);border:1px solid #ffc18c}.draw:hover{background:#ffbd85}.outcomes{display:grid;grid-template-columns:1fr 1fr;gap:8px}.outcome{min-height:46px;border-radius:12px;font-size:14px;font-weight:750;border:1px solid #789389;background:#1e332d;color:#ceefdf}.outcome.missed{background:#392b31;border-color:#9c7181;color:#ffe0ea}.outcome:hover{filter:brightness(1.15)}.control-note{font-size:11px;color:var(--muted);text-align:center;line-height:1.3;margin:0;min-height:15px}
 .settings{width:min(100% - 24px,520px);max-height:calc(100dvh - 28px);padding:0;border:1px solid #8d729e70;border-radius:24px;background:#201a2a;color:var(--ink);box-shadow:0 25px 100px #0008}.settings::backdrop{background:#08060dbb;backdrop-filter:blur(8px)}.sheet-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 20px;border-bottom:1px solid var(--line)}.sheet-head h2{margin:0;font-size:20px;letter-spacing:-.5px}.sheet-body{padding:20px;overflow-y:auto;max-height:calc(100dvh - 120px)}.setting-row{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:0 0 18px}.setting-row>div{flex:1}.setting-row label,.setting-title{font-size:14px;font-weight:700}.setting-row p{font-size:12px;color:var(--muted);line-height:1.45;margin:5px 0 0}.setting-row .select-wrap{width:145px;flex:none}.setting-row input{width:24px;height:24px;accent-color:var(--accent);flex:none}.rules{border:1px solid var(--line);background:#ffffff04;padding:16px;border-radius:15px;margin:0 0 20px}.rules h3{font-size:13px;margin:0 0 9px}.rules p{font-size:12px;color:#c9bdd5;line-height:1.5;margin:6px 0}.rules strong{color:var(--ink)}.reset-game{width:100%;min-height:46px;border:1px solid #816891;border-radius:12px;background:#35283f;color:var(--ink);font-size:13px;font-weight:700}.theme-note{font-size:12px;line-height:1.45;color:var(--muted);margin:0 0 16px}.js-warning{background:#533044;border-radius:12px;padding:12px;font-size:13px}
 @media(max-height:680px){.app{gap:10px;padding-top:max(10px,env(safe-area-inset-top));padding-bottom:max(10px,env(safe-area-inset-bottom))}.card{padding:16px 18px;border-radius:21px}.card-body{gap:12px;padding:12px 0}.card-icon{font-size:40px}.hint{font-size:12px}.privacy,.draw{min-height:50px}.controls{gap:8px}.brand p{display:none}}
 @media(max-height:560px){.app{gap:8px;padding:8px max(12px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}.header{min-height:40px}.brand-mark{width:34px;height:34px;font-size:21px}.brand h1{font-size:19px}.header .icon-button{width:40px;height:40px}.selectors select{min-height:40px;font-size:12px}.card{padding:12px 15px}.card-icon{display:none}.card-body{gap:10px;padding:8px 0}.prompt{font-size:25px}.hint{font-size:11px}.card-bottom{font-size:10px;min-height:16px;padding-top:4px}.timerbar{min-height:38px;gap:8px}.clock{font-size:26px}.timer-start{min-height:38px;padding:8px 12px}.timer-reset{width:36px;height:36px;min-width:36px}.privacy,.draw{min-height:46px;font-size:14px}.outcome{min-height:40px;font-size:13px}.control-note{font-size:10px}.controls{gap:7px}}
 @media(min-width:600px) and (max-height:450px){.app{max-width:940px;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr);gap:8px 18px}.header,.selectors{grid-column:1/-1}.card{grid-column:1;grid-row:3}.controls{grid-column:2;grid-row:3;align-content:center;gap:12px}.card-icon{display:none}.prompt{font-size:29px}.control-note{font-size:11px}}
+.reveal{padding:14px 28px;border-radius:15px;min-height:54px;font-size:17px;font-weight:800;background:var(--accent);color:#2c1927;box-shadow:0 6px 24px #ffab661a}
+.reveal:hover{background:#ffbd85}
+.card.result .hint{color:var(--ink);font-size:15px;font-weight:600}
+.card-body.compact{gap:8px;padding:6px 0}
+.card-body.compact .card-icon{display:none}
+@media(min-width:600px) and (max-height:450px){.card.handoff{grid-column:1/-1}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -24,11 +30,11 @@
 <div class="selectors"><div class="select-wrap"><label class="sr-only" for="theme">Thème</label><select id="theme"><option value="expressions">🤪 Expressions absurdes</option><option value="halloween">🎃 Halloween</option></select></div><div class="select-wrap category"><label class="sr-only" for="category">Catégorie</label><select id="category"><option value="all">Tout mélanger</option><option value="easy">Classiques</option><option value="scene">Bien imagées</option><option value="crazy">Grivoises</option></select></div></div>
 <section class="card" id="card" aria-label="Carte de jeu" aria-live="polite" aria-atomic="true">
 <div class="card-top"><span class="tag" id="tag">À toi de jouer</span><span class="special-badge" id="special-badge" hidden>✦ Carte à gage</span></div>
-<div class="card-body" id="card-body"><div class="card-icon" id="icon" aria-hidden="true">🤪</div><p class="recipient" id="recipient" hidden></p><h2 class="prompt" id="prompt">On tire la première ?</h2><p class="hint" id="hint">Garde la carte pour toi, puis fais deviner sans un mot.</p></div>
+<div class="card-body" id="card-body"><div class="card-icon" id="icon" aria-hidden="true">🤪</div><p class="recipient" id="recipient" hidden></p><h2 class="prompt" id="prompt">On tire la première ?</h2><p class="hint" id="hint">Garde la carte pour toi, puis fais deviner sans un mot.</p><button class="reveal" id="reveal" hidden>Voir ma carte</button></div>
 <div class="card-bottom"><span class="deck-count" id="status">0 / 140 cartes</span><span class="bottom-note" id="bottom-note">Sans paroles</span></div>
 </section>
-<div class="controls">
-<div class="timerbar"><output class="clock" id="clock" aria-label="Temps restant">1:00</output><div class="timer-copy"><strong id="timer-label">À ton rythme</strong><span id="timer-detail">Chrono facultatif</span></div><button class="timer-start" id="start" disabled>▶ Chrono</button><button class="timer-reset" id="reset-timer" aria-label="Réinitialiser le chrono" disabled>↺</button></div>
+<div class="controls" id="controls">
+<div class="timerbar" id="timerbar"><output class="clock" id="clock" aria-label="Temps restant">1:00</output><div class="timer-copy"><strong id="timer-label">À ton rythme</strong><span id="timer-detail">Chrono facultatif</span></div><button class="timer-start" id="start" disabled>▶ Chrono</button><button class="timer-reset" id="reset-timer" aria-label="Réinitialiser le chrono" disabled>↺</button></div>
 <div class="actions"><button class="privacy" id="hide" aria-pressed="false" aria-controls="card" disabled>🙈 Cacher la carte</button><button class="draw" id="draw">🎲 Tirer une carte</button></div>
 <div class="outcomes" id="outcomes" role="group" aria-label="Résultat de la carte spéciale" hidden><button class="outcome" id="found">✓ Trouvé</button><button class="outcome missed" id="missed">✕ Pas trouvé</button></div>
 <p class="control-note" id="control-note">350 cartes · 2 thèmes · gages surprises</p>
@@ -39,8 +45,9 @@
 <div class="setting-row"><div><label for="duration">Durée d’un mime</label><p>Le chrono démarre quand tu le décides.</p></div><div class="select-wrap"><select id="duration"><option value="0">Sans chrono</option><option value="30">30 secondes</option><option value="60" selected>60 secondes</option><option value="90">90 secondes</option><option value="120">120 secondes</option></select></div></div>
 <div class="setting-row"><div><label for="kids-only">Accessible à 7 ans</label><p id="kids-note">Sélection indicative : mots simples et situations concrètes, sans expressions grivoises.</p></div><input type="checkbox" id="kids-only" aria-describedby="kids-note"></div>
 <div class="setting-row"><div><label for="specials">Cartes à gage</label><p id="special-note">Une surprise tous les 4 à 6 tirages.</p></div><input type="checkbox" id="specials" checked aria-describedby="special-note"></div>
-<div class="rules"><h3>✦ Comment ça marche ?</h3><p>Tire une carte, lis-la pour toi et cache-la avant de montrer l’écran. Démarrer le chrono la cache aussi.</p><p>Sur une <strong>carte à gage</strong>, mime normalement, puis indique le résultat :</p><p><strong>✓ Trouvé → celui qui mime a un gage.</strong><br><strong>✕ Pas trouvé → les autres joueurs ont un gage.</strong></p><p>Le gage est révélé après le résultat. À zéro au chrono, vous confirmez vous-mêmes si le mime a été trouvé à temps.</p><p>Vous pouvez passer un mime ou un gage. Les cartes ne se répètent pas avant la fin du paquet.</p></div>
-<button class="reset-game" id="reset">↻ Remélanger le paquet</button>
+<div class="rules"><h3>✦ Comment ça marche ?</h3><p>Tire une carte, lis-la pour toi et cache-la avant de montrer l’écran. Démarrer le chrono la cache aussi. Après « Suivante », passe le téléphone. Le prochain joueur touche « Voir ma carte ».</p><p>Sur une <strong>carte à gage</strong>, mime normalement, puis indique le résultat :</p><p><strong>✓ Trouvé → celui qui mime a un gage.</strong><br><strong>✕ Pas trouvé → les autres joueurs ont un gage.</strong></p><p>Le gage est révélé après le résultat. À zéro au chrono, vous confirmez vous-mêmes si le mime a été trouvé à temps.</p><p>Vous pouvez passer un mime ou un gage. Changer de filtre conserve les cartes déjà jouées. Quand une sélection est épuisée, elle est remélangée au prochain tirage.</p></div>
+<p class="theme-note" id="storage-note">Les réglages restent sur cet appareil. Une nouvelle partie remet tous les tirages à zéro.</p>
+<button class="reset-game" id="reset">↻ Nouvelle partie</button>
 </div></dialog>
 <div class="sr-only" id="announcement" role="status"></div>
 <noscript><p class="js-warning">Active JavaScript dans ton navigateur pour jouer.</p></noscript>
@@ -58,158 +65,158 @@ const themes = {
         "label": "Classiques",
         "icon": "💬",
         "cards": [
-          "Avoir un chat dans la gorge",
-          "Donner sa langue au chat",
-          "Tomber dans les pommes",
-          "Poser un lapin",
-          "Avoir la tête dans les nuages",
-          "Avoir les yeux plus gros que le ventre",
-          "Avoir un poil dans la main",
-          "Avoir la main verte",
-          "Avoir le cœur sur la main",
-          "Mettre les pieds dans le plat",
-          "Prendre ses jambes à son cou",
-          "Jeter l’argent par les fenêtres",
-          "Se creuser la tête",
-          "Casser les pieds à quelqu’un",
-          "Tirer les vers du nez",
-          "Avoir une araignée au plafond",
-          "Raconter des salades",
-          "Mettre la charrue avant les bœufs",
-          "Chercher une aiguille dans une botte de foin",
-          "Manger sur le pouce",
-          "Tourner autour du pot",
-          "Avoir la langue bien pendue",
-          "Marcher sur des œufs",
-          "Jeter l’éponge",
-          "Mettre la puce à l’oreille",
-          "Se serrer la ceinture",
-          "Se jeter dans la gueule du loup",
-          "Prendre le taureau par les cornes",
-          "Se mettre le doigt dans l’œil",
-          "Dormir sur ses deux oreilles",
-          "Avoir le bras long",
-          "Passer l’éponge",
-          "Jouer avec le feu",
-          "Rester bouche bée",
-          "Avoir la grosse tête",
-          "Ne pas avoir froid aux yeux",
-          "Faire les gros yeux",
-          "Être tout feu tout flamme",
-          "Avoir l’eau à la bouche",
-          "Mettre la main à la pâte",
-          "Prendre la mouche",
-          "Être tiré à quatre épingles",
-          "Tomber à pic",
-          "Prendre la porte",
-          "Être sur la même longueur d’onde",
-          "Remuer ciel et terre",
-          "Monter sur ses grands chevaux",
-          "Faire la sourde oreille",
-          "Se laver les mains de quelque chose",
-          "Mettre de l’eau dans son vin"
+          {"id": "exp-easy-001", "text": "Avoir un chat dans la gorge", "kidFriendly": true},
+          {"id": "exp-easy-002", "text": "Donner sa langue au chat", "kidFriendly": true},
+          {"id": "exp-easy-003", "text": "Tomber dans les pommes", "kidFriendly": true},
+          {"id": "exp-easy-004", "text": "Poser un lapin"},
+          {"id": "exp-easy-005", "text": "Avoir la tête dans les nuages", "kidFriendly": true},
+          {"id": "exp-easy-006", "text": "Avoir les yeux plus gros que le ventre", "kidFriendly": true},
+          {"id": "exp-easy-007", "text": "Avoir un poil dans la main", "kidFriendly": true},
+          {"id": "exp-easy-008", "text": "Avoir la main verte", "kidFriendly": true},
+          {"id": "exp-easy-009", "text": "Avoir le cœur sur la main", "kidFriendly": true},
+          {"id": "exp-easy-010", "text": "Mettre les pieds dans le plat"},
+          {"id": "exp-easy-011", "text": "Prendre ses jambes à son cou"},
+          {"id": "exp-easy-012", "text": "Jeter l’argent par les fenêtres"},
+          {"id": "exp-easy-013", "text": "Se creuser la tête", "kidFriendly": true},
+          {"id": "exp-easy-014", "text": "Casser les pieds à quelqu’un", "kidFriendly": true},
+          {"id": "exp-easy-015", "text": "Tirer les vers du nez"},
+          {"id": "exp-easy-016", "text": "Avoir une araignée au plafond"},
+          {"id": "exp-easy-017", "text": "Raconter des salades", "kidFriendly": true},
+          {"id": "exp-easy-018", "text": "Mettre la charrue avant les bœufs"},
+          {"id": "exp-easy-019", "text": "Chercher une aiguille dans une botte de foin"},
+          {"id": "exp-easy-020", "text": "Manger sur le pouce", "kidFriendly": true},
+          {"id": "exp-easy-021", "text": "Tourner autour du pot"},
+          {"id": "exp-easy-022", "text": "Avoir la langue bien pendue", "kidFriendly": true},
+          {"id": "exp-easy-023", "text": "Marcher sur des œufs", "kidFriendly": true},
+          {"id": "exp-easy-024", "text": "Jeter l’éponge", "kidFriendly": true},
+          {"id": "exp-easy-025", "text": "Mettre la puce à l’oreille"},
+          {"id": "exp-easy-026", "text": "Se serrer la ceinture", "kidFriendly": true},
+          {"id": "exp-easy-027", "text": "Se jeter dans la gueule du loup"},
+          {"id": "exp-easy-028", "text": "Prendre le taureau par les cornes"},
+          {"id": "exp-easy-029", "text": "Se mettre le doigt dans l’œil"},
+          {"id": "exp-easy-030", "text": "Dormir sur ses deux oreilles"},
+          {"id": "exp-easy-031", "text": "Avoir le bras long"},
+          {"id": "exp-easy-032", "text": "Passer l’éponge"},
+          {"id": "exp-easy-033", "text": "Jouer avec le feu", "kidFriendly": true},
+          {"id": "exp-easy-034", "text": "Rester bouche bée"},
+          {"id": "exp-easy-035", "text": "Avoir la grosse tête"},
+          {"id": "exp-easy-036", "text": "Ne pas avoir froid aux yeux"},
+          {"id": "exp-easy-037", "text": "Faire les gros yeux", "kidFriendly": true},
+          {"id": "exp-easy-038", "text": "Être tout feu tout flamme"},
+          {"id": "exp-easy-039", "text": "Avoir l’eau à la bouche", "kidFriendly": true},
+          {"id": "exp-easy-040", "text": "Mettre la main à la pâte"},
+          {"id": "exp-easy-041", "text": "Prendre la mouche", "kidFriendly": true},
+          {"id": "exp-easy-042", "text": "Être tiré à quatre épingles"},
+          {"id": "exp-easy-043", "text": "Tomber à pic"},
+          {"id": "exp-easy-044", "text": "Prendre la porte"},
+          {"id": "exp-easy-045", "text": "Être sur la même longueur d’onde"},
+          {"id": "exp-easy-046", "text": "Remuer ciel et terre"},
+          {"id": "exp-easy-047", "text": "Monter sur ses grands chevaux"},
+          {"id": "exp-easy-048", "text": "Faire la sourde oreille"},
+          {"id": "exp-easy-049", "text": "Se laver les mains de quelque chose"},
+          {"id": "exp-easy-050", "text": "Mettre de l’eau dans son vin"}
         ]
       },
       "scene": {
         "label": "Bien imagées",
         "icon": "🤪",
         "cards": [
-          "Peigner la girafe",
-          "Pédaler dans la semoule",
-          "Pousser mémé dans les orties",
-          "Ne pas casser trois pattes à un canard",
-          "Avoir le melon",
-          "Avoir les chevilles qui enflent",
-          "Avoir une case en moins",
-          "Avoir un petit vélo dans la tête",
-          "Être monté sur ressorts",
-          "Avoir mangé du lion",
-          "Avoir une mémoire de poisson rouge",
-          "Avoir une faim de loup",
-          "Être une poule mouillée",
-          "Être comme un coq en pâte",
-          "Avoir une dent contre quelqu’un",
-          "Mettre du beurre dans les épinards",
-          "Couper les cheveux en quatre",
-          "Faire un froid de canard",
-          "Pleuvoir des cordes",
-          "Faire la grasse matinée",
-          "Se faire rouler dans la farine",
-          "Se faire poser un lapin",
-          "Avoir la moutarde qui monte au nez",
-          "Avoir des oursins dans les poches",
-          "Avoir les dents qui rayent le parquet",
-          "Se prendre un râteau",
-          "Avaler des couleuvres",
-          "Faire l’autruche",
-          "Sauter du coq à l’âne",
-          "Se regarder le nombril",
-          "Avoir le nez dans le guidon",
-          "Mettre les bouchées doubles",
-          "Enfoncer une porte ouverte",
-          "Appuyer sur le champignon",
-          "Être à côté de ses pompes",
-          "Avoir le moral dans les chaussettes",
-          "Avoir les doigts de pied en éventail",
-          "Avoir un œil qui dit merde à l’autre",
-          "Courir sur le haricot",
-          "Faire d’une pierre deux coups",
-          "Être une fine mouche",
-          "Se faire des cheveux blancs",
-          "Avoir un cheveu sur la langue",
-          "Changer son fusil d’épaule",
-          "Se lever du pied gauche",
-          "Faire la pluie et le beau temps",
-          "Rentrer dans sa coquille",
-          "Attendre que les alouettes tombent toutes rôties",
-          "Se prendre les pieds dans le tapis",
-          "Avoir des fourmis dans les jambes",
-          "Être dur de la feuille",
-          "Avoir la tête comme une pastèque",
-          "Être plat comme une limande",
-          "Tirer le diable par la queue",
-          "Donner de la confiture aux cochons",
-          "Ménager la chèvre et le chou",
-          "Mettre tous ses œufs dans le même panier",
-          "Vendre la peau de l’ours avant de l’avoir tué",
-          "Se faire mener par le bout du nez",
-          "Avoir un appétit d’oiseau",
-          "Mordre la poussière",
-          "Pleurer comme une madeleine",
-          "Se noyer dans un verre d’eau",
-          "Sucrer les fraises",
-          "Se fendre la poire"
+          {"id": "exp-scene-001", "text": "Peigner la girafe"},
+          {"id": "exp-scene-002", "text": "Pédaler dans la semoule"},
+          {"id": "exp-scene-003", "text": "Pousser mémé dans les orties"},
+          {"id": "exp-scene-004", "text": "Ne pas casser trois pattes à un canard"},
+          {"id": "exp-scene-005", "text": "Avoir le melon"},
+          {"id": "exp-scene-006", "text": "Avoir les chevilles qui enflent"},
+          {"id": "exp-scene-007", "text": "Avoir une case en moins"},
+          {"id": "exp-scene-008", "text": "Avoir un petit vélo dans la tête"},
+          {"id": "exp-scene-009", "text": "Être monté sur ressorts"},
+          {"id": "exp-scene-010", "text": "Avoir mangé du lion", "kidFriendly": true},
+          {"id": "exp-scene-011", "text": "Avoir une mémoire de poisson rouge", "kidFriendly": true},
+          {"id": "exp-scene-012", "text": "Avoir une faim de loup", "kidFriendly": true},
+          {"id": "exp-scene-013", "text": "Être une poule mouillée", "kidFriendly": true},
+          {"id": "exp-scene-014", "text": "Être comme un coq en pâte"},
+          {"id": "exp-scene-015", "text": "Avoir une dent contre quelqu’un"},
+          {"id": "exp-scene-016", "text": "Mettre du beurre dans les épinards"},
+          {"id": "exp-scene-017", "text": "Couper les cheveux en quatre"},
+          {"id": "exp-scene-018", "text": "Faire un froid de canard", "kidFriendly": true},
+          {"id": "exp-scene-019", "text": "Pleuvoir des cordes", "kidFriendly": true},
+          {"id": "exp-scene-020", "text": "Faire la grasse matinée", "kidFriendly": true},
+          {"id": "exp-scene-021", "text": "Se faire rouler dans la farine"},
+          {"id": "exp-scene-022", "text": "Se faire poser un lapin"},
+          {"id": "exp-scene-023", "text": "Avoir la moutarde qui monte au nez"},
+          {"id": "exp-scene-024", "text": "Avoir des oursins dans les poches"},
+          {"id": "exp-scene-025", "text": "Avoir les dents qui rayent le parquet"},
+          {"id": "exp-scene-026", "text": "Se prendre un râteau"},
+          {"id": "exp-scene-027", "text": "Avaler des couleuvres"},
+          {"id": "exp-scene-028", "text": "Faire l’autruche", "kidFriendly": true},
+          {"id": "exp-scene-029", "text": "Sauter du coq à l’âne"},
+          {"id": "exp-scene-030", "text": "Se regarder le nombril", "kidFriendly": true},
+          {"id": "exp-scene-031", "text": "Avoir le nez dans le guidon"},
+          {"id": "exp-scene-032", "text": "Mettre les bouchées doubles"},
+          {"id": "exp-scene-033", "text": "Enfoncer une porte ouverte"},
+          {"id": "exp-scene-034", "text": "Appuyer sur le champignon"},
+          {"id": "exp-scene-035", "text": "Être à côté de ses pompes"},
+          {"id": "exp-scene-036", "text": "Avoir le moral dans les chaussettes"},
+          {"id": "exp-scene-037", "text": "Avoir les doigts de pied en éventail"},
+          {"id": "exp-scene-038", "text": "Avoir un œil qui dit merde à l’autre"},
+          {"id": "exp-scene-039", "text": "Courir sur le haricot"},
+          {"id": "exp-scene-040", "text": "Faire d’une pierre deux coups"},
+          {"id": "exp-scene-041", "text": "Être une fine mouche"},
+          {"id": "exp-scene-042", "text": "Se faire des cheveux blancs"},
+          {"id": "exp-scene-043", "text": "Avoir un cheveu sur la langue"},
+          {"id": "exp-scene-044", "text": "Changer son fusil d’épaule"},
+          {"id": "exp-scene-045", "text": "Se lever du pied gauche", "kidFriendly": true},
+          {"id": "exp-scene-046", "text": "Faire la pluie et le beau temps"},
+          {"id": "exp-scene-047", "text": "Rentrer dans sa coquille"},
+          {"id": "exp-scene-048", "text": "Attendre que les alouettes tombent toutes rôties"},
+          {"id": "exp-scene-049", "text": "Se prendre les pieds dans le tapis"},
+          {"id": "exp-scene-050", "text": "Avoir des fourmis dans les jambes", "kidFriendly": true},
+          {"id": "exp-scene-051", "text": "Être dur de la feuille"},
+          {"id": "exp-scene-052", "text": "Avoir la tête comme une pastèque", "kidFriendly": true},
+          {"id": "exp-scene-053", "text": "Être plat comme une limande"},
+          {"id": "exp-scene-054", "text": "Tirer le diable par la queue"},
+          {"id": "exp-scene-055", "text": "Donner de la confiture aux cochons"},
+          {"id": "exp-scene-056", "text": "Ménager la chèvre et le chou"},
+          {"id": "exp-scene-057", "text": "Mettre tous ses œufs dans le même panier"},
+          {"id": "exp-scene-058", "text": "Vendre la peau de l’ours avant de l’avoir tué"},
+          {"id": "exp-scene-059", "text": "Se faire mener par le bout du nez"},
+          {"id": "exp-scene-060", "text": "Avoir un appétit d’oiseau", "kidFriendly": true},
+          {"id": "exp-scene-061", "text": "Mordre la poussière"},
+          {"id": "exp-scene-062", "text": "Pleurer comme une madeleine"},
+          {"id": "exp-scene-063", "text": "Se noyer dans un verre d’eau", "kidFriendly": true},
+          {"id": "exp-scene-064", "text": "Sucrer les fraises"},
+          {"id": "exp-scene-065", "text": "Se fendre la poire"}
         ]
       },
       "crazy": {
         "label": "Grivoises",
         "icon": "🍑",
         "cards": [
-          "Avoir la taupe au guichet",
-          "Avoir le cul bordé de nouilles",
-          "Péter dans la soie",
-          "Avoir le feu au cul",
-          "Avoir un balai dans le cul",
-          "Avoir le cul entre deux chaises",
-          "En chier une pendule",
-          "Se sortir les doigts du cul",
-          "Avoir la tête dans le cul",
-          "Péter plus haut que son cul",
-          "Se casser le cul",
-          "Se bouger le cul",
-          "Se taper le cul par terre",
-          "Être le cul par-dessus tête",
-          "Ne pas avoir le cul sorti des ronces",
-          "Avoir la gueule de bois",
-          "Fermer sa gueule",
-          "Se faire chier comme un rat mort",
-          "Faire un caca nerveux",
-          "Foutre la merde",
-          "Se faire péter la panse",
-          "Se geler les miches",
-          "Prendre son pied",
-          "Être à poil",
-          "Casser les couilles"
+          {"id": "exp-crazy-001", "text": "Avoir la taupe au guichet"},
+          {"id": "exp-crazy-002", "text": "Avoir le cul bordé de nouilles"},
+          {"id": "exp-crazy-003", "text": "Péter dans la soie"},
+          {"id": "exp-crazy-004", "text": "Avoir le feu au cul"},
+          {"id": "exp-crazy-005", "text": "Avoir un balai dans le cul"},
+          {"id": "exp-crazy-006", "text": "Avoir le cul entre deux chaises"},
+          {"id": "exp-crazy-007", "text": "En chier une pendule"},
+          {"id": "exp-crazy-008", "text": "Se sortir les doigts du cul"},
+          {"id": "exp-crazy-009", "text": "Avoir la tête dans le cul"},
+          {"id": "exp-crazy-010", "text": "Péter plus haut que son cul"},
+          {"id": "exp-crazy-011", "text": "Se casser le cul"},
+          {"id": "exp-crazy-012", "text": "Se bouger le cul"},
+          {"id": "exp-crazy-013", "text": "Se taper le cul par terre"},
+          {"id": "exp-crazy-014", "text": "Être le cul par-dessus tête"},
+          {"id": "exp-crazy-015", "text": "Ne pas avoir le cul sorti des ronces"},
+          {"id": "exp-crazy-016", "text": "Avoir la gueule de bois"},
+          {"id": "exp-crazy-017", "text": "Fermer sa gueule"},
+          {"id": "exp-crazy-018", "text": "Se faire chier comme un rat mort"},
+          {"id": "exp-crazy-019", "text": "Faire un caca nerveux"},
+          {"id": "exp-crazy-020", "text": "Foutre la merde"},
+          {"id": "exp-crazy-021", "text": "Se faire péter la panse"},
+          {"id": "exp-crazy-022", "text": "Se geler les miches"},
+          {"id": "exp-crazy-023", "text": "Prendre son pied"},
+          {"id": "exp-crazy-024", "text": "Être à poil"},
+          {"id": "exp-crazy-025", "text": "Casser les couilles"}
         ]
       }
     }
@@ -225,228 +232,228 @@ const themes = {
         "label": "Facile",
         "icon": "👻",
         "cards": [
-          "Un zombie",
-          "Une sorcière sur son balai",
-          "Un vampire",
-          "Un fantôme",
-          "Une momie",
-          "Un loup-garou",
-          "Une chauve-souris",
-          "Une araignée",
-          "Un chat noir",
-          "Un squelette",
-          "Un monstre de Frankenstein",
-          "Une citrouille qui prend vie",
-          "Un épouvantail",
-          "Un savant fou",
-          "Un ogre affamé",
-          "Un mort-vivant qui sort de terre",
-          "Une poupée possédée",
-          "Un clown effrayant",
-          "Un diable avec sa fourche",
-          "Un troll qui garde un pont",
-          "Un corbeau",
-          "Un serpent géant",
-          "Un crapaud",
-          "Un dragon",
-          "Un gobelin",
-          "Un cyclope",
-          "Une gargouille",
-          "Un chevalier sans tête",
-          "Un pirate fantôme",
-          "Un magicien maléfique",
-          "Une plante carnivore",
-          "Une main qui se déplace toute seule",
-          "Un gardien de cimetière",
-          "Une méduse aux cheveux de serpents",
-          "Un rat dans une cave",
-          "Une créature des marais",
-          "Un chasseur de vampires",
-          "Une sorcière qui remue son chaudron",
-          "Un vampire qui déploie sa cape",
-          "Un fantôme qui flotte",
-          "Un zombie qui tend les bras",
-          "Une momie qui se réveille",
-          "Un squelette qui claque des dents",
-          "Un chat qui fait le dos rond",
-          "Une chauve-souris suspendue à l’envers",
-          "Une araignée qui tisse sa toile",
-          "Un monstre caché sous le lit",
-          "Un diable qui ricane en silence",
-          "Un fantôme sous un drap",
-          "Une citrouille au sourire effrayant",
-          "Un extraterrestre",
-          "Un kraken",
-          "Un chien à trois têtes",
-          "Un minotaure",
-          "Un yéti",
-          "La Faucheuse",
-          "Un serpent à deux têtes",
-          "Un arbre hanté",
-          "Un miroir hanté",
-          "Une armure vivante",
-          "Un livre qui vole",
-          "Un chapeau ensorcelé",
-          "Un masque possédé",
-          "Une statue qui s’anime",
-          "Une ombre qui se détache de son propriétaire",
-          "Un œil géant qui observe",
-          "Un ver géant",
-          "Un cheval fantôme",
-          "Un insecte géant",
-          "Un poisson monstrueux"
+          {"id": "hal-easy-001", "text": "Un zombie", "kidFriendly": true},
+          {"id": "hal-easy-002", "text": "Une sorcière sur son balai", "kidFriendly": true},
+          {"id": "hal-easy-003", "text": "Un vampire", "kidFriendly": true},
+          {"id": "hal-easy-004", "text": "Un fantôme", "kidFriendly": true},
+          {"id": "hal-easy-005", "text": "Une momie", "kidFriendly": true},
+          {"id": "hal-easy-006", "text": "Un loup-garou", "kidFriendly": true},
+          {"id": "hal-easy-007", "text": "Une chauve-souris", "kidFriendly": true},
+          {"id": "hal-easy-008", "text": "Une araignée", "kidFriendly": true},
+          {"id": "hal-easy-009", "text": "Un chat noir", "kidFriendly": true},
+          {"id": "hal-easy-010", "text": "Un squelette", "kidFriendly": true},
+          {"id": "hal-easy-011", "text": "Un monstre de Frankenstein"},
+          {"id": "hal-easy-012", "text": "Une citrouille qui prend vie", "kidFriendly": true},
+          {"id": "hal-easy-013", "text": "Un épouvantail", "kidFriendly": true},
+          {"id": "hal-easy-014", "text": "Un savant fou", "kidFriendly": true},
+          {"id": "hal-easy-015", "text": "Un ogre affamé", "kidFriendly": true},
+          {"id": "hal-easy-016", "text": "Un mort-vivant qui sort de terre"},
+          {"id": "hal-easy-017", "text": "Une poupée possédée"},
+          {"id": "hal-easy-018", "text": "Un clown effrayant", "kidFriendly": true},
+          {"id": "hal-easy-019", "text": "Un diable avec sa fourche"},
+          {"id": "hal-easy-020", "text": "Un troll qui garde un pont"},
+          {"id": "hal-easy-021", "text": "Un corbeau", "kidFriendly": true},
+          {"id": "hal-easy-022", "text": "Un serpent géant", "kidFriendly": true},
+          {"id": "hal-easy-023", "text": "Un crapaud", "kidFriendly": true},
+          {"id": "hal-easy-024", "text": "Un dragon", "kidFriendly": true},
+          {"id": "hal-easy-025", "text": "Un gobelin"},
+          {"id": "hal-easy-026", "text": "Un cyclope"},
+          {"id": "hal-easy-027", "text": "Une gargouille"},
+          {"id": "hal-easy-028", "text": "Un chevalier sans tête"},
+          {"id": "hal-easy-029", "text": "Un pirate fantôme", "kidFriendly": true},
+          {"id": "hal-easy-030", "text": "Un magicien maléfique"},
+          {"id": "hal-easy-031", "text": "Une plante carnivore", "kidFriendly": true},
+          {"id": "hal-easy-032", "text": "Une main qui se déplace toute seule"},
+          {"id": "hal-easy-033", "text": "Un gardien de cimetière"},
+          {"id": "hal-easy-034", "text": "Une méduse aux cheveux de serpents"},
+          {"id": "hal-easy-035", "text": "Un rat dans une cave", "kidFriendly": true},
+          {"id": "hal-easy-036", "text": "Une créature des marais"},
+          {"id": "hal-easy-037", "text": "Un chasseur de vampires"},
+          {"id": "hal-easy-038", "text": "Une sorcière qui remue son chaudron", "kidFriendly": true},
+          {"id": "hal-easy-039", "text": "Un vampire qui déploie sa cape", "kidFriendly": true},
+          {"id": "hal-easy-040", "text": "Un fantôme qui flotte", "kidFriendly": true},
+          {"id": "hal-easy-041", "text": "Un zombie qui tend les bras", "kidFriendly": true},
+          {"id": "hal-easy-042", "text": "Une momie qui se réveille", "kidFriendly": true},
+          {"id": "hal-easy-043", "text": "Un squelette qui claque des dents", "kidFriendly": true},
+          {"id": "hal-easy-044", "text": "Un chat qui fait le dos rond", "kidFriendly": true},
+          {"id": "hal-easy-045", "text": "Une chauve-souris suspendue à l’envers"},
+          {"id": "hal-easy-046", "text": "Une araignée qui tisse sa toile", "kidFriendly": true},
+          {"id": "hal-easy-047", "text": "Un monstre caché sous le lit"},
+          {"id": "hal-easy-048", "text": "Un diable qui ricane en silence"},
+          {"id": "hal-easy-049", "text": "Un fantôme sous un drap", "kidFriendly": true},
+          {"id": "hal-easy-050", "text": "Une citrouille au sourire effrayant", "kidFriendly": true},
+          {"id": "hal-easy-051", "text": "Un extraterrestre", "kidFriendly": true},
+          {"id": "hal-easy-052", "text": "Un kraken"},
+          {"id": "hal-easy-053", "text": "Un chien à trois têtes", "kidFriendly": true},
+          {"id": "hal-easy-054", "text": "Un minotaure"},
+          {"id": "hal-easy-055", "text": "Un yéti"},
+          {"id": "hal-easy-056", "text": "La Faucheuse"},
+          {"id": "hal-easy-057", "text": "Un serpent à deux têtes", "kidFriendly": true},
+          {"id": "hal-easy-058", "text": "Un arbre hanté", "kidFriendly": true},
+          {"id": "hal-easy-059", "text": "Un miroir hanté", "kidFriendly": true},
+          {"id": "hal-easy-060", "text": "Une armure vivante"},
+          {"id": "hal-easy-061", "text": "Un livre qui vole", "kidFriendly": true},
+          {"id": "hal-easy-062", "text": "Un chapeau ensorcelé", "kidFriendly": true},
+          {"id": "hal-easy-063", "text": "Un masque possédé"},
+          {"id": "hal-easy-064", "text": "Une statue qui s’anime"},
+          {"id": "hal-easy-065", "text": "Une ombre qui se détache de son propriétaire"},
+          {"id": "hal-easy-066", "text": "Un œil géant qui observe"},
+          {"id": "hal-easy-067", "text": "Un ver géant"},
+          {"id": "hal-easy-068", "text": "Un cheval fantôme"},
+          {"id": "hal-easy-069", "text": "Un insecte géant"},
+          {"id": "hal-easy-070", "text": "Un poisson monstrueux", "kidFriendly": true}
         ]
       },
       "scene": {
         "label": "Scènes",
         "icon": "🕯️",
         "cards": [
-          "Creuser une citrouille",
-          "Récolter des bonbons de porte en porte",
-          "Préparer une potion magique",
-          "Se transformer en loup-garou",
-          "Se réveiller dans un cercueil",
-          "Traverser une maison hantée",
-          "Se faire prendre dans une toile d’araignée",
-          "Fuir un monstre dans le noir",
-          "Enfiler un déguisement trop petit",
-          "Manger un bonbon terriblement acide",
-          "Chasser un fantôme avec un aspirateur",
-          "Lire un grimoire et lancer un sort",
-          "Ouvrir une porte qui fait très peur",
-          "Découvrir une araignée dans ses cheveux",
-          "Se faire poursuivre par son propre balai",
-          "Marcher comme un zombie en perdant un bras",
-          "Essayer de faire peur à quelqu’un",
-          "Allumer une bougie qui s’éteint toute seule",
-          "Emballer quelqu’un comme une momie",
-          "Se regarder dans un miroir et découvrir un monstre",
-          "Essayer d’enlever une toile d’araignée de son visage",
-          "Chercher ses dents de vampire",
-          "Voler sur un balai pendant une tempête",
-          "Marcher dans un cimetière sur la pointe des pieds",
-          "Refermer un cercueil qui refuse de rester fermé",
-          "Se cacher d’un monstre dans un placard",
-          "Découvrir que son ombre bouge toute seule",
-          "Se faire ensorceler et changer en crapaud",
-          "Trouver un trésor dans une tombe",
-          "Sculpter un visage terrifiant dans une citrouille",
-          "Distribuer des bonbons à des petits monstres",
-          "Se battre avec une cape trop longue",
-          "Poursuivre une chauve-souris dans son salon",
-          "Fouiller un sac de bonbons vide",
-          "Faire une potion qui explose au visage",
-          "Marcher dans un couloir plein de fantômes",
-          "S’endormir et se réveiller en zombie",
-          "Tenter de photographier un fantôme invisible",
-          "Arracher une mandragore qui se débat",
-          "Échapper à une plante carnivore",
-          "Dérouler une momie par accident",
-          "Recevoir une invitation apportée par un corbeau",
-          "Ouvrir un grimoire qui mord",
-          "Découvrir un passage secret dans une bibliothèque",
-          "Se faire attraper la cheville par une main sortie de terre",
-          "Essayer de sortir d’un labyrinthe hanté",
-          "Faire léviter une citrouille",
-          "Pêcher un objet au fond d’un chaudron gluant",
-          "Remonter un squelette en se trompant de pièces",
-          "Se déguiser en fantôme avec un drap trop grand",
-          "Essayer d’attraper une citrouille qui roule toute seule",
-          "Chercher une clé dans un bocal rempli de fausses araignées",
-          "S’apercevoir que son costume brille dans le noir",
-          "Entendre un bruit sous le lit et aller vérifier",
-          "Faire croire qu’une main coupée est vivante",
-          "Découvrir que sa potion rend invisible",
-          "Se faire aspirer dans un miroir hanté",
-          "Chercher la sortie dans un nuage de fumée",
-          "Se déguiser en momie avec du papier toilette",
-          "Préparer des biscuits en forme de doigts",
-          "Se réveiller avec des oreilles de loup",
-          "Essayer de garder son sérieux dans un train fantôme",
-          "Découvrir des traces de griffes sur une porte",
-          "Ouvrir une boîte dont sort une chauve-souris",
-          "Mettre une fausse araignée dans une chaussure",
-          "Lire une carte au trésor dans un château hanté",
-          "Se battre avec une décoration qui s’accroche aux vêtements",
-          "Faire semblant d’être une statue puis surprendre les passants",
-          "Découvrir que son ombre a une tête de citrouille",
-          "Courir après son sac de bonbons emporté par le vent"
+          {"id": "hal-scene-001", "text": "Creuser une citrouille", "kidFriendly": true},
+          {"id": "hal-scene-002", "text": "Récolter des bonbons de porte en porte", "kidFriendly": true},
+          {"id": "hal-scene-003", "text": "Préparer une potion magique", "kidFriendly": true},
+          {"id": "hal-scene-004", "text": "Se transformer en loup-garou"},
+          {"id": "hal-scene-005", "text": "Se réveiller dans un cercueil"},
+          {"id": "hal-scene-006", "text": "Traverser une maison hantée", "kidFriendly": true},
+          {"id": "hal-scene-007", "text": "Se faire prendre dans une toile d’araignée", "kidFriendly": true},
+          {"id": "hal-scene-008", "text": "Fuir un monstre dans le noir", "kidFriendly": true},
+          {"id": "hal-scene-009", "text": "Enfiler un déguisement trop petit", "kidFriendly": true},
+          {"id": "hal-scene-010", "text": "Manger un bonbon terriblement acide", "kidFriendly": true},
+          {"id": "hal-scene-011", "text": "Chasser un fantôme avec un aspirateur", "kidFriendly": true},
+          {"id": "hal-scene-012", "text": "Lire un grimoire et lancer un sort"},
+          {"id": "hal-scene-013", "text": "Ouvrir une porte qui fait très peur", "kidFriendly": true},
+          {"id": "hal-scene-014", "text": "Découvrir une araignée dans ses cheveux", "kidFriendly": true},
+          {"id": "hal-scene-015", "text": "Se faire poursuivre par son propre balai", "kidFriendly": true},
+          {"id": "hal-scene-016", "text": "Marcher comme un zombie en perdant un bras"},
+          {"id": "hal-scene-017", "text": "Essayer de faire peur à quelqu’un", "kidFriendly": true},
+          {"id": "hal-scene-018", "text": "Allumer une bougie qui s’éteint toute seule", "kidFriendly": true},
+          {"id": "hal-scene-019", "text": "Emballer quelqu’un comme une momie"},
+          {"id": "hal-scene-020", "text": "Se regarder dans un miroir et découvrir un monstre", "kidFriendly": true},
+          {"id": "hal-scene-021", "text": "Essayer d’enlever une toile d’araignée de son visage", "kidFriendly": true},
+          {"id": "hal-scene-022", "text": "Chercher ses dents de vampire"},
+          {"id": "hal-scene-023", "text": "Voler sur un balai pendant une tempête"},
+          {"id": "hal-scene-024", "text": "Marcher dans un cimetière sur la pointe des pieds"},
+          {"id": "hal-scene-025", "text": "Refermer un cercueil qui refuse de rester fermé"},
+          {"id": "hal-scene-026", "text": "Se cacher d’un monstre dans un placard", "kidFriendly": true},
+          {"id": "hal-scene-027", "text": "Découvrir que son ombre bouge toute seule"},
+          {"id": "hal-scene-028", "text": "Se faire ensorceler et changer en crapaud", "kidFriendly": true},
+          {"id": "hal-scene-029", "text": "Trouver un trésor dans une tombe"},
+          {"id": "hal-scene-030", "text": "Sculpter un visage terrifiant dans une citrouille"},
+          {"id": "hal-scene-031", "text": "Distribuer des bonbons à des petits monstres", "kidFriendly": true},
+          {"id": "hal-scene-032", "text": "Se battre avec une cape trop longue", "kidFriendly": true},
+          {"id": "hal-scene-033", "text": "Poursuivre une chauve-souris dans son salon"},
+          {"id": "hal-scene-034", "text": "Fouiller un sac de bonbons vide", "kidFriendly": true},
+          {"id": "hal-scene-035", "text": "Faire une potion qui explose au visage", "kidFriendly": true},
+          {"id": "hal-scene-036", "text": "Marcher dans un couloir plein de fantômes", "kidFriendly": true},
+          {"id": "hal-scene-037", "text": "S’endormir et se réveiller en zombie"},
+          {"id": "hal-scene-038", "text": "Tenter de photographier un fantôme invisible"},
+          {"id": "hal-scene-039", "text": "Arracher une mandragore qui se débat"},
+          {"id": "hal-scene-040", "text": "Échapper à une plante carnivore"},
+          {"id": "hal-scene-041", "text": "Dérouler une momie par accident"},
+          {"id": "hal-scene-042", "text": "Recevoir une invitation apportée par un corbeau"},
+          {"id": "hal-scene-043", "text": "Ouvrir un grimoire qui mord"},
+          {"id": "hal-scene-044", "text": "Découvrir un passage secret dans une bibliothèque"},
+          {"id": "hal-scene-045", "text": "Se faire attraper la cheville par une main sortie de terre"},
+          {"id": "hal-scene-046", "text": "Essayer de sortir d’un labyrinthe hanté"},
+          {"id": "hal-scene-047", "text": "Faire léviter une citrouille"},
+          {"id": "hal-scene-048", "text": "Pêcher un objet au fond d’un chaudron gluant"},
+          {"id": "hal-scene-049", "text": "Remonter un squelette en se trompant de pièces"},
+          {"id": "hal-scene-050", "text": "Se déguiser en fantôme avec un drap trop grand", "kidFriendly": true},
+          {"id": "hal-scene-051", "text": "Essayer d’attraper une citrouille qui roule toute seule", "kidFriendly": true},
+          {"id": "hal-scene-052", "text": "Chercher une clé dans un bocal rempli de fausses araignées"},
+          {"id": "hal-scene-053", "text": "S’apercevoir que son costume brille dans le noir"},
+          {"id": "hal-scene-054", "text": "Entendre un bruit sous le lit et aller vérifier"},
+          {"id": "hal-scene-055", "text": "Faire croire qu’une main coupée est vivante"},
+          {"id": "hal-scene-056", "text": "Découvrir que sa potion rend invisible"},
+          {"id": "hal-scene-057", "text": "Se faire aspirer dans un miroir hanté"},
+          {"id": "hal-scene-058", "text": "Chercher la sortie dans un nuage de fumée"},
+          {"id": "hal-scene-059", "text": "Se déguiser en momie avec du papier toilette", "kidFriendly": true},
+          {"id": "hal-scene-060", "text": "Préparer des biscuits en forme de doigts"},
+          {"id": "hal-scene-061", "text": "Se réveiller avec des oreilles de loup"},
+          {"id": "hal-scene-062", "text": "Essayer de garder son sérieux dans un train fantôme"},
+          {"id": "hal-scene-063", "text": "Découvrir des traces de griffes sur une porte"},
+          {"id": "hal-scene-064", "text": "Ouvrir une boîte dont sort une chauve-souris", "kidFriendly": true},
+          {"id": "hal-scene-065", "text": "Mettre une fausse araignée dans une chaussure", "kidFriendly": true},
+          {"id": "hal-scene-066", "text": "Lire une carte au trésor dans un château hanté"},
+          {"id": "hal-scene-067", "text": "Se battre avec une décoration qui s’accroche aux vêtements"},
+          {"id": "hal-scene-068", "text": "Faire semblant d’être une statue puis surprendre les passants", "kidFriendly": true},
+          {"id": "hal-scene-069", "text": "Découvrir que son ombre a une tête de citrouille"},
+          {"id": "hal-scene-070", "text": "Courir après son sac de bonbons emporté par le vent", "kidFriendly": true}
         ]
       },
       "crazy": {
         "label": "Délire",
         "icon": "🦇",
         "cards": [
-          "Un vampire chez le dentiste",
-          "Un zombie qui fait du yoga",
-          "Une sorcière en panne de balai",
-          "Un fantôme qui a peur du noir",
-          "Un squelette qui essaie de faire des pompes",
-          "Une momie qui se prend les pieds dans ses bandelettes",
-          "Un loup-garou qui se fait toiletter",
-          "Une citrouille qui danse le disco",
-          "Frankenstein qui apprend le ballet",
-          "Un vampire qui mange de l’ail par erreur",
-          "Un zombie qui court après un bus",
-          "Une sorcière qui rate son atterrissage",
-          "Un fantôme coincé dans un mur",
-          "Un monstre qui prend un selfie",
-          "Une araignée qui met ses huit chaussures",
-          "Un squelette qui joue de la batterie",
-          "Un épouvantail qui a peur des oiseaux",
-          "Un chat noir qui marche sur un sol brûlant",
-          "Un vampire qui essaie de mettre de la crème solaire",
-          "Une momie qui ouvre un cadeau avec ses bandelettes",
-          "Un zombie qui fait ses courses au supermarché",
-          "Une sorcière qui passe le permis de balai",
-          "Un vampire qui essaie de se voir dans un miroir",
-          "Un fantôme qui éternue dans son drap",
-          "Un loup-garou qui joue à rapporter la balle",
-          "Un squelette qui essaie de gonfler un ballon",
-          "Une momie qui fait du patin à roulettes",
-          "Frankenstein qui monte un meuble",
-          "Une citrouille qui essaie de rentrer dans un pantalon",
-          "Un diable qui se brûle avec sa soupe",
-          "Un dragon qui a le hoquet",
-          "Un zombie qui apprend à faire du moonwalk",
-          "Une sorcière qui commande une pizza",
-          "Un vampire qui perd son dentier",
-          "Un fantôme qui essaie de porter une valise",
-          "Un loup-garou qui essaie de se raser",
-          "Une araignée qui tricote un pull",
-          "Un squelette qui se pèse et se trouve trop maigre",
-          "Une momie qui se coiffe pour un rendez-vous",
-          "Un monstre qui a peur d’une souris",
-          "Un épouvantail qui prend des vacances à la plage",
-          "Un chat noir qui essaie de faire de la magie",
-          "Un vampire qui fuit un rayon de soleil dans son salon",
-          "Une sorcière dont le chapeau refuse de tenir",
-          "Un zombie qui participe à un concours de danse",
-          "Un fantôme qui essaie de manger des spaghettis",
-          "Un gobelin qui emballe un cadeau",
-          "Frankenstein qui essaie d’enfiler une aiguille",
-          "Une chauve-souris qui utilise un parapluie",
-          "Une citrouille qui essaie de se brosser les dents",
-          "Un vampire qui essaie de boire avec une paille trouée",
-          "Une sorcière qui utilise son balai comme aspirateur",
-          "Un zombie qui passe un entretien d’embauche",
-          "Un squelette qui se casse en essayant d’éternuer",
-          "Un loup-garou qui commande chez le coiffeur",
-          "Un fantôme qui cherche ses clés dans ses poches",
-          "Une momie qui essaie de faire un nœud papillon",
-          "Un dragon qui souffle des bulles au lieu du feu",
-          "Une citrouille qui essaie de faire du hula-hoop",
-          "Un monstre qui apprend à faire un cœur avec ses doigts",
-          "Une araignée qui essaie de faire la queue comme tout le monde",
-          "Un vampire qui goûte une glace trop froide",
-          "Un zombie qui essaie un fauteuil de massage",
-          "Une sorcière qui joue au bowling avec des citrouilles",
-          "Un squelette qui se fait contrôler à l’aéroport",
-          "Un fantôme qui tente de souffler une bougie",
-          "Une momie qui se fait prendre dans une porte tournante",
-          "Un épouvantail qui essaie de se gratter le dos",
-          "Un extraterrestre qui découvre un grille-pain",
-          "Un yéti qui essaie de se sécher les cheveux"
+          {"id": "hal-crazy-001", "text": "Un vampire chez le dentiste", "kidFriendly": true},
+          {"id": "hal-crazy-002", "text": "Un zombie qui fait du yoga"},
+          {"id": "hal-crazy-003", "text": "Une sorcière en panne de balai", "kidFriendly": true},
+          {"id": "hal-crazy-004", "text": "Un fantôme qui a peur du noir", "kidFriendly": true},
+          {"id": "hal-crazy-005", "text": "Un squelette qui essaie de faire des pompes", "kidFriendly": true},
+          {"id": "hal-crazy-006", "text": "Une momie qui se prend les pieds dans ses bandelettes", "kidFriendly": true},
+          {"id": "hal-crazy-007", "text": "Un loup-garou qui se fait toiletter"},
+          {"id": "hal-crazy-008", "text": "Une citrouille qui danse le disco"},
+          {"id": "hal-crazy-009", "text": "Frankenstein qui apprend le ballet"},
+          {"id": "hal-crazy-010", "text": "Un vampire qui mange de l’ail par erreur"},
+          {"id": "hal-crazy-011", "text": "Un zombie qui court après un bus"},
+          {"id": "hal-crazy-012", "text": "Une sorcière qui rate son atterrissage", "kidFriendly": true},
+          {"id": "hal-crazy-013", "text": "Un fantôme coincé dans un mur", "kidFriendly": true},
+          {"id": "hal-crazy-014", "text": "Un monstre qui prend un selfie", "kidFriendly": true},
+          {"id": "hal-crazy-015", "text": "Une araignée qui met ses huit chaussures", "kidFriendly": true},
+          {"id": "hal-crazy-016", "text": "Un squelette qui joue de la batterie", "kidFriendly": true},
+          {"id": "hal-crazy-017", "text": "Un épouvantail qui a peur des oiseaux", "kidFriendly": true},
+          {"id": "hal-crazy-018", "text": "Un chat noir qui marche sur un sol brûlant", "kidFriendly": true},
+          {"id": "hal-crazy-019", "text": "Un vampire qui essaie de mettre de la crème solaire"},
+          {"id": "hal-crazy-020", "text": "Une momie qui ouvre un cadeau avec ses bandelettes"},
+          {"id": "hal-crazy-021", "text": "Un zombie qui fait ses courses au supermarché", "kidFriendly": true},
+          {"id": "hal-crazy-022", "text": "Une sorcière qui passe le permis de balai"},
+          {"id": "hal-crazy-023", "text": "Un vampire qui essaie de se voir dans un miroir"},
+          {"id": "hal-crazy-024", "text": "Un fantôme qui éternue dans son drap", "kidFriendly": true},
+          {"id": "hal-crazy-025", "text": "Un loup-garou qui joue à rapporter la balle", "kidFriendly": true},
+          {"id": "hal-crazy-026", "text": "Un squelette qui essaie de gonfler un ballon", "kidFriendly": true},
+          {"id": "hal-crazy-027", "text": "Une momie qui fait du patin à roulettes", "kidFriendly": true},
+          {"id": "hal-crazy-028", "text": "Frankenstein qui monte un meuble"},
+          {"id": "hal-crazy-029", "text": "Une citrouille qui essaie de rentrer dans un pantalon", "kidFriendly": true},
+          {"id": "hal-crazy-030", "text": "Un diable qui se brûle avec sa soupe", "kidFriendly": true},
+          {"id": "hal-crazy-031", "text": "Un dragon qui a le hoquet", "kidFriendly": true},
+          {"id": "hal-crazy-032", "text": "Un zombie qui apprend à faire du moonwalk"},
+          {"id": "hal-crazy-033", "text": "Une sorcière qui commande une pizza", "kidFriendly": true},
+          {"id": "hal-crazy-034", "text": "Un vampire qui perd son dentier"},
+          {"id": "hal-crazy-035", "text": "Un fantôme qui essaie de porter une valise"},
+          {"id": "hal-crazy-036", "text": "Un loup-garou qui essaie de se raser"},
+          {"id": "hal-crazy-037", "text": "Une araignée qui tricote un pull"},
+          {"id": "hal-crazy-038", "text": "Un squelette qui se pèse et se trouve trop maigre"},
+          {"id": "hal-crazy-039", "text": "Une momie qui se coiffe pour un rendez-vous"},
+          {"id": "hal-crazy-040", "text": "Un monstre qui a peur d’une souris", "kidFriendly": true},
+          {"id": "hal-crazy-041", "text": "Un épouvantail qui prend des vacances à la plage"},
+          {"id": "hal-crazy-042", "text": "Un chat noir qui essaie de faire de la magie"},
+          {"id": "hal-crazy-043", "text": "Un vampire qui fuit un rayon de soleil dans son salon"},
+          {"id": "hal-crazy-044", "text": "Une sorcière dont le chapeau refuse de tenir"},
+          {"id": "hal-crazy-045", "text": "Un zombie qui participe à un concours de danse"},
+          {"id": "hal-crazy-046", "text": "Un fantôme qui essaie de manger des spaghettis", "kidFriendly": true},
+          {"id": "hal-crazy-047", "text": "Un gobelin qui emballe un cadeau"},
+          {"id": "hal-crazy-048", "text": "Frankenstein qui essaie d’enfiler une aiguille"},
+          {"id": "hal-crazy-049", "text": "Une chauve-souris qui utilise un parapluie", "kidFriendly": true},
+          {"id": "hal-crazy-050", "text": "Une citrouille qui essaie de se brosser les dents", "kidFriendly": true},
+          {"id": "hal-crazy-051", "text": "Un vampire qui essaie de boire avec une paille trouée", "kidFriendly": true},
+          {"id": "hal-crazy-052", "text": "Une sorcière qui utilise son balai comme aspirateur", "kidFriendly": true},
+          {"id": "hal-crazy-053", "text": "Un zombie qui passe un entretien d’embauche"},
+          {"id": "hal-crazy-054", "text": "Un squelette qui se casse en essayant d’éternuer"},
+          {"id": "hal-crazy-055", "text": "Un loup-garou qui commande chez le coiffeur"},
+          {"id": "hal-crazy-056", "text": "Un fantôme qui cherche ses clés dans ses poches", "kidFriendly": true},
+          {"id": "hal-crazy-057", "text": "Une momie qui essaie de faire un nœud papillon"},
+          {"id": "hal-crazy-058", "text": "Un dragon qui souffle des bulles au lieu du feu", "kidFriendly": true},
+          {"id": "hal-crazy-059", "text": "Une citrouille qui essaie de faire du hula-hoop"},
+          {"id": "hal-crazy-060", "text": "Un monstre qui apprend à faire un cœur avec ses doigts", "kidFriendly": true},
+          {"id": "hal-crazy-061", "text": "Une araignée qui essaie de faire la queue comme tout le monde"},
+          {"id": "hal-crazy-062", "text": "Un vampire qui goûte une glace trop froide", "kidFriendly": true},
+          {"id": "hal-crazy-063", "text": "Un zombie qui essaie un fauteuil de massage"},
+          {"id": "hal-crazy-064", "text": "Une sorcière qui joue au bowling avec des citrouilles", "kidFriendly": true},
+          {"id": "hal-crazy-065", "text": "Un squelette qui se fait contrôler à l’aéroport"},
+          {"id": "hal-crazy-066", "text": "Un fantôme qui tente de souffler une bougie", "kidFriendly": true},
+          {"id": "hal-crazy-067", "text": "Une momie qui se fait prendre dans une porte tournante"},
+          {"id": "hal-crazy-068", "text": "Un épouvantail qui essaie de se gratter le dos", "kidFriendly": true},
+          {"id": "hal-crazy-069", "text": "Un extraterrestre qui découvre un grille-pain"},
+          {"id": "hal-crazy-070", "text": "Un yéti qui essaie de se sécher les cheveux", "kidFriendly": true}
         ]
       }
     }
@@ -474,198 +481,132 @@ const dares = [
 {solo:'Fais un discours de 10 secondes dans une langue entièrement inventée.',group:'Faites une conversation de 10 secondes dans une langue entièrement inventée.'},
 {solo:'Invente un super-pouvoir inutile et montre comment il fonctionne.',group:'Inventez chacun un super-pouvoir inutile et montrez-le en un geste.'}
 ];
-// Editorial opt-in selection: concrete vocabulary and familiar situations.
-// New cards remain outside the child filter until explicitly reviewed.
-const kidsSelection = {
-  "expressions": [
-    "Avoir un chat dans la gorge",
-    "Donner sa langue au chat",
-    "Tomber dans les pommes",
-    "Avoir la tête dans les nuages",
-    "Avoir les yeux plus gros que le ventre",
-    "Avoir un poil dans la main",
-    "Avoir la main verte",
-    "Avoir le cœur sur la main",
-    "Se creuser la tête",
-    "Casser les pieds à quelqu’un",
-    "Raconter des salades",
-    "Manger sur le pouce",
-    "Avoir la langue bien pendue",
-    "Marcher sur des œufs",
-    "Jeter l’éponge",
-    "Se serrer la ceinture",
-    "Jouer avec le feu",
-    "Faire les gros yeux",
-    "Avoir l’eau à la bouche",
-    "Prendre la mouche",
-    "Avoir mangé du lion",
-    "Avoir une mémoire de poisson rouge",
-    "Avoir une faim de loup",
-    "Être une poule mouillée",
-    "Faire un froid de canard",
-    "Pleuvoir des cordes",
-    "Faire la grasse matinée",
-    "Faire l’autruche",
-    "Se regarder le nombril",
-    "Se lever du pied gauche",
-    "Avoir des fourmis dans les jambes",
-    "Avoir la tête comme une pastèque",
-    "Avoir un appétit d’oiseau",
-    "Se noyer dans un verre d’eau"
-  ],
-  "halloween": [
-    "Un zombie",
-    "Une sorcière sur son balai",
-    "Un vampire",
-    "Un fantôme",
-    "Une momie",
-    "Un loup-garou",
-    "Une chauve-souris",
-    "Une araignée",
-    "Un chat noir",
-    "Un squelette",
-    "Une citrouille qui prend vie",
-    "Un épouvantail",
-    "Un savant fou",
-    "Un ogre affamé",
-    "Un clown effrayant",
-    "Un corbeau",
-    "Un serpent géant",
-    "Un crapaud",
-    "Un dragon",
-    "Un pirate fantôme",
-    "Une plante carnivore",
-    "Un rat dans une cave",
-    "Une sorcière qui remue son chaudron",
-    "Un vampire qui déploie sa cape",
-    "Un fantôme qui flotte",
-    "Un zombie qui tend les bras",
-    "Une momie qui se réveille",
-    "Un squelette qui claque des dents",
-    "Un chat qui fait le dos rond",
-    "Une araignée qui tisse sa toile",
-    "Un fantôme sous un drap",
-    "Une citrouille au sourire effrayant",
-    "Un extraterrestre",
-    "Un chien à trois têtes",
-    "Un serpent à deux têtes",
-    "Un arbre hanté",
-    "Un miroir hanté",
-    "Un livre qui vole",
-    "Un chapeau ensorcelé",
-    "Un poisson monstrueux",
-    "Creuser une citrouille",
-    "Récolter des bonbons de porte en porte",
-    "Préparer une potion magique",
-    "Traverser une maison hantée",
-    "Se faire prendre dans une toile d’araignée",
-    "Fuir un monstre dans le noir",
-    "Enfiler un déguisement trop petit",
-    "Manger un bonbon terriblement acide",
-    "Chasser un fantôme avec un aspirateur",
-    "Ouvrir une porte qui fait très peur",
-    "Découvrir une araignée dans ses cheveux",
-    "Se faire poursuivre par son propre balai",
-    "Essayer de faire peur à quelqu’un",
-    "Allumer une bougie qui s’éteint toute seule",
-    "Se regarder dans un miroir et découvrir un monstre",
-    "Essayer d’enlever une toile d’araignée de son visage",
-    "Se cacher d’un monstre dans un placard",
-    "Se faire ensorceler et changer en crapaud",
-    "Distribuer des bonbons à des petits monstres",
-    "Se battre avec une cape trop longue",
-    "Fouiller un sac de bonbons vide",
-    "Faire une potion qui explose au visage",
-    "Marcher dans un couloir plein de fantômes",
-    "Se déguiser en fantôme avec un drap trop grand",
-    "Essayer d’attraper une citrouille qui roule toute seule",
-    "Se déguiser en momie avec du papier toilette",
-    "Ouvrir une boîte dont sort une chauve-souris",
-    "Mettre une fausse araignée dans une chaussure",
-    "Faire semblant d’être une statue puis surprendre les passants",
-    "Courir après son sac de bonbons emporté par le vent",
-    "Un vampire chez le dentiste",
-    "Une sorcière en panne de balai",
-    "Un fantôme qui a peur du noir",
-    "Un squelette qui essaie de faire des pompes",
-    "Une momie qui se prend les pieds dans ses bandelettes",
-    "Une sorcière qui rate son atterrissage",
-    "Un fantôme coincé dans un mur",
-    "Un monstre qui prend un selfie",
-    "Une araignée qui met ses huit chaussures",
-    "Un squelette qui joue de la batterie",
-    "Un épouvantail qui a peur des oiseaux",
-    "Un chat noir qui marche sur un sol brûlant",
-    "Un zombie qui fait ses courses au supermarché",
-    "Un fantôme qui éternue dans son drap",
-    "Un loup-garou qui joue à rapporter la balle",
-    "Un squelette qui essaie de gonfler un ballon",
-    "Une momie qui fait du patin à roulettes",
-    "Une citrouille qui essaie de rentrer dans un pantalon",
-    "Un diable qui se brûle avec sa soupe",
-    "Un dragon qui a le hoquet",
-    "Une sorcière qui commande une pizza",
-    "Un monstre qui a peur d’une souris",
-    "Un fantôme qui essaie de manger des spaghettis",
-    "Une chauve-souris qui utilise un parapluie",
-    "Une citrouille qui essaie de se brosser les dents",
-    "Un vampire qui essaie de boire avec une paille trouée",
-    "Une sorcière qui utilise son balai comme aspirateur",
-    "Un fantôme qui cherche ses clés dans ses poches",
-    "Un dragon qui souffle des bulles au lieu du feu",
-    "Un monstre qui apprend à faire un cœur avec ses doigts",
-    "Un vampire qui goûte une glace trop froide",
-    "Une sorcière qui joue au bowling avec des citrouilles",
-    "Un fantôme qui tente de souffler une bougie",
-    "Un épouvantail qui essaie de se gratter le dos",
-    "Un yéti qui essaie de se sécher les cheveux"
-  ]
-};
-const kidsKeys = new Set(Object.entries(kidsSelection).flatMap(([theme,texts])=>texts.map(text=>theme+'|'+text)));
-const cards=Object.entries(themes).flatMap(([theme,data])=>Object.entries(data.groups).flatMap(([level,group])=>group.cards.map((text,index)=>({id:theme+'-'+level+'-'+index,theme,level,text,kidFriendly:kidsKeys.has(theme+'|'+text)}))));
-const $=id=>document.getElementById(id);
-let theme='expressions',level='all',kidsOnly=false,bag=[],current=null,hidden=false,round=1,drawn=0;
-let isSpecial=false,outcome=null,currentDare=null,dareBag=[],untilSpecial=nextSpecial();
-let remaining=Number($('duration').value),deadline=0,interval=null,timerState='ready';
+// Seules les cartes explicitement sélectionnées sont accessibles en mode 7 ans.
+const cards = Object.entries(themes).flatMap(([theme, data]) =>
+ Object.entries(data.groups).flatMap(([level, group]) =>
+  group.cards.map(card => ({...card, theme, level}))));
+const $ = id => document.getElementById(id);
+const preferencesKey = 'mimes.preferences.v1';
+let theme='expressions', level='all', kidsOnly=false;
+let current=null, hidden=false, handoff=false;
+let isSpecial=false, outcome=null, currentDare=null, dareBag=[], untilSpecial=nextSpecial();
+let remainingMs=0, deadline=0, interval=null, timerState='ready';
 let fitRequest=null;
+const played = new Set();
+const lastByTheme = new Map();
+
+function storageWarning(){
+ $('storage-note').textContent='Stockage indisponible. Vérifie le filtre 7 ans à chaque ouverture.';
+}
+function restorePreferences(){
+ let prefs = {};
+ try {
+  prefs = JSON.parse(localStorage.getItem(preferencesKey)) || {};
+ } catch { storageWarning(); }
+ const valid = (id,value) => Array.from($(id).options).some(option => option.value === value);
+ theme = valid('theme',prefs.theme) ? prefs.theme : 'expressions';
+ level = valid('category',prefs.level) ? prefs.level : 'all';
+ kidsOnly = prefs.kidsOnly === true;
+ $('theme').value = theme;
+ $('kids-only').checked = kidsOnly;
+ $('specials').checked = prefs.specials !== false;
+ $('duration').value = valid('duration',prefs.duration) ? prefs.duration : '60';
+}
+function savePreferences(){
+ try {
+  localStorage.setItem(preferencesKey, JSON.stringify({
+   theme, level, kidsOnly, specials:$('specials').checked, duration:$('duration').value
+  }));
+ } catch { storageWarning(); }
+}
 function nextSpecial(){return 4+Math.floor(Math.random()*3);}
 function shuffle(list){const out=[...list];for(let i=out.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[out[i],out[j]]=[out[j],out[i]];}return out;}
 function themePool(){return cards.filter(c=>c.theme===theme&&(!kidsOnly||c.kidFriendly));}
 function pool(){return themePool().filter(c=>level==='all'||c.level===level);}
-function fill(){bag=shuffle(pool());if(current&&bag.length>1&&bag.at(-1).id===current.id){[bag[0],bag[bag.length-1]]=[bag[bag.length-1],bag[0]];}drawn=0;}
+function nextCard(){
+ const eligible = pool();
+ let available = eligible.filter(card => !played.has(card.id));
+ if (!available.length) {
+  // Seule la sélection épuisée recommence, même si d’autres thèmes ont été joués.
+  for (const card of eligible) played.delete(card.id);
+  available = eligible.length > 1 ? eligible.filter(card => card.id !== lastByTheme.get(theme)) : eligible;
+ }
+ const card = available[Math.floor(Math.random()*available.length)];
+ if (card) {
+  played.add(card.id);
+  lastByTheme.set(theme,card.id);
+ }
+ return card;
+}
 function stopInterval(){if(interval!==null)clearInterval(interval);interval=null;}
 function paintClock(){
- const disabled=Number($('duration').value)===0;
- $('clock').textContent=disabled?'∞':Math.floor(remaining/60)+':'+String(remaining%60).padStart(2,'0');
- $('clock').classList.toggle('urgent',!disabled&&remaining<=10);
+ const disabled=$('duration').value==='0';
+ const seconds=Math.ceil(remainingMs/1000);
+ $('clock').textContent=disabled?'∞':Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0');
+ $('clock').classList.toggle('urgent',!disabled&&seconds<=10);
  $('start').disabled=!current||Boolean(outcome)||disabled;
- $('reset-timer').disabled=!current||Boolean(outcome)||disabled;
+ $('reset-timer').disabled=$('start').disabled;
  $('start').textContent=timerState==='running'?'Ⅱ Pause':timerState==='paused'?'▶ Reprendre':timerState==='ended'?'↻ Rejouer':'▶ Chrono';
- $('timer-label').textContent=outcome?'Gage révélé':disabled?'Sans chrono':timerState==='running'?'Ça mime !':timerState==='paused'?'En pause':timerState==='ended'?'Temps écoulé':'À ton rythme';
- $('timer-detail').textContent=outcome?'Au tour des joueurs':disabled?'Jouez à votre rythme':timerState==='ended'&&isSpecial?'Trouvé à temps ?':timerState==='running'?'À vous de deviner':timerState==='paused'?'Reprenez quand vous voulez':'Chrono facultatif';
+ $('timer-label').textContent=disabled?'Sans chrono':timerState==='running'?'Ça mime !':timerState==='paused'?'En pause':timerState==='ended'?'Temps écoulé':'À ton rythme';
+ $('timer-detail').textContent=disabled?'Jouez à votre rythme':timerState==='ended'&&isSpecial?'Trouvé à temps ?':timerState==='running'?'À vous de deviner':timerState==='paused'?'Reprenez quand vous voulez':'Chrono facultatif';
 }
-function resetTimer(){stopInterval();remaining=Number($('duration').value);timerState='ready';paintClock();}
-function tick(){remaining=Math.max(0,Math.ceil((deadline-Date.now())/1000));if(remaining===0){stopInterval();timerState='ended';$('announcement').textContent='Temps écoulé. Confirmez le résultat si cette carte a un gage.';}paintClock();}
+function resetTimer(){
+ stopInterval();
+ remainingMs=Number($('duration').value)*1000;
+ timerState='ready';
+ paintClock();
+}
+function tick(){
+ remainingMs=Math.max(0,deadline-Date.now());
+ if(!remainingMs){
+  stopInterval();
+  timerState='ended';
+  $('announcement').textContent=isSpecial?'Temps écoulé. Confirmez le résultat.':'Temps écoulé.';
+ }
+ paintClock();
+}
+function pauseTimer(){
+ if(timerState!=='running')return;
+ tick();
+ if(timerState==='ended')return;
+ stopInterval();
+ timerState='paused';
+ paintClock();
+}
 function fitCard(){
  if(fitRequest!==null)cancelAnimationFrame(fitRequest);
  fitRequest=requestAnimationFrame(()=>{
   fitRequest=null;
   const prompt=$('prompt'),body=$('card-body');
+  body.classList.remove('compact');
   prompt.style.fontSize='';
+  if(body.scrollHeight>body.clientHeight+1)body.classList.add('compact');
   let size=parseFloat(getComputedStyle(prompt).fontSize);
   while(body.scrollHeight>body.clientHeight+1&&size>18){size--;prompt.style.fontSize=size+'px';}
  });
 }
 function render(){
+ const selection=pool();
+ const count=selection.filter(card=>played.has(card.id)).length;
+ $('card').classList.toggle('handoff',handoff);
+ $('controls').hidden=handoff;
+ $('reveal').hidden=!handoff;
+ $('timerbar').hidden=Boolean(outcome);
+ $('card-body').scrollTop=0;
  $('card').classList.toggle('special',isSpecial&&!outcome);
  $('card').classList.toggle('result',Boolean(outcome));
- $('special-badge').hidden=!isSpecial;
+ $('special-badge').hidden=!isSpecial||Boolean(outcome&&hidden);
  $('special-badge').textContent=outcome?'✦ Gage révélé':'✦ Carte à gage';
  $('recipient').hidden=true;$('recipient').textContent='';
  const group=current?themes[current.theme].groups[current.level]:null;
- if(!current){
+ if(handoff){
+  $('tag').textContent='Au tour suivant';
+  $('icon').textContent='🤫';
+  $('prompt').textContent='Passe le téléphone';
+  $('hint').textContent='À toi de mimer ? Garde l’écran pour toi.';
+ }else if(!current){
   $('tag').textContent=kidsOnly?'Sélection 7 ans':'À toi de jouer';$('icon').textContent=themes[theme].icon;
-  $('prompt').textContent=pool().length?'On tire la première ?':'Aucune carte pour ce filtre';$('hint').textContent=pool().length?'Garde la carte pour toi, puis fais deviner sans un mot.':'Change de catégorie ou désactive le filtre 7 ans.';
+  $('prompt').textContent=selection.length?'On tire la première ?':'Aucune carte pour ce filtre';$('hint').textContent=selection.length?'Garde la carte pour toi, puis fais deviner sans un mot.':'Change de catégorie ou désactive le filtre 7 ans.';
  }else if(hidden){
   $('tag').textContent=outcome?'Gage caché':'À vous de deviner';$('icon').textContent='🙈';
   $('prompt').textContent=outcome?'Un petit secret…':'Chut… ça mime !';
@@ -674,7 +615,7 @@ function render(){
   $('tag').textContent='Le défi d’après-mime';$('icon').textContent=outcome==='found'?'🎭':'👥';
   $('recipient').hidden=false;$('recipient').textContent=outcome==='found'?'Le mime a un gage':'Les autres joueurs ont un gage';
   $('prompt').textContent=outcome==='found'?currentDare.solo:currentDare.group;
-  $('hint').textContent='À faire maintenant… ou passez si vous préférez.';
+  $('hint').textContent='C’était « '+current.text+' »';
  }else{
   $('tag').textContent=group.label+' · à mimer';$('icon').textContent=group.icon;
   $('prompt').textContent=current.text;
@@ -683,31 +624,59 @@ function render(){
  $('hide').disabled=!current;
  $('hide').setAttribute('aria-pressed',String(hidden));
  $('hide').textContent=hidden?(outcome?'👀 Voir le gage':'👀 Voir la carte'):(outcome?'🙈 Cacher le gage':'🙈 Cacher la carte');
- $('draw').disabled=pool().length===0;
+ $('draw').disabled=handoff||selection.length===0;
  $('draw').textContent=!current?'🎲 Tirer une carte':isSpecial&&!outcome?'↗ Passer':'🎲 Suivante';
  $('outcomes').hidden=!current||!isSpecial||Boolean(outcome);
- $('control-note').textContent=isSpecial&&!outcome?'Indiquez le résultat pour révéler le gage.':outcome?'Faites le gage, puis passez à la carte suivante.':kidsOnly?'Filtre 7 ans activé · réglages en haut':'Un mime sans parler · les réglages sont en haut';
- $('status').textContent=drawn+' / '+pool().length+' cartes';
- $('bottom-note').textContent=(kidsOnly?'7 ans · ':'')+(outcome?(outcome==='found'?'Mime trouvé ✓':'Mime non trouvé'):'Paquet '+round+' · sans répétition');
+ $('control-note').textContent=isSpecial&&!outcome?'Indiquez le résultat pour révéler le gage.':outcome?(hidden?'Le gage et la réponse sont cachés.':'Faites le gage ou passez au tour suivant.'):kidsOnly?'Filtre 7 ans activé · réglages en haut':'Un mime sans parler · les réglages sont en haut';
+ $('status').textContent=count+' / '+selection.length+' cartes';
+ $('bottom-note').textContent=(kidsOnly?'7 ans · ':'')+(outcome?(outcome==='found'?'Mime trouvé ✓':'Mime non trouvé'):count===selection.length?'Paquet terminé':'Sans répétition');
  paintClock();fitCard();
 }
 function animate(){const card=$('card');card.classList.remove('pop');void card.offsetWidth;card.classList.add('pop');}
+function prepareTurn(){
+ current=null;
+ handoff=played.size>0;
+ hidden=false;
+ isSpecial=false;
+ outcome=null;
+ currentDare=null;
+ $('announcement').textContent='';
+ resetTimer();
+ render();
+}
 function draw(){
- if(!pool().length)return;
- if(!bag.length){round++;fill();}
- current=bag.pop();drawn++;hidden=false;isSpecial=false;outcome=null;currentDare=null;
- if($('specials').checked){untilSpecial--;if(untilSpecial<=0){isSpecial=true;untilSpecial=nextSpecial();}}
- resetTimer();render();animate();
+ const card=nextCard();
+ if(!card)return;
+ current=card;
+ handoff=false;
+ hidden=false;
+ isSpecial=false;
+ if($('specials').checked && --untilSpecial<=0){
+  isSpecial=true;
+  untilSpecial=nextSpecial();
+ }
+ render();
+ animate();
 }
 function resolve(result){
  if(!current||!isSpecial||outcome)return;
- stopInterval();timerState='ready';outcome=result;hidden=false;
+ stopInterval();
+ timerState='ready';
+ outcome=result;
+ hidden=false;
  if(!dareBag.length)dareBag=shuffle(dares);
  currentDare=dareBag.pop();
- render();animate();
+ render();
+ animate();
  $('announcement').textContent=result==='found'?'Trouvé ! Celui qui mime a un gage.':'Pas trouvé. Les autres joueurs ont un gage.';
 }
-function resetGame(){current=null;hidden=false;isSpecial=false;outcome=null;currentDare=null;dareBag=[];untilSpecial=nextSpecial();round=1;fill();resetTimer();$('announcement').textContent='';render();}
+function resetGame(){
+ played.clear();
+ lastByTheme.clear();
+ dareBag=[];
+ untilSpecial=nextSpecial();
+ prepareTurn();
+}
 function updateTheme(){
  const available=themePool();
  if(level!=='all'&&!available.some(c=>c.level===level))level='all';
@@ -720,27 +689,53 @@ function updateTheme(){
  }
  $('category').value=level;
 }
-$('theme').addEventListener('change',()=>{theme=$('theme').value;level='all';updateTheme();resetGame();});
-$('category').addEventListener('change',()=>{level=$('category').value;updateTheme();resetGame();});
-$('kids-only').addEventListener('change',()=>{kidsOnly=$('kids-only').checked;updateTheme();resetGame();});
-$('draw').addEventListener('click',draw);
+function changeSelection(){
+ updateTheme();
+ savePreferences();
+ prepareTurn();
+}
+$('theme').addEventListener('change',()=>{theme=$('theme').value;level='all';changeSelection();});
+$('category').addEventListener('change',()=>{level=$('category').value;changeSelection();});
+$('kids-only').addEventListener('change',()=>{kidsOnly=$('kids-only').checked;changeSelection();});
+$('draw').addEventListener('click',()=>{
+ if(handoff)return;
+ if(!current){draw();return;}
+ prepareTurn();
+ animate();
+ $('reveal').focus({preventScroll:true});
+});
+$('reveal').addEventListener('click',()=>{
+ if(!handoff)return;
+ draw();
+ $('hide').focus({preventScroll:true});
+});
 $('hide').addEventListener('click',()=>{if(current){hidden=!hidden;render();}});
 $('found').addEventListener('click',()=>resolve('found'));
 $('missed').addEventListener('click',()=>resolve('missed'));
-$('duration').addEventListener('change',resetTimer);
+$('duration').addEventListener('change',()=>{resetTimer();savePreferences();});
+$('specials').addEventListener('change',()=>{
+ untilSpecial=nextSpecial();
+ if(!$('specials').checked&&!outcome)isSpecial=false;
+ savePreferences();
+ render();
+});
 $('reset-timer').addEventListener('click',resetTimer);
-$('specials').addEventListener('change',()=>{untilSpecial=nextSpecial();if(!$('specials').checked&&!outcome)isSpecial=false;render();});
 $('reset').addEventListener('click',()=>{resetGame();$('settings').close();});
 $('start').addEventListener('click',()=>{
- if(!current||outcome||Number($('duration').value)===0)return;
- if(timerState==='running'){tick();if(timerState!=='ended'){stopInterval();timerState='paused';}paintClock();return;}
- if(remaining===0)remaining=Number($('duration').value);
- hidden=true;deadline=Date.now()+remaining*1000;timerState='running';interval=setInterval(tick,200);render();
+ if(!current||outcome||$('duration').value==='0')return;
+ if(timerState==='running'){pauseTimer();return;}
+ if(!remainingMs)resetTimer();
+ hidden=true;
+ deadline=Date.now()+remainingMs;
+ timerState='running';
+ interval=setInterval(tick,200);
+ render();
 });
 $('open-settings').addEventListener('click',()=>{
  if(current)hidden=true;
- if(timerState==='running'){tick();if(timerState!=='ended'){stopInterval();timerState='paused';}}
- render();$('settings').showModal();
+ pauseTimer();
+ render();
+ $('settings').showModal();
 });
 $('close-settings').addEventListener('click',()=>$('settings').close());
 $('settings').addEventListener('click',event=>{if(event.target===$('settings')){const box=$('settings').getBoundingClientRect();if(event.clientX<box.left||event.clientX>box.right||event.clientY<box.top||event.clientY>box.bottom)$('settings').close();}});
@@ -748,7 +743,9 @@ $('settings').addEventListener('close',fitCard);
 document.addEventListener('visibilitychange',()=>{if(timerState==='running')tick();});
 if(typeof ResizeObserver!=='undefined')new ResizeObserver(fitCard).observe($('card-body'));
 window.addEventListener('resize',fitCard);
-updateTheme();fill();render();paintClock();
+restorePreferences();
+updateTheme();
+prepareTurn();
 
 </script>
 </body>
