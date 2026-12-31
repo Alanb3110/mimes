@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#1b1529">
+<meta name="mimes-app" content="1.5">
+<meta name="apple-mobile-web-app-title" content="Mimes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="./icons/mimes.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="./icons/mimes-180.png">
 <title>Mime à la carte — Le jeu de mimes</title>
 <style>
 :root {
@@ -177,6 +183,14 @@ select,.theme-trigger{appearance:none;-webkit-appearance:none;background:var(--p
 .sheet-head{position:sticky;z-index:1;top:0;padding:14px 20px;background:#271e36;border-bottom:1px solid var(--line)}
 .sheet-head h2{font-size:28px}
 .sheet-body{padding:18px 20px}
+.device{padding:14px 16px;background:#37294a;border:1px solid var(--line);border-radius:16px;margin:6px 0 16px}
+.device p{font-size:13px;line-height:1.45;color:var(--secondary)}
+.device #offline-status{font-weight:750;color:var(--cream)}
+.device #offline-status.ready{color:#b4edc7}
+.device #offline-status.ready:before{content:'✓ '}
+.device summary{cursor:pointer;font-size:14px;font-weight:700;color:var(--lav);padding:10px 0 4px}
+.device button{margin-top:10px;border-radius:12px;padding:10px 15px;min-height:44px;background:var(--hot);color:var(--ink);font-size:14px}
+.device p+p{margin-top:8px}
 .setting-row{padding:14px 0;border-top:1px solid var(--line)}
 .setting-row label{font-weight:750;display:block}
 .setting-row .select-wrap{width:136px;flex:none}
@@ -359,6 +373,20 @@ select,.theme-trigger{appearance:none;-webkit-appearance:none;background:var(--p
 <div class="setting-row"><div><label for="kids-only">Accessible à 7 ans</label><p id="kids-note">Sélection indicative : mots simples et situations concrètes, sans expressions grivoises.</p></div><input type="checkbox" id="kids-only" aria-describedby="kids-note"></div>
 <div class="setting-row"><div><label for="specials">Cartes à gage</label><p id="special-note">Un gage tous les 4 à 6 tirages.</p></div><input type="checkbox" id="specials" checked aria-describedby="special-note"></div>
 <div class="setting-row" id="surprise-row"><div><label for="surprise">Gages surprises</label><p id="surprise-note">Dès le prochain tirage, indiquez le résultat à chaque tour pour découvrir si la carte cache un gage.</p></div><input type="checkbox" id="surprise" aria-describedby="surprise-note"></div>
+<div class="setting-row" id="awake-row" hidden><div><label for="awake">Garder l’écran allumé</label><p id="awake-note">Pendant le mime, dès que tu caches la carte ou démarres le chrono.</p></div><input type="checkbox" id="awake" aria-describedby="awake-note"></div>
+<div class="setting-row" id="buzz-row" hidden><div><label for="buzz">Vibrer à la fin du chrono</label><p id="buzz-note">Deux vibrations courtes si l’appareil le permet.</p></div><input type="checkbox" id="buzz" aria-describedby="buzz-note"></div>
+<div class="device">
+ <p id="offline-status" role="status">Mode hors connexion</p>
+ <button id="retry-cache" hidden>Réessayer</button>
+ <div id="install-help">
+  <button id="install" hidden>Installer le jeu</button>
+  <details id="install-manual"><summary>Ajouter à l’écran d’accueil</summary>
+   <p><strong>iPhone ou iPad</strong> · Dans Safari, touche « Partager », puis « Sur l’écran d’accueil ». Active « Ouvrir comme app web » si proposé et touche « Ajouter ».</p>
+   <p><strong>Android</strong> · Ouvre le menu du navigateur et choisis « Installer l’application » ou « Ajouter à l’écran d’accueil ».</p>
+   <p>Ouvre ensuite le jeu depuis son icône avec Internet. Vérifie ici que le jeu est prêt hors connexion et que tes filtres sont actifs.</p>
+  </details>
+ </div>
+</div>
 <div class="rules"><h3>✦ Comment ça marche ?</h3><p>Tire une carte, lis-la pour toi et cache-la avant de montrer l’écran. Démarrer le chrono la cache aussi. Après « Suivante », passe le téléphone. Le prochain joueur touche « Voir ma carte ».</p><p>En mode classique, une étoile annonce les cartes à gage. En mode surprise, rien ne les distingue avant le résultat. « Passer » saute le tour sans gage.</p><p><strong>✓ Trouvé → celui qui mime a un gage.</strong><br><strong>✕ Pas trouvé → les autres joueurs ont un gage.</strong></p><p>Ces règles s’appliquent aux cartes à gage uniquement. À zéro au chrono, vous confirmez vous-mêmes si le mime a été trouvé à temps.</p><p>Vous pouvez passer un mime ou un gage. Changer de filtre conserve les cartes déjà jouées. Quand une sélection est épuisée, elle est remélangée au prochain tirage.</p></div>
 <p class="theme-note" id="storage-note">Les réglages restent sur cet appareil. Une nouvelle partie remet tous les tirages à zéro.</p>
 <button class="reset-game" id="reset">↻ Nouvelle partie</button>
@@ -1017,6 +1045,120 @@ let fitRequest=null;
 const played = new Set();
 let lastCardId=null;
 
+// Device features are optional. A rejected request must never stop the game.
+const device=window.navigator || {};
+const canWake=typeof device.wakeLock?.request==='function';
+const canVibrate=typeof device.vibrate==='function';
+let screenLock=null, requestingLock=false, pageActive=true;
+function wantsScreen(){
+ return canWake && $('awake').checked && pageActive && !document.hidden &&
+  current && !outcome && !dialogOpen() &&
+  (timerState==='running' || (hidden && timerState==='ready'));
+}
+function dialogOpen(){
+ return $('settings').open || $('theme-picker').open;
+}
+async function syncScreen(){
+ if(!wantsScreen()){
+  const previous=screenLock;
+  screenLock=null;
+  if(previous)await previous.release().catch(()=>{});
+  return;
+ }
+ if(screenLock || requestingLock)return;
+ requestingLock=true;
+ try{
+  const lock=await device.wakeLock.request('screen');
+  if(!wantsScreen()){
+   await lock.release();
+   return;
+  }
+  screenLock=lock;
+  lock.addEventListener('release',()=>{if(screenLock===lock)screenLock=null;},{once:true});
+  $('awake-note').textContent='Pendant le mime, dès que tu caches la carte ou démarres le chrono.';
+ }catch{
+  $('awake-note').textContent='Maintien refusé par l’appareil. Vérifie le mode économie d’énergie.';
+ }finally{
+  requestingLock=false;
+ }
+}
+function signalEnd(){
+ if(canVibrate && $('buzz').checked && !document.hidden){
+  try{device.vibrate([160,90,160]);}catch{ /* Le signal visuel reste disponible. */ }
+ }
+}
+$('awake-row').hidden=!canWake;
+$('buzz-row').hidden=!canVibrate;
+$('awake').addEventListener('change',()=>{savePreferences();syncScreen();});
+$('buzz').addEventListener('change',savePreferences);
+window.addEventListener('pagehide',()=>{pageActive=false;syncScreen();});
+window.addEventListener('pageshow',()=>{pageActive=true;syncScreen();});
+
+let installOffer=null;
+function installed(){
+ return device.standalone || window.matchMedia?.('(display-mode: standalone)').matches;
+}
+function installHelp(){
+ $('install-help').hidden=Boolean(installed());
+ $('install').hidden=Boolean(installed()) || !installOffer;
+ $('install-manual').hidden=Boolean(installOffer);
+}
+window.addEventListener('beforeinstallprompt',event=>{
+ event.preventDefault();
+ installOffer=event;
+ installHelp();
+});
+window.addEventListener('appinstalled',()=>{
+ installOffer=null;
+ $('install-help').hidden=true;
+});
+$('install').addEventListener('click',async()=>{
+ const offer=installOffer;
+ if(!offer)return;
+ installOffer=null;
+ $('install').hidden=true;
+ try{
+  await offer.prompt();
+  if((await offer.userChoice).outcome==='accepted')return;
+ }catch{ /* Les instructions manuelles restent accessibles. */ }
+ installHelp();
+});
+installHelp();
+
+async function prepareOffline(){
+ const status=$('offline-status');
+ if(!device.serviceWorker || !window.isSecureContext || !window.caches){
+  status.textContent='Mode hors connexion indisponible ici.';
+  return;
+ }
+ status.textContent='Enregistrement du jeu sur cet appareil…';
+ try{
+  const registration=await device.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'});
+  const worker=registration.installing || registration.waiting;
+  if(worker && worker.state!=='activated'){
+   await new Promise((resolve,reject)=>{
+    const check=()=>{
+     if(worker.state==='activated')resolve();
+     if(worker.state==='redundant')reject(new Error('Installation interrompue'));
+    };
+    worker.addEventListener('statechange',check);
+    check();
+   });
+  }
+  const ready=await device.serviceWorker.ready;
+  const entry=new URL('index.html',ready.scope);
+  if(!await window.caches.match(entry.href))throw new Error('Jeu absent du cache');
+  status.textContent='Prêt à jouer hors connexion';
+  status.classList.add('ready');
+  $('retry-cache').hidden=true;
+ }catch{
+  status.textContent='Jeu non enregistré. Réessaie avec une connexion.';
+  $('retry-cache').hidden=false;
+ }
+}
+$('retry-cache').addEventListener('click',prepareOffline);
+prepareOffline();
+
 function storageWarning(){
  $('storage-note').textContent='Stockage indisponible. Vérifie le filtre 7 ans à chaque ouverture.';
 }
@@ -1033,6 +1175,8 @@ function restorePreferences(){
  level = valid('category',prefs.level) ? prefs.level : 'all';
  kidsOnly = prefs.kidsOnly === true;
  $('kids-only').checked = kidsOnly;
+ $('awake').checked = prefs.awake === true;
+ $('buzz').checked = prefs.buzz === true;
  $('specials').checked = prefs.specials !== false;
  $('surprise').checked = prefs.surprise === true;
  $('surprise-row').hidden = !$('specials').checked;
@@ -1041,6 +1185,7 @@ function restorePreferences(){
 function savePreferences(){
  try {
   localStorage.setItem(preferencesKey, JSON.stringify({
+   awake:$('awake').checked, buzz:$('buzz').checked,
    themes:selectedThemes, level, kidsOnly, specials:$('specials').checked, surprise:$('surprise').checked, duration:$('duration').value
   }));
  } catch { storageWarning(); }
@@ -1084,6 +1229,7 @@ function resetTimer(){
  stopInterval();
  remainingMs=Number($('duration').value)*1000;
  timerState='ready';
+ syncScreen();
  paintClock();
 }
 function tick(){
@@ -1091,6 +1237,8 @@ function tick(){
  if(!remainingMs){
   stopInterval();
   timerState='ended';
+  signalEnd();
+  syncScreen();
   $('announcement').textContent=needsResult()?'Temps écoulé. Confirmez le résultat.':'Temps écoulé.';
  }
  paintClock();
@@ -1101,6 +1249,7 @@ function pauseTimer(){
  if(timerState==='ended')return;
  stopInterval();
  timerState='paused';
+ syncScreen();
  paintClock();
 }
 function fitCard(){
@@ -1188,7 +1337,7 @@ function render(){
  $('control-note').textContent=note;
  $('status').textContent=count+' / '+selection.length+' cartes';
  $('bottom-note').textContent=(kidsOnly?'7 ans · ':'')+(outcome?(outcome==='found'?'Mime trouvé ✓':'Mime non trouvé'):count===selection.length?'Paquet terminé':'Sans répétition');
- paintClock();fitCard();
+ paintClock();fitCard();syncScreen();
 }
 function animate(){const card=$('card');card.classList.remove('pop');void card.offsetWidth;card.classList.add('pop');}
 function prepareTurn(){
@@ -1298,6 +1447,7 @@ $('theme').addEventListener('click',()=>{
  }
  previewThemes();
  $('theme-picker').showModal();
+ syncScreen();
 });
 for(const key of themeKeys)$('pick-'+key).addEventListener('change',previewThemes);
 $('cancel-themes').addEventListener('click',()=>$('theme-picker').close());
@@ -1357,6 +1507,7 @@ $('open-settings').addEventListener('click',()=>{
  pauseTimer();
  render();
  $('settings').showModal();
+ syncScreen();
 });
 $('close-settings').addEventListener('click',()=>$('settings').close());
 for(const dialog of [$('settings'),$('theme-picker')]){
@@ -1365,9 +1516,9 @@ for(const dialog of [$('settings'),$('theme-picker')]){
   const box=dialog.getBoundingClientRect();
   if(event.clientX<box.left||event.clientX>box.right||event.clientY<box.top||event.clientY>box.bottom)dialog.close();
  });
- dialog.addEventListener('close',fitCard);
+ dialog.addEventListener('close',()=>{fitCard();syncScreen();});
 }
-document.addEventListener('visibilitychange',()=>{if(timerState==='running')tick();});
+document.addEventListener('visibilitychange',()=>{if(timerState==='running')tick();syncScreen();});
 if(typeof ResizeObserver!=='undefined')new ResizeObserver(fitCard).observe($('card-body'));
 window.addEventListener('resize',fitCard);
 restorePreferences();

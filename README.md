@@ -20,6 +20,14 @@ Les cartes à gage arrivent tous les 4 à 6 tirages. Par défaut, une étoile le
 
 Les réglages sont conservés dans le navigateur si le stockage local est disponible. La sélection 7 ans est indicative. Vérifie le filtre avant une partie en famille. Les tirages restent en mémoire pendant la partie, même en changeant de filtre. Le bouton **Nouvelle partie** ou un rechargement efface cet historique.
 
+## Emporter le jeu
+
+Dans Safari sur iPhone, ouvre **Partager**, puis **Sur l’écran d’accueil**. Active **Ouvrir comme app web** si proposé, puis choisis **Ajouter**. Sur les navigateurs compatibles, le bouton **Installer le jeu** peut aussi apparaître dans les réglages.
+
+Ouvre une première fois le jeu depuis son icône avec Internet et attends **Prêt à jouer hors connexion** dans les réglages. Vérifie les thèmes et le filtre enfant dans cette fenêtre. Le navigateur peut gérer un stockage distinct pour l’application installée. Une suppression des données du site nécessite une nouvelle ouverture en ligne.
+
+Le maintien de l’écran allumé pendant le mime et la double vibration en fin de chrono sont facultatifs. Les réglages correspondants apparaissent uniquement si le navigateur expose ces fonctions. Le système peut les refuser, notamment pour économiser la batterie.
+
 ## Ajouter des cartes
 
 Dans `themes`, donne à chaque carte un identifiant unique et stable et un texte. Ajoute `"kidFriendly": true` uniquement après avoir vérifié son accessibilité aux enfants. Mets à jour les compteurs du catalogue et les tests associés.
@@ -29,12 +37,16 @@ Dans `themes`, donne à chaque carte un identifiant unique et stable et un texte
 Depuis la racine du dépôt avec Node.js 20 ou plus récent, sans dépendance externe.
 
 ```sh
-node --test tests/game.test.cjs
+node --test tests/*.test.cjs
 ```
 
 Les tests exécutent le script de la page avec une horloge et des contrôles simulés. Pour vérifier le rendu, ouvre aussi la page en portrait et en paysage, puis teste le passage du téléphone, le masquage du gage et la restauration des réglages.
 
 Pour les contrôles de mise en page, ouvrir [le banc d’essai](https://alanb3110.github.io/mimes/tests/layout.html) et choisir **Tester tous les formats**. Les cadres simulent des dimensions de fenêtres en pixels CSS. Ils ne reproduisent pas les particularités de Safari sur iPhone.
+
+Les tests hors connexion utilisent un réseau et un cache simulés. Pour un essai sur appareil, charge le jeu en ligne, attends le statut de disponibilité, ferme le jeu, passe en mode avion puis rouvre-le depuis son icône. Vérifie le tirage et les réglages.
+
+Pour une nouvelle version, actualiser la version du cache et de l’URL de préchargement dans `sw.js`, la balise `mimes-app` dans `index.html` et le lien du cadre dans `tests/layout.html`. Le jeu privilégie le réseau à l’ouverture pour récupérer les mises à jour.
 
 ## Feuille de route
 
@@ -42,5 +54,5 @@ Pour les contrôles de mise en page, ouvrir [le banc d’essai](https://alanb311
 - [x] V1.2 — Gages surprises facultatifs, nouveaux thèmes et sélection 7 ans élargie.
 - [x] V1.3 — **Refonte esthétique**. Illustrations originales, cartes par thème, commandes adaptées à chaque tour et mise en page paysage.
 - [x] V1.4 — Sélection de plusieurs thèmes, compteur de cartes et mémorisation du mélange.
-- [ ] Ajouter le jeu hors connexion et le maintien de l’écran allumé, avec vibrations facultatives si disponibles.
+- [x] V1.5 — Installation, jeu hors connexion, maintien de l’écran allumé et vibrations facultatives.
 - [ ] V2.0 — Proposer des équipes, des manches et des points en option, tout en conservant le jeu immédiat.

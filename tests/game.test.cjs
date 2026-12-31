@@ -8,7 +8,8 @@ const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
 const source = html.match(/<script>([\s\S]*?)<\/script>/)[1];
 
 // Run the shipped script against the controls in index.html, with a manual clock.
-function game(storage = new Map()) {
+function game(storage = new Map(), navigator = {}) {
+  const events = {};
   const elements = {};
   let now = 0;
   let tick;
@@ -33,7 +34,7 @@ function game(storage = new Map()) {
   }
   const context = vm.createContext({
     document: { getElementById: id => elements[id], addEventListener() {} },
-    window: { addEventListener() {} },
+    window: { navigator, addEventListener(name,fn) {events[name]=fn;} },
     localStorage: { getItem: key => storage.get(key), setItem: (key, value) => storage.set(key, value) },
     setInterval(fn) { tick = fn; return 1; }, clearInterval() { tick = null; },
     requestAnimationFrame: () => 1, cancelAnimationFrame() {},
@@ -41,7 +42,7 @@ function game(storage = new Map()) {
   });
   const read = code => vm.runInContext(code, context);
   read(source);
-  return { ui: elements, read, advance(ms) { now += ms; tick?.(); } };
+  return { ui: elements, events, read, advance(ms) { now += ms; tick?.(); } };
 }
 
 const keys=['expressions','halloween','animals','daily'];
@@ -408,4 +409,90 @@ test('Une sélection vide ou annulée et une validation sans modification prése
   choose(ui,'expressions','animals');
   assert.equal(ui.status.textContent,'1 / 230 cartes');
   assert.equal(ui.prompt.textContent,'Passe le téléphone');
+});
+
+test('Les options appareil sont facultatives et les thèmes restent enregistrés',()=>{
+  const unsupported=game().ui;
+  assert.ok(unsupported['awake-row'].hidden && unsupported['buzz-row'].hidden);
+  assert.match(unsupported['offline-status'].textContent,/indisponible/);
+  const storage=new Map();
+  const navigator={wakeLock:{request(){}},vibrate(){}};
+  const {ui}=game(storage,navigator);
+  assert.ok(!ui['awake-row'].hidden && !ui['buzz-row'].hidden);
+  assert.ok(!ui.awake.checked && !ui.buzz.checked);
+  choose(ui,'expressions','animals','daily');
+  ui['kids-only'].change(true);
+  ui.awake.change(true);
+  ui.buzz.change(true);
+  const next=game(storage,navigator).ui;
+  assert.ok(next.awake.checked && next.buzz.checked && next['kids-only'].checked);
+  assert.equal(next.status.textContent,'0 / 130 cartes');
+});
+
+const flush=()=>new Promise(resolve=>setImmediate(resolve));
+test('Écran allumé pendant le mime, libéré à la pause, en arrière-plan et au changement de joueur',async()=>{
+  let active=0;
+  const {ui,events,advance}=game(new Map(),{wakeLock:{async request(type){
+    assert.equal(type,'screen');
+    active++;
+    return {addEventListener(){},async release(){active--;}};
+  }}});
+  ui.awake.change(true);
+  ui.draw.click();
+  assert.equal(active,0);
+  ui.hide.click();
+  await flush();
+  assert.equal(active,1);
+  ui.start.click();
+  ui.start.click();
+  await flush();
+  assert.equal(active,0);
+  ui.start.click();
+  await flush();
+  events.pagehide();
+  await flush();
+  assert.equal(active,0);
+  events.pageshow();
+  await flush();
+  assert.equal(active,1);
+  advance(60000);
+  await flush();
+  assert.equal(active,0);
+  ui.start.click();
+  ui.draw.click();
+  await flush();
+  assert.equal(active,0);
+});
+
+test('Les refus du système et du vibreur ne bloquent pas le chrono',async()=>{
+  let calls=0;
+  const {ui,advance}=game(new Map(),{
+    wakeLock:{async request(){throw Error('denied');}},
+    vibrate(pattern){calls++;throw Error('denied');}
+  });
+  ui.draw.click();
+  ui.awake.change(true);
+  ui.start.click();
+  await flush();
+  assert.match(ui['awake-note'].textContent,/refusé/);
+  advance(60000);
+  assert.equal(calls,0);
+  ui.buzz.change(true);
+  ui.start.click();
+  advance(60000);
+  advance(500);
+  assert.equal(calls,1);
+  assert.equal(ui.clock.textContent,'0:00');
+});
+
+test('Le navigateur compatible peut proposer son installation sur action du joueur',async()=>{
+  const {ui,events}=game();
+  let prompted=0;
+  events.beforeinstallprompt({preventDefault(){},prompt(){prompted++;},userChoice:{outcome:'dismissed'}});
+  assert.equal(ui.install.hidden,false);
+  assert.equal(prompted,0);
+  ui.install.click();
+  await flush();
+  assert.equal(prompted,1);
+  assert.equal(ui['install-manual'].hidden,false);
 });
