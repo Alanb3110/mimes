@@ -6,17 +6,19 @@ Ouvre `index.html` dans un navigateur. Tire une carte, puis cache-la pour faire 
 
 Touche le menu des thèmes, coche un ou plusieurs thèmes et valide. Le total indiqué tient compte du filtre 7 ans. Avec plusieurs thèmes, le jeu mélange toutes leurs catégories et chaque carte a la même probabilité d’être tirée. Avec un seul thème, tu peux choisir une catégorie. Le navigateur mémorise les thèmes sélectionnés.
 
+Pour jouer uniquement avec **Naïm**, désactive le filtre 7 ans, coche seulement **Expressions absurdes** puis choisis **Naïm** dans le menu des catégories. Les 30 cartes associent chacune deux expressions. Fais deviner la phrase en gros, par exemple « Tirer à la courte échelle ». Les deux expressions d’origine sont visibles en dessous jusqu’à ce que tu caches la carte. Ces cartes participent aussi aux mélanges qui incluent les expressions, hors sélection 7 ans.
+
 Sur une carte spéciale, **Trouvé** donne un gage au mime et **Pas trouvé** donne un gage au groupe. Cacher le gage masque aussi la réponse.
 
 Les cartes à gage arrivent tous les 4 à 6 tirages. Par défaut, une étoile les signale. Dans les réglages, active **Gages surprises** pour découvrir après chaque résultat s’il y a un gage. Le changement s’applique au prochain tirage. **Passer** saute le tour sans attribuer de gage.
 
 | Thème | Cartes | Sélection 7 ans |
 | --- | ---: | ---: |
-| Expressions absurdes | 170 | 50 |
+| Expressions absurdes | 200 | 50 |
 | Halloween | 210 | 105 |
 | Animaux décalés | 60 | 40 |
 | Petites galères | 60 | 40 |
-| **Total** | **500** | **235** |
+| **Total** | **530** | **235** |
 
 Les réglages sont conservés dans le navigateur si le stockage local est disponible. La sélection 7 ans est indicative. Vérifie le filtre avant une partie en famille. Les tirages restent en mémoire pendant la partie, même en changeant de filtre. Le bouton **Nouvelle partie** ou un rechargement efface cet historique.
 
@@ -64,3 +66,4 @@ Pour une nouvelle version, actualiser la version du cache et de l’URL de préc
 - [x] V1.4 — Sélection de plusieurs thèmes, compteur de cartes et mémorisation du mélange.
 - [x] V1.5 — Installation, jeu hors connexion, maintien de l’écran allumé et vibrations facultatives.
 - [x] V2.0 — Équipes, manches, scores et classement facultatifs.
+- [x] V2.1 — Naïm, 30 mélanges de deux expressions.

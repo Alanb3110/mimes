@@ -14,7 +14,7 @@ output{white-space:pre-wrap;display:block;margin:1em 0}
 <select aria-label="Format" id="size"></select>
 <button id="run">Tester tous les formats</button>
 <output id="report"></output>
-<iframe title="Jeu" width="390" height="664" src="../index.html?v=2.0"></iframe>
+<iframe title="Jeu" width="390" height="664" src="../index.html?v=2.1"></iframe>
 <script>
 const sizes=['390x664','320x568','360x600','390x844','430x740','568x320','667x375','844x390','1280x800'];
 const chooser=document.querySelector('select'), frame=document.querySelector('iframe');
@@ -73,6 +73,13 @@ run.onclick=async()=>{
    item('outcomes').hidden=false;
    sample('Un épouvantail qui essaie de se gratter le dos avec une fourchette géante','Mime les mots de l’expression, même si ça n’a aucun sens.');
    await check('Mime long');
+   item('hint').classList.add('origins');
+   item('special-badge').hidden=false;
+   item('special-badge').textContent='✦ Carte à gage';
+   item('tag').textContent='Naïm · à mimer';
+   sample('Casser du sucre sur le dos de la cuillère','Casser du sucre sur le dos de quelqu’un\n+ Ne pas y aller avec le dos de la cuillère');
+   await check('Naïm');
+   item('hint').classList.remove('origins');
    item('timerbar').hidden=true;
    item('outcomes').hidden=true;
    item('card').classList.add('dare');

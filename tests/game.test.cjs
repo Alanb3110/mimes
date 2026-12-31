@@ -52,19 +52,20 @@ function choose(ui,...choices){
   ui['apply-themes'].click();
 }
 
-test('Catalogue et 31 sélections, sans doublon ni carte adulte dans le filtre enfant', () => {
+test('Catalogue et 32 sélections, sans doublon ni carte adulte dans le filtre enfant', () => {
   const {ui, read} = game();
   const cards = read('cards');
-  assert.equal(cards.length, 500);
-  assert.equal(new Set(cards.map(c => c.id)).size, 500);
-  assert.equal(new Set(cards.map(c => c.text)).size, 500);
+  assert.equal(cards.length, 530);
+  assert.equal(new Set(cards.map(c => c.id)).size, 530);
+  assert.equal(new Set(cards.map(c => c.text)).size, 530);
   assert.equal(cards.filter(c => c.kidFriendly).length, 235);
   for (const kids of [false, true]) {
     ui['kids-only'].change(kids);
     for (const theme of ['expressions','halloween','animals','daily']) {
       choose(ui,theme);
       for (const {value,disabled} of ui.category.options) {
-        assert.equal(disabled, kids && theme === 'expressions' && value === 'crazy');
+        assert.equal(disabled, value === 'naim' ? (kids || theme !== 'expressions') :
+          kids && theme === 'expressions' && value === 'crazy');
         if (disabled) continue;
         ui.category.change(value);
         ui.reset.click();
@@ -149,7 +150,7 @@ test('Changement de filtre, passage du téléphone et nouvelle partie', () => {
   choose(ui,'halloween');
   ui.reveal.click();
   choose(ui,'expressions');
-  assert.equal(ui.status.textContent,'1 / 170 cartes');
+  assert.equal(ui.status.textContent,'1 / 200 cartes');
   ui.category.change('easy');
   assert.equal(ui.status.textContent,'1 / 65 cartes');
   ui.reveal.click();
@@ -214,7 +215,7 @@ test('Les thèmes proposés et leurs effectifs correspondent aux sélections', (
   assert.equal(read('dares.length'),30);
   assert.equal(read('dares.every(d=>d.solo && d.group)'),true);
   assert.deepEqual(Object.keys(ui).filter(id=>id.startsWith('pick-')).map(id=>id.slice(5)),keys);
-  for (const [key,total,kids] of [['expressions',170,50],['halloween',210,105],['animals',60,40],['daily',60,40]]) {
+  for (const [key,total,kids] of [['expressions',200,50],['halloween',210,105],['animals',60,40],['daily',60,40]]) {
     choose(ui,key);
     assert.equal(read('pool().length'),total);
     ui['kids-only'].change(true);
@@ -339,7 +340,7 @@ test('Les menus compacts restent synchronisés avec les filtres complets',()=>{
 });
 
 test('Tous les mélanges, avec et sans filtre enfant, sans doublon ni thème exclu',()=>{
-  const counts=[170,210,60,60], family=[50,105,40,40];
+  const counts=[200,210,60,60], family=[50,105,40,40];
   for(const kids of [false,true])for(let mask=1;mask<16;mask++){
     const {ui,read}=game();
     const chosen=keys.filter((k,i)=>mask&(1<<i));
@@ -358,7 +359,7 @@ test('Tous les mélanges, avec et sans filtre enfant, sans doublon ni thème exc
       assert.ok(!seen.has(card.id));
       seen.add(card.id);
       assert.equal(ui.card['data-theme'],card.theme);
-      assert.equal(ui.hint.textContent,read('themes[current.theme].hint'));
+      assert.equal(ui.hint.textContent,card.origins ? card.origins.join('\n+ ') : read('themes[current.theme].hint'));
       ui.draw.click();
     }
     const last=[...seen].at(-1);
@@ -381,7 +382,7 @@ test('Le choix libre est mémorisé et les anciens réglages sont conservés',()
   assert.equal(next['apply-themes'].textContent,'Valider · 130 cartes');
   next['cancel-themes'].click();
   next['kids-only'].change(false);
-  assert.equal(next.status.textContent,'0 / 290 cartes');
+  assert.equal(next.status.textContent,'0 / 320 cartes');
   choose(next,'daily');
   assert.equal(next['category-wrap'].hidden,false);
   assert.equal(next.category.options[1].textContent,'Chez soi');
@@ -407,7 +408,7 @@ test('Une sélection vide ou annulée et une validation sans modification prése
   assert.equal(ui.category.value,'easy');
   assert.equal(ui.status.textContent,'1 / 65 cartes');
   choose(ui,'expressions','animals');
-  assert.equal(ui.status.textContent,'1 / 230 cartes');
+  assert.equal(ui.status.textContent,'1 / 260 cartes');
   assert.equal(ui.prompt.textContent,'Passe le téléphone');
 });
 
@@ -620,4 +621,58 @@ test('Les gages surprises respectent les résultats, y compris au dernier tour',
     ui.draw.click();
     assert.equal(read('finished()'),true);
   }
+});
+
+test('Naïm contient les deux exemples et masque les deux expressions avec le mime',()=>{
+  const storage=new Map();
+  const {ui,read}=game(storage);
+  ui.category.change('naim');
+  const deck=read('pool()');
+  assert.equal(deck.length,30);
+  assert.equal(deck[0].text,'Tirer à la courte échelle');
+  assert.equal(deck[1].text,'Prendre la vie par les cornes');
+  assert.equal(ui['short-category'].textContent,'Naïm');
+  assert.equal(game(storage).ui.category.value,'naim');
+  const seen=new Set();
+  for(let turn=0;turn<30;turn++){
+    (turn===0?ui.draw:ui.reveal).click();
+    const card=read('current');
+    assert.equal(card.level,'naim');
+    assert.equal(card.origins.length,2);
+    assert.equal(new Set([card.text,...card.origins]).size,3);
+    assert.equal(ui.prompt.textContent,card.text);
+    assert.equal(ui.hint.textContent,card.origins.join('\n+ '));
+    seen.add(card.text);
+    (turn%2===0?ui.start:ui.hide).click();
+    for(const text of [card.text,...card.origins]){
+      assert.ok(!ui.hint.textContent.includes(text));
+      assert.ok(!ui.prompt.textContent.includes(text));
+    }
+    ui.draw.click();
+  }
+  assert.equal(seen.size,30);
+  ui['kids-only'].change(true);
+  assert.equal(ui.category.value,'all');
+  assert.equal(read("pool().some(c=>c.origins)"),false);
+  assert.equal(ui.category.options.find(o=>o.value==='naim').disabled,true);
+  choose(ui,'animals');
+  assert.equal(ui.category.options.find(o=>o.value==='naim').hidden,true);
+});
+
+test('Les cartes Naïm restent jouables en équipes avec les gages surprises',()=>{
+  const {ui,read}=game();
+  ui.category.change('naim');
+  ui.surprise.change(true);
+  begin(ui);
+  read('untilSpecial=1');
+  ui.reveal.click();
+  const card=read('current');
+  assert.equal(ui['special-badge'].hidden,true);
+  assert.equal(ui.prompt.textContent,card.text);
+  ui.found.click();
+  assert.equal(read('match.scores[0]'),1);
+  assert.equal(ui.recipient.textContent,'Le mime a un gage');
+  assert.ok(ui.hint.textContent.includes(card.text));
+  ui.hide.click();
+  assert.ok(!ui.hint.textContent.includes(card.text));
 });

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#1b1529">
-<meta name="mimes-app" content="2.0">
+<meta name="mimes-app" content="2.1">
 <meta name="apple-mobile-web-app-title" content="Mimes">
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="manifest" href="./manifest.webmanifest">
@@ -141,6 +141,9 @@ select,.theme-trigger{appearance:none;-webkit-appearance:none;background:var(--p
 .recipient{background:var(--ink);color:#ffe7b0;border-radius:10px;padding:6px 12px;max-width:100%}
 .card.dare .prompt{font-family:inherit;letter-spacing:-.035em;font-size:clamp(22px,6.1vw,30px);line-height:1.15}
 .card.dare .hint{font-weight:650}
+.hint.origins{white-space:pre-line;line-height:1.35;font-weight:600;max-width:100%}
+.card-body.compact .origins{font-size:clamp(11px,3.2vw,14px)}
+@media(max-height:360px){.card-body.compact .origins{font-size:11px}}
 .card.dare .art{width:min(40%,16dvh,150px)}
 .card-body.compact{gap:9px;padding:5px 0}
 .card-body.small-art .art{width:min(28%,14dvh)}
@@ -375,12 +378,12 @@ select,.theme-trigger{appearance:none;-webkit-appearance:none;background:var(--p
  <rect x="5" y="7" width="28" height="35" rx="6" transform="rotate(-14 19 24)" fill="#bea2ff"/>
  <g transform="rotate(10 29 24)"><rect x="15" y="5" width="28" height="37" rx="6" fill="#ff9568"/><path d="M24 17v3m10-3v3m-12 5q7 12 14 0" fill="none" stroke-width="3" stroke-linecap="round"/></g>
 </svg><h1>Mime <em>à la carte</em></h1></div><button class="icon-button" id="open-settings" aria-label="Réglages et règles" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="3" fill="#282230"/><circle cx="15" cy="17" r="3" fill="#282230"/></svg></button></header>
-<div class="selectors" id="selectors"><div class="select-wrap"><button id="theme" class="theme-trigger" aria-haspopup="dialog" aria-controls="theme-picker"><span id="theme-label"></span><span id="short-theme" aria-hidden="true"></span></button></div><div class="select-wrap category" id="category-wrap"><label class="sr-only" for="category">Catégorie</label><select id="category"><option value="all">Tout mélanger</option><option value="easy">Classiques</option><option value="scene">Bien imagées</option><option value="crazy">Grivoises</option></select><span class="short-label" id="short-category" aria-hidden="true"></span></div></div>
+<div class="selectors" id="selectors"><div class="select-wrap"><button id="theme" class="theme-trigger" aria-haspopup="dialog" aria-controls="theme-picker"><span id="theme-label"></span><span id="short-theme" aria-hidden="true"></span></button></div><div class="select-wrap category" id="category-wrap"><label class="sr-only" for="category">Catégorie</label><select id="category"><option value="all">Tout mélanger</option><option value="easy">Classiques</option><option value="scene">Bien imagées</option><option value="crazy">Grivoises</option><option value="naim">Naïm</option></select><span class="short-label" id="short-category" aria-hidden="true"></span></div></div>
 <button class="score-bar" id="score-bar" aria-haspopup="dialog" hidden><span id="match-round"></span><strong id="match-name"></strong><b id="match-score"></b></button>
 <section class="card" id="card" aria-label="Carte de jeu" aria-live="polite" aria-atomic="true">
 <div class="card-top"><span class="tag" id="tag">À toi de jouer</span><span class="special-badge" id="special-badge" hidden>✦ Carte à gage</span></div>
 <div class="card-body" id="card-body"><svg class="art" viewBox="0 0 268 184" aria-hidden="true"><use href="#flourish"/><use id="icon" href="#pair"/></svg><p class="recipient" id="recipient" hidden></p><h2 class="prompt" id="prompt">Prêt à mimer ?</h2><p class="hint" id="hint">Tire une carte et fais-la deviner sans prononcer un mot.</p><button class="reveal" id="reveal" hidden>Voir ma carte</button></div>
-<div class="card-bottom"><span class="deck-count" id="status">0 / 170 cartes</span><span class="bottom-note" id="bottom-note">Sans paroles</span></div>
+<div class="card-bottom"><span class="deck-count" id="status">0 / 200 cartes</span><span class="bottom-note" id="bottom-note">Sans paroles</span></div>
 </section>
 <div class="controls" id="controls">
 <button class="play-info" id="quick" aria-haspopup="dialog" title="Options de la partie"><span id="time-info"></span><span id="dare-info"></span><span id="family-info"></span></button>
@@ -388,7 +391,7 @@ select,.theme-trigger{appearance:none;-webkit-appearance:none;background:var(--p
 <div class="actions"><button class="privacy" id="hide" aria-pressed="false" aria-controls="card" disabled>Cacher la carte</button><button class="draw" id="draw">Tirer une carte</button></div>
 <div class="outcomes" id="outcomes" role="group" aria-label="Résultat du mime" hidden><button class="outcome" id="found">✓ Trouvé</button><button class="outcome missed" id="missed">✕ Pas trouvé</button></div>
 <button class="team-launch" id="team-launch" aria-haspopup="dialog" hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2 20v-1a7 6 0 0 1 14 0v1M16 5a3.5 3.5 0 0 1 0 7m2 2q4 1 4 6"/></svg>Jouer en équipes</button>
-<p class="control-note" id="control-note">500 cartes · 4 thèmes</p>
+<p class="control-note" id="control-note">530 cartes · 4 thèmes</p>
 </div>
 </main>
 <dialog class="settings" id="team-dialog" aria-labelledby="team-title">
@@ -459,7 +462,7 @@ select,.theme-trigger{appearance:none;-webkit-appearance:none;background:var(--p
   </details>
  </div>
 </div>
-<div class="rules"><h3>✦ Comment ça marche ?</h3><p>Tire une carte, lis-la pour toi et cache-la avant de montrer l’écran. Démarrer le chrono la cache aussi. Après « Suivante », passe le téléphone. Le prochain joueur touche « Voir ma carte ».</p><p>En mode classique, une étoile annonce les cartes à gage. En mode surprise, rien ne les distingue avant le résultat. « Passer » saute le tour sans gage.</p><p><strong>✓ Trouvé → celui qui mime a un gage.</strong><br><strong>✕ Pas trouvé → les autres joueurs ont un gage.</strong></p><p>Ces règles s’appliquent aux cartes à gage uniquement. À zéro au chrono, vous confirmez vous-mêmes si le mime a été trouvé à temps.</p><p>Vous pouvez passer un mime ou un gage. Changer de filtre conserve les cartes déjà jouées. Quand une sélection est épuisée, elle est remélangée au prochain tirage.</p></div>
+<div class="rules"><h3>✦ Comment ça marche ?</h3><p><strong>Naïm</strong> mélange deux expressions. Mime la phrase en gros. Les deux lignes en dessous t’aident à comprendre le mélange.</p><p>Tire une carte, lis-la pour toi et cache-la avant de montrer l’écran. Démarrer le chrono la cache aussi. Après « Suivante », passe le téléphone. Le prochain joueur touche « Voir ma carte ».</p><p>En mode classique, une étoile annonce les cartes à gage. En mode surprise, rien ne les distingue avant le résultat. « Passer » saute le tour sans gage.</p><p><strong>✓ Trouvé → celui qui mime a un gage.</strong><br><strong>✕ Pas trouvé → les autres joueurs ont un gage.</strong></p><p>Ces règles s’appliquent aux cartes à gage uniquement. À zéro au chrono, vous confirmez vous-mêmes si le mime a été trouvé à temps.</p><p>Vous pouvez passer un mime ou un gage. Changer de filtre conserve les cartes déjà jouées. Quand une sélection est épuisée, elle est remélangée au prochain tirage.</p></div>
 <p class="theme-note" id="storage-note">Les réglages restent sur cet appareil. Une nouvelle partie remet tous les tirages à zéro.</p>
 <button class="reset-game" id="reset">↻ Nouvelle partie</button>
 </div></dialog>
@@ -659,6 +662,42 @@ const themes = {
           {"id": "exp-crazy-023", "text": "Prendre son pied"},
           {"id": "exp-crazy-024", "text": "Être à poil"},
           {"id": "exp-crazy-025", "text": "Casser les couilles"}
+        ]
+      },
+      "naim": {
+        "label": "Naïm",
+        "hint": "Fais deviner la phrase mélangée. Les deux expressions d’origine sont là pour t’aider.",
+        "cards": [
+          {"id": "exp-naim-001", "text": "Tirer à la courte échelle", "origins": ["Tirer à la courte paille", "Faire la courte échelle"]},
+          {"id": "exp-naim-002", "text": "Prendre la vie par les cornes", "origins": ["Prendre la vie du bon côté", "Prendre le taureau par les cornes"]},
+          {"id": "exp-naim-003", "text": "Donner sa langue au diable", "origins": ["Donner sa langue au chat", "Vendre son âme au diable"]},
+          {"id": "exp-naim-004", "text": "Vendre la peau de l’ours avant les bœufs", "origins": ["Vendre la peau de l’ours avant de l’avoir tué", "Mettre la charrue avant les bœufs"]},
+          {"id": "exp-naim-005", "text": "Avoir le cœur sur le bout de la langue", "origins": ["Avoir le cœur sur la main", "Avoir un mot sur le bout de la langue"]},
+          {"id": "exp-naim-006", "text": "Chercher midi dans une botte de foin", "origins": ["Chercher midi à quatorze heures", "Chercher une aiguille dans une botte de foin"]},
+          {"id": "exp-naim-007", "text": "Rendre à César la monnaie de sa pièce", "origins": ["Rendre à César ce qui est à César", "Rendre à quelqu’un la monnaie de sa pièce"]},
+          {"id": "exp-naim-008", "text": "Ne pas mettre tous ses œufs dans le plat", "origins": ["Ne pas mettre tous ses œufs dans le même panier", "Mettre les pieds dans le plat"]},
+          {"id": "exp-naim-009", "text": "Faire d’une pierre deux coups de foudre", "origins": ["Faire d’une pierre deux coups", "Avoir un coup de foudre"]},
+          {"id": "exp-naim-010", "text": "Avoir une araignée dans le ventre", "origins": ["Avoir une araignée au plafond", "Avoir des papillons dans le ventre"]},
+          {"id": "exp-naim-011", "text": "Mettre du beurre dans les rouages", "origins": ["Mettre du beurre dans les épinards", "Mettre de l’huile dans les rouages"]},
+          {"id": "exp-naim-012", "text": "Jeter l’argent dans les orties", "origins": ["Jeter l’argent par les fenêtres", "Pousser mémé dans les orties"]},
+          {"id": "exp-naim-013", "text": "Garder les pieds dans les nuages", "origins": ["Garder les pieds sur terre", "Avoir la tête dans les nuages"]},
+          {"id": "exp-naim-014", "text": "Passer du coq à la casserole", "origins": ["Passer du coq à l’âne", "Passer à la casserole"]},
+          {"id": "exp-naim-015", "text": "Prendre ses jambes à deux mains", "origins": ["Prendre ses jambes à son cou", "Prendre son courage à deux mains"]},
+          {"id": "exp-naim-016", "text": "Mettre les bouchées sur les i", "origins": ["Mettre les bouchées doubles", "Mettre les points sur les i"]},
+          {"id": "exp-naim-017", "text": "Couper la poire en quatre", "origins": ["Couper la poire en deux", "Couper les cheveux en quatre"]},
+          {"id": "exp-naim-018", "text": "Casser du sucre sur le dos de la cuillère", "origins": ["Casser du sucre sur le dos de quelqu’un", "Ne pas y aller avec le dos de la cuillère"]},
+          {"id": "exp-naim-019", "text": "Monter sur ses grands moutons", "origins": ["Monter sur ses grands chevaux", "Revenir à ses moutons"]},
+          {"id": "exp-naim-020", "text": "Fondre en larmes comme neige au soleil", "origins": ["Fondre en larmes", "Fondre comme neige au soleil"]},
+          {"id": "exp-naim-021", "text": "Avoir un poil dans la soupe", "origins": ["Avoir un poil dans la main", "Arriver comme un cheveu sur la soupe"]},
+          {"id": "exp-naim-022", "text": "Mordre la main qui tient la chandelle", "origins": ["Mordre la main qui nous nourrit", "Tenir la chandelle"]},
+          {"id": "exp-naim-023", "text": "Mettre la puce à la pâte", "origins": ["Mettre la puce à l’oreille", "Mettre la main à la pâte"]},
+          {"id": "exp-naim-024", "text": "Avoir un chat dans les jambes", "origins": ["Avoir un chat dans la gorge", "Avoir des fourmis dans les jambes"]},
+          {"id": "exp-naim-025", "text": "Tirer les vers du chapeau", "origins": ["Tirer les vers du nez", "Sortir un lapin de son chapeau"]},
+          {"id": "exp-naim-026", "text": "Rouler des pelles dans la farine", "origins": ["Rouler des pelles", "Rouler quelqu’un dans la farine"]},
+          {"id": "exp-naim-027", "text": "Jeter l’éponge dans la mare", "origins": ["Jeter l’éponge", "Jeter un pavé dans la mare"]},
+          {"id": "exp-naim-028", "text": "Avoir les yeux plus gros que les chevilles", "origins": ["Avoir les yeux plus gros que le ventre", "Avoir les chevilles qui enflent"]},
+          {"id": "exp-naim-029", "text": "Pédaler dans la soupe", "origins": ["Pédaler dans la semoule", "Cracher dans la soupe"]},
+          {"id": "exp-naim-030", "text": "Dormir sur ses deux lauriers", "origins": ["Dormir sur ses deux oreilles", "Se reposer sur ses lauriers"]}
         ]
       }
     }
@@ -1502,14 +1541,17 @@ function render(){
  $('special-badge').hidden=!(announced || (showDare && !hidden));
  $('special-badge').textContent=announced?'✦ Carte à gage':showDare&&!hidden?'✦ Gage révélé':'';
  $('recipient').hidden=true;$('recipient').textContent='';
+ const showOrigins=Boolean(current?.origins && !hidden && !outcome);
+ $('hint').classList.toggle('origins',showOrigins);
  const group=current?themes[current.theme].groups[current.level]:null;
  if(handoff){
   $('tag').textContent='Au tour suivant';
   $('prompt').textContent='Passe le téléphone';
   $('hint').textContent='À toi de mimer ? Garde l’écran pour toi.';
  }else if(!current){
-  $('tag').textContent=kidsOnly?'Sélection 7 ans':mixed?'Thèmes mélangés':themes[theme].label;
-  $('prompt').textContent=selection.length?'Prêt à mimer ?':'Aucune carte pour ce filtre';$('hint').textContent=selection.length?'Tire une carte et fais-la deviner sans prononcer un mot.':'Change de catégorie ou désactive le filtre 7 ans.';
+  $('tag').textContent=kidsOnly?'Sélection 7 ans':mixed?'Thèmes mélangés':level==='naim'?'Naïm · deux expressions':themes[theme].label;
+  $('prompt').textContent=selection.length?'Prêt à mimer ?':'Aucune carte pour ce filtre';
+  $('hint').textContent=selection.length?(themes[theme]?.groups[level]?.hint || 'Tire une carte et fais-la deviner sans prononcer un mot.'):'Change de catégorie ou désactive le filtre 7 ans.';
  }else if(hidden){
   $('tag').textContent=outcome?(showDare?'Gage caché':'Réponse cachée'):'À vous de deviner';
   $('prompt').textContent=outcome?'Un petit secret…':'Chut… ça mime !';
@@ -1524,9 +1566,10 @@ function render(){
   $('prompt').textContent=outcome==='found'?currentDare.solo:currentDare.group;
   $('hint').textContent='C’était « '+current.text+' »';
  }else{
-  $('tag').textContent=(mixed?themes[theme].label:group.label)+' · à mimer';
+  $('tag').textContent=(showOrigins?'Naïm':mixed?themes[theme].label:group.label)+' · à mimer';
   $('prompt').textContent=current.text;
-  $('hint').textContent=announced?'Trouvé : gage au mime. Sinon : au groupe.':themes[theme].hint;
+  $('hint').textContent=showOrigins?current.origins.join('\n+ '):
+   announced?'Trouvé : gage au mime. Sinon : au groupe.':themes[theme].hint;
  }
  $('hide').disabled=!current;
  $('hide').setAttribute('aria-pressed',String(hidden));
@@ -1608,11 +1651,15 @@ function updateTheme(){
  if(level!=='all'&&!available.some(c=>c.level===level))level='all';
  const adultCount=available.filter(c=>c.theme==='expressions' && c.level==='crazy').length;
  const detail=adultCount?' dont '+adultCount+' grivoises':'';
- $('theme-note').textContent=kidsOnly?available.length+' cartes dans la sélection 7 ans. À adapter à l’enfant.':available.length+' cartes'+detail+'. '+(mixed?'Les thèmes cochés sont mélangés.':themes[theme].hint);
+ const categoryHint=themes[theme].groups[level]?.hint;
+ $('theme-note').textContent=kidsOnly?available.length+' cartes dans la sélection 7 ans. À adapter à l’enfant.':
+  categoryHint?pool().length+' cartes · '+categoryHint:
+  available.length+' cartes'+detail+'. '+(mixed?'Les thèmes cochés sont mélangés.':themes[theme].hint);
  const labels={all:'Tout mélanger',...Object.fromEntries(Object.entries(themes[theme].groups).map(([key,value])=>[key,value.label]))};
  for(const option of $('category').options){
   const count=option.value==='all'?available.length:available.filter(c=>c.level===option.value).length;
-  option.textContent=labels[option.value];
+  option.hidden=!Object.hasOwn(labels,option.value);
+  option.textContent=labels[option.value] || '';
   option.disabled=count===0;
  }
  $('category').value=level;

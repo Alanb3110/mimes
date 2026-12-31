@@ -1,7 +1,7 @@
 'use strict';
 // Only the game and its own assets are cached, never other GitHub Pages projects.
 const prefix = 'mime-a-la-carte-';
-const cacheName = prefix + '2.0';
+const cacheName = prefix + '2.1';
 const absolute = path => new URL(path, self.registration.scope).href;
 const home = absolute('./');
 const entry = absolute('index.html');
@@ -12,7 +12,7 @@ self.addEventListener('install', event => {
   event.waitUntil((async () => {
     const cache = await caches.open(cacheName);
     // Use a release URL to avoid an older cached page on the first install.
-    const response = await fetch(entry + '?v=2.0', {cache:'reload'});
+    const response = await fetch(entry + '?v=2.1', {cache:'reload'});
     if (!response.ok || !(await response.clone().text()).includes('name="mimes-app"')) {
       throw new Error('Jeu indisponible');
     }
