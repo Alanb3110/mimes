@@ -32,10 +32,12 @@ node --test tests/game.test.cjs
 
 Les tests exécutent le script de la page avec une horloge et des contrôles simulés. Pour vérifier le rendu, ouvre aussi la page en portrait et en paysage, puis teste le passage du téléphone, le masquage du gage et la restauration des réglages.
 
+Pour les contrôles de mise en page, ouvrir [le banc d’essai](https://alanb3110.github.io/mimes/tests/layout.html) et choisir **Tester tous les formats**. Les cadres simulent des dimensions de fenêtres en pixels CSS. Ils ne reproduisent pas les particularités de Safari sur iPhone.
+
 ## Feuille de route
 
 - [x] V1.1 — Passage du téléphone, réglages mémorisés, chronomètre et suivi des tirages.
 - [x] V1.2 — Gages surprises facultatifs, nouveaux thèmes et sélection 7 ans élargie.
-- [ ] V1.3 — **Refonte esthétique**. Revoir la typographie, les couleurs et les illustrations des thèmes. Distinguer visuellement la carte secrète, le passage du téléphone et le gage. Garder « Cacher la carte » bien visible et vérifier la lisibilité sans défilement sur petit écran, en portrait et en paysage.
+- [x] V1.3 — **Refonte esthétique**. Illustrations originales, cartes par thème, commandes adaptées à chaque tour et mise en page paysage.
 - [ ] Ajouter le jeu hors connexion et le maintien de l’écran allumé, avec vibrations facultatives si disponibles.
 - [ ] V2.0 — Proposer des équipes, des manches et des points en option, tout en conservant le jeu immédiat.

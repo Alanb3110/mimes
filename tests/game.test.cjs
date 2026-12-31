@@ -18,7 +18,7 @@ function game(storage = new Map()) {
       checked: tag.includes(' checked'), hidden: tag.includes(' hidden'),
       disabled: tag.includes(' disabled'), textContent: '',
       classList: { add() {}, remove() {}, toggle() {} },
-      setAttribute() {}, showModal() {}, close() {}, focus() {},
+      setAttribute(key, value) { this[key]=value; }, showModal() {}, close() {}, focus() {},
       addEventListener(event, fn) { handlers[event] = fn; },
       click() { if (!this.disabled) handlers.click(); },
       change(value) {
@@ -279,4 +279,39 @@ test('Modifier la surprise en cours de tour ne dévoile rien et désactiver les 
     assert.equal(ui.outcomes.hidden,true);
     assert.equal(read('isSpecial'),false);
   }
+});
+
+test('Le visuel et les commandes suivent le tour sans dévoiler un gage surprise', () => {
+  const {ui} = game();
+  assert.equal(ui.hide.hidden,true);
+  assert.equal(ui.timerbar.hidden,true);
+  assert.equal(ui.quick.hidden,false);
+  ui.surprise.change(true);
+  for (const [theme,art] of Object.entries({animals:'bird',daily:'rain',expressions:'pair',halloween:'boo'})){
+    ui.theme.change(theme);
+    ui.reset.click();
+    assert.equal(ui.icon.href,'#'+art);
+    ui.draw.click();
+    assert.equal(ui.quick.hidden,true);
+    assert.equal(ui.hide.textContent,'Cacher la carte');
+    assert.equal(ui.hide.hidden,false);
+    assert.equal(ui.icon.href,'#'+art);
+    ui.hide.click();
+    assert.equal(ui.icon.href,'#secret');
+    ui.draw.click();
+    assert.equal(ui.icon.href,'#deck');
+    assert.equal(ui.controls.hidden,true);
+  }
+  for(let turn=0;turn<6;turn++){
+    ui.reveal.click();
+    assert.equal(ui.icon.href,'#boo');
+    ui.missed.click();
+    if(ui.icon.href==='#gift'){
+      ui.hide.click();
+      assert.equal(ui.icon.href,'#secret');
+      return;
+    }
+    ui.draw.click();
+  }
+  assert.fail('Gage non révélé');
 });

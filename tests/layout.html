@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mime à la carte · Vérification des écrans</title>
+<style>
+body{font:15px system-ui;background:#171421;color:#fff4db;margin:1rem}
+button,select{margin:.25rem;padding:.65rem;border-radius:.5rem;border:none;cursor:pointer}
+iframe{border:1px solid #675873;display:block;margin-top:1rem}
+output{white-space:pre-wrap;display:block;margin:1em 0}
+</style>
+<h1>Vérification des écrans</h1>
+<p>Choisis un format pour jouer dans le cadre. Le test automatique simule des tours sur chaque format.</p>
+<select aria-label="Format" id="size"></select>
+<button id="run">Tester tous les formats</button>
+<output id="report"></output>
+<iframe title="Jeu" width="390" height="664" src="../index.html"></iframe>
+<script>
+const sizes=['390x664','320x568','360x600','390x844','430x740','568x320','667x375','844x390','1280x800'];
+const chooser=document.querySelector('select'), frame=document.querySelector('iframe');
+const report=document.querySelector('output'),run=document.querySelector('button');
+for(const size of sizes)chooser.add(new Option(size,size));
+function resize(size){
+ const [width,height]=size.split('x');
+ frame.width=width;
+ frame.height=height;
+}
+chooser.onchange=()=>resize(chooser.value);
+const settle=()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>requestAnimationFrame(done))));
+run.onclick=async()=>{
+ run.disabled=chooser.disabled=true;
+ const log=[];
+ let checks=0;
+ try{
+  const doc=frame.contentDocument;
+  const item=id=>doc.getElementById(id);
+  const click=id=>item(id).click();
+  async function check(name){
+   await settle();
+   const root=doc.documentElement;
+   const bad=[];
+   for(const node of doc.querySelectorAll('main, .card, .card-body, .controls, .actions, .outcomes, button, .timerbar, .prompt, .hint, .reveal, .recipient, .selectors')){
+    const r=node.getBoundingClientRect();
+    if(!r.width||!r.height)continue;
+    if(r.left < -1 || r.right>root.clientWidth+1 || r.top < -1 || r.bottom>root.clientHeight+1 ||
+       node.scrollWidth>node.clientWidth+1 || node.scrollHeight>node.clientHeight+1)bad.push(node.id||node.className||node.tagName);
+   }
+   if(bad.length)log.push(frame.width+'×'+frame.height+' · '+name+' · '+bad.join(', '));
+   checks++;
+  }
+  // Apply maximum-length samples to the rendered card without changing the saved preferences.
+  function sample(answer,hint){
+   item('prompt').textContent=answer;
+   item('hint').textContent=hint;
+   frame.contentWindow.dispatchEvent(new Event('resize'));
+  }
+  for(const size of sizes){
+   report.textContent='En cours… '+size;
+   resize(size);
+   click('reset');
+   await check('Accueil');
+   click('draw');
+   await check('Tirage');
+   click('hide');
+   await check('Carte cachée');
+   click('draw');
+   await check('Passage');
+   click('reveal');
+   // Force the displayed controls only. Never change the player's persisted settings.
+   item('outcomes').hidden=false;
+   sample('Un épouvantail qui essaie de se gratter le dos avec une fourchette géante','Mime les mots de l’expression, même si ça n’a aucun sens.');
+   await check('Mime long');
+   item('timerbar').hidden=true;
+   item('outcomes').hidden=true;
+   item('card').classList.add('dare');
+   item('recipient').hidden=false;
+   item('recipient').textContent='Les autres joueurs ont un gage';
+   item('special-badge').hidden=false;
+   item('special-badge').textContent='✦ Gage révélé';
+   item('tag').textContent='Le défi d’après-mime';
+   sample('Présentez la météo ensemble. Chacun joue un phénomène météo différent.', 'C’était « Essayer de danser discrètement dans un ascenseur qui s’ouvre »');
+   await check('Gage long');
+  }
+  click('reset');
+  report.textContent=checks+' écrans testés · '+log.length+' débordement(s)\n'+log.join('\n');
+ }catch(e){report.textContent='Erreur — '+e.message;}
+ finally{resize(chooser.value);run.disabled=chooser.disabled=false;}
+};
+</script>
+</html>
