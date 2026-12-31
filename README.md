@@ -20,6 +20,14 @@ Les cartes à gage arrivent tous les 4 à 6 tirages. Par défaut, une étoile le
 
 Les réglages sont conservés dans le navigateur si le stockage local est disponible. La sélection 7 ans est indicative. Vérifie le filtre avant une partie en famille. Les tirages restent en mémoire pendant la partie, même en changeant de filtre. Le bouton **Nouvelle partie** ou un rechargement efface cet historique.
 
+## Jouer en équipes
+
+Choisis tes thèmes et tes réglages, puis touche **Jouer en équipes** sur l’accueil. Donne un nom à chacune des 2 à 4 équipes ou garde les noms proposés. Choisis 1, 3, 5 ou 10 manches. Par défaut, deux équipes jouent trois manches, soit six tours.
+
+Chaque équipe joue une carte par manche. Le mime fait deviner la carte à ses coéquipiers. **Trouvé** rapporte un point. **Pas trouvé** et **Passer** terminent le tour sans point. Le chrono reste facultatif. À zéro, les joueurs valident eux-mêmes le résultat. Les gages conservent leurs règles et ne changent pas le score.
+
+Touche le bandeau de l’équipe pour voir les scores ou quitter la partie. Le classement final affiche aussi les égalités. **Rejouer** conserve les noms et remet les compteurs à zéro. Un rechargement de la page efface la partie en cours.
+
 ## Emporter le jeu
 
 Dans Safari sur iPhone, ouvre **Partager**, puis **Sur l’écran d’accueil**. Active **Ouvrir comme app web** si proposé, puis choisis **Ajouter**. Sur les navigateurs compatibles, le bouton **Installer le jeu** peut aussi apparaître dans les réglages.
@@ -55,4 +63,4 @@ Pour une nouvelle version, actualiser la version du cache et de l’URL de préc
 - [x] V1.3 — **Refonte esthétique**. Illustrations originales, cartes par thème, commandes adaptées à chaque tour et mise en page paysage.
 - [x] V1.4 — Sélection de plusieurs thèmes, compteur de cartes et mémorisation du mélange.
 - [x] V1.5 — Installation, jeu hors connexion, maintien de l’écran allumé et vibrations facultatives.
-- [ ] V2.0 — Proposer des équipes, des manches et des points en option, tout en conservant le jeu immédiat.
+- [x] V2.0 — Équipes, manches, scores et classement facultatifs.

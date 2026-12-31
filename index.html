@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#1b1529">
-<meta name="mimes-app" content="1.5">
+<meta name="mimes-app" content="2.0">
 <meta name="apple-mobile-web-app-title" content="Mimes">
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="manifest" href="./manifest.webmanifest">
@@ -250,6 +250,38 @@ select,.theme-trigger{appearance:none;-webkit-appearance:none;background:var(--p
  .card.dare .hint{font-size:11px}.card.dare .recipient{padding:2px 5px;letter-spacing:0;font-size:10px}
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+.team-launch,.score-bar,.match-primary{display:flex;align-items:center;justify-content:center;min-height:44px;width:100%;border-radius:15px;font-size:15px;background:#392e4b;border:1px solid #ffffff36}
+.team-launch{gap:9px;color:#edddff}
+.team-launch svg{width:21px;height:21px}
+#settings-team{margin-bottom:14px}
+.score-bar{gap:10px;padding:5px 13px;background:#332845;font-size:14px}
+.score-bar strong{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;text-align:left;color:var(--cream)}
+.score-bar span{font-size:12px;color:var(--lav);white-space:nowrap}
+.score-bar b{font-variant-numeric:tabular-nums;color:#ffad7c;white-space:nowrap}
+.team-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.team-grid label{font-size:13px;font-weight:700;color:var(--secondary)}
+.team-grid select,.team-grid input{display:block;width:100%;min-width:0;padding:10px 11px;margin-top:5px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--cream);font-size:16px;height:46px}
+.team-grid select{appearance:auto;-webkit-appearance:menulist}
+.team-grid input{cursor:text}
+.team-grid input::placeholder{color:#cdbedb;opacity:1}
+.names{margin-top:14px}
+.names label:before,.score-list div:before{content:'';display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--team-color);margin-right:6px}
+.names label:nth-child(1),[data-team="0"]{--team-color:#ff9768}
+.names label:nth-child(2),[data-team="1"]{--team-color:#bca2ff}
+.names label:nth-child(3),[data-team="2"]{--team-color:#8de3be}
+.names label:nth-child(4),[data-team="3"]{--team-color:#ffd665}
+.team-rules,#standing-note{font-size:14px;color:var(--secondary);line-height:1.45;margin:15px 0}
+#standing-note{margin-top:0;font-size:18px;color:var(--cream);font-weight:700;overflow-wrap:anywhere}
+#name-error{color:#ffb1b1}
+.score-list{display:grid;gap:8px;margin-bottom:16px}
+.score-list div{display:flex;align-items:center;gap:6px;padding:12px;border-radius:14px;background:var(--panel);border:1px solid var(--line)}
+.score-list .leading{border-color:var(--team-color)}
+.score-list span{flex:1;overflow-wrap:anywhere}
+.score-list strong{font-variant-numeric:tabular-nums;color:var(--cream)}
+.match-primary{min-height:50px;color:var(--ink);background:var(--hot);font-size:17px;font-weight:800}
+#score-panel button+button{margin-top:10px}
+@media(min-width:500px) and (max-height:490px){.score-bar{grid-column:2;grid-row:1;gap:6px;padding-inline:8px}.score-bar span{font-size:11px}}
+@media(max-height:580px){.team-launch{min-height:40px}.team-grid{gap:6px}.names{margin-top:9px}}
 </style>
 </head>
 <body>
@@ -344,6 +376,7 @@ select,.theme-trigger{appearance:none;-webkit-appearance:none;background:var(--p
  <g transform="rotate(10 29 24)"><rect x="15" y="5" width="28" height="37" rx="6" fill="#ff9568"/><path d="M24 17v3m10-3v3m-12 5q7 12 14 0" fill="none" stroke-width="3" stroke-linecap="round"/></g>
 </svg><h1>Mime <em>à la carte</em></h1></div><button class="icon-button" id="open-settings" aria-label="Réglages et règles" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="3" fill="#282230"/><circle cx="15" cy="17" r="3" fill="#282230"/></svg></button></header>
 <div class="selectors" id="selectors"><div class="select-wrap"><button id="theme" class="theme-trigger" aria-haspopup="dialog" aria-controls="theme-picker"><span id="theme-label"></span><span id="short-theme" aria-hidden="true"></span></button></div><div class="select-wrap category" id="category-wrap"><label class="sr-only" for="category">Catégorie</label><select id="category"><option value="all">Tout mélanger</option><option value="easy">Classiques</option><option value="scene">Bien imagées</option><option value="crazy">Grivoises</option></select><span class="short-label" id="short-category" aria-hidden="true"></span></div></div>
+<button class="score-bar" id="score-bar" aria-haspopup="dialog" hidden><span id="match-round"></span><strong id="match-name"></strong><b id="match-score"></b></button>
 <section class="card" id="card" aria-label="Carte de jeu" aria-live="polite" aria-atomic="true">
 <div class="card-top"><span class="tag" id="tag">À toi de jouer</span><span class="special-badge" id="special-badge" hidden>✦ Carte à gage</span></div>
 <div class="card-body" id="card-body"><svg class="art" viewBox="0 0 268 184" aria-hidden="true"><use href="#flourish"/><use id="icon" href="#pair"/></svg><p class="recipient" id="recipient" hidden></p><h2 class="prompt" id="prompt">Prêt à mimer ?</h2><p class="hint" id="hint">Tire une carte et fais-la deviner sans prononcer un mot.</p><button class="reveal" id="reveal" hidden>Voir ma carte</button></div>
@@ -354,9 +387,47 @@ select,.theme-trigger{appearance:none;-webkit-appearance:none;background:var(--p
 <div class="timerbar" id="timerbar"><output class="clock" id="clock" aria-label="Temps restant">1:00</output><div class="timer-copy"><strong id="timer-label">À ton rythme</strong><span id="timer-detail">Chrono facultatif</span></div><button class="timer-start" id="start" disabled>▶ Chrono</button><button class="timer-reset" id="reset-timer" aria-label="Réinitialiser le chrono" disabled>↺</button></div>
 <div class="actions"><button class="privacy" id="hide" aria-pressed="false" aria-controls="card" disabled>Cacher la carte</button><button class="draw" id="draw">Tirer une carte</button></div>
 <div class="outcomes" id="outcomes" role="group" aria-label="Résultat du mime" hidden><button class="outcome" id="found">✓ Trouvé</button><button class="outcome missed" id="missed">✕ Pas trouvé</button></div>
+<button class="team-launch" id="team-launch" aria-haspopup="dialog" hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2 20v-1a7 6 0 0 1 14 0v1M16 5a3.5 3.5 0 0 1 0 7m2 2q4 1 4 6"/></svg>Jouer en équipes</button>
 <p class="control-note" id="control-note">500 cartes · 4 thèmes</p>
 </div>
 </main>
+<dialog class="settings" id="team-dialog" aria-labelledby="team-title">
+ <div class="sheet-head"><h2 id="team-title">Jouer en équipes</h2><button class="icon-button" id="close-team" aria-label="Fermer">✕</button></div>
+ <div class="sheet-body">
+  <div id="team-config">
+   <p class="theme-note" id="match-deck"></p>
+   <div class="team-grid">
+    <label>Équipes<select id="team-count"><option value="2">2 équipes</option><option value="3">3 équipes</option><option value="4">4 équipes</option></select></label>
+    <label>Manches<select id="rounds"><option value="1">1 manche</option><option value="3" selected>3 manches</option><option value="5">5 manches</option><option value="10">10 manches</option></select></label>
+   </div>
+   <div class="team-grid names">
+    <label id="name-row-0">Équipe 1<input id="name-0" maxlength="16" placeholder="Les Renards" autocomplete="off"></label>
+    <label id="name-row-1">Équipe 2<input id="name-1" maxlength="16" placeholder="Les Hiboux" autocomplete="off"></label>
+    <label id="name-row-2" hidden>Équipe 3<input id="name-2" maxlength="16" placeholder="Les Pandas" autocomplete="off"></label>
+    <label id="name-row-3" hidden>Équipe 4<input id="name-3" maxlength="16" placeholder="Les Koalas" autocomplete="off"></label>
+   </div>
+   <p class="team-rules">Chaque équipe joue une fois par manche. Fais deviner la carte à tes coéquipiers. Trouvé = 1 point. Passé ou raté = 0 point.</p>
+   <p class="team-rules" id="name-error" role="alert" hidden>Choisis un nom différent pour chaque équipe.</p>
+   <button class="match-primary" id="begin-match">Lancer la partie</button>
+  </div>
+  <div id="score-panel" hidden>
+   <p id="standing-note"></p>
+   <div class="score-list">
+    <div id="score-0"><span id="rank-0"></span><strong id="points-0"></strong></div>
+    <div id="score-1"><span id="rank-1"></span><strong id="points-1"></strong></div>
+    <div id="score-2"><span id="rank-2"></span><strong id="points-2"></strong></div>
+    <div id="score-3"><span id="rank-3"></span><strong id="points-3"></strong></div>
+   </div>
+   <button class="match-primary" id="resume-match">Reprendre</button>
+   <button class="reset-game" id="rematch" hidden>Rejouer</button>
+   <button class="reset-game" id="quit-match">Retour au jeu libre</button>
+   <div id="quit-confirm" hidden>
+    <p class="team-rules">Quitter la partie et effacer les scores ?</p>
+    <button class="reset-game" id="confirm-quit">Oui, quitter la partie</button>
+   </div>
+  </div>
+ </div>
+</dialog>
 <dialog class="settings" id="theme-picker" aria-labelledby="picker-title">
  <div class="sheet-head"><h2 id="picker-title">Choisis tes thèmes</h2><button class="icon-button" id="cancel-themes" aria-label="Annuler">✕</button></div>
  <div class="theme-list">
@@ -368,6 +439,7 @@ select,.theme-trigger{appearance:none;-webkit-appearance:none;background:var(--p
  <div class="picker-footer"><p id="picker-info" role="status"></p><button id="apply-themes">Valider</button></div>
 </dialog>
 <dialog class="settings" id="settings" aria-labelledby="settings-title"><div class="sheet-head"><h2 id="settings-title">Le jeu, à votre façon</h2><button class="icon-button" id="close-settings" aria-label="Fermer les réglages">✕</button></div><div class="sheet-body">
+<button id="settings-team" class="team-launch" aria-haspopup="dialog">Jouer en équipes</button>
 <p class="theme-note" id="theme-note"></p>
 <div class="setting-row"><div><label for="duration">Durée d’un mime</label><p>Le chrono démarre quand tu le décides.</p></div><div class="select-wrap"><select id="duration"><option value="0">Sans chrono</option><option value="30">30 secondes</option><option value="60" selected>60 secondes</option><option value="90">90 secondes</option><option value="120">120 secondes</option></select></div></div>
 <div class="setting-row"><div><label for="kids-only">Accessible à 7 ans</label><p id="kids-note">Sélection indicative : mots simples et situations concrètes, sans expressions grivoises.</p></div><input type="checkbox" id="kids-only" aria-describedby="kids-note"></div>
@@ -1056,7 +1128,7 @@ function wantsScreen(){
   (timerState==='running' || (hidden && timerState==='ready'));
 }
 function dialogOpen(){
- return $('settings').open || $('theme-picker').open;
+ return $('settings').open || $('theme-picker').open || $('team-dialog').open;
 }
 async function syncScreen(){
  if(!wantsScreen()){
@@ -1159,7 +1231,140 @@ async function prepareOffline(){
 $('retry-cache').addEventListener('click',prepareOffline);
 prepareOffline();
 
+// The match owns the turn order. A result is recorded once, before the next handoff.
+const defaultNames=['Les Renards','Les Hiboux','Les Pandas','Les Koalas'];
+let match=null;
+function finished(){return match && match.turn>=match.names.length*match.rounds;}
+function activeTeam(){return match.turn%match.names.length;}
+function roundLabel(){return 'Manche '+(Math.floor(match.turn/match.names.length)+1)+'/'+match.rounds;}
+function lastTurn(){return match.turn+1===match.names.length*match.rounds;}
+function teamCount(){return Number($('team-count').value);}
+function teamNames(){
+ return defaultNames.slice(0,teamCount()).map((fallback,i)=>$('name-'+i).value.trim()||fallback);
+}
+function configureMatch(){
+ const count=teamCount();
+ const names=teamNames().map(name=>name.toLocaleLowerCase('fr'));
+ const duplicate=new Set(names).size!==count;
+ defaultNames.forEach((name,i)=>$('name-row-'+i).hidden=i>=count);
+ $('name-error').hidden=!duplicate;
+ $('begin-match').disabled=duplicate;
+ $('begin-match').textContent='Jouer · '+count*Number($('rounds').value)+' tours';
+}
+function standings(){
+ const order=match.names.map((name,i)=>i).sort((a,b)=>match.scores[b]-match.scores[a]);
+ const leaders=order.filter(i=>match.scores[i]===match.scores[order[0]]);
+ return {order,leaders};
+}
+function openTeams(){
+ if(current)hidden=true;
+ pauseTimer();
+ $('team-config').hidden=Boolean(match);
+ $('score-panel').hidden=!match;
+ $('quit-confirm').hidden=true;
+ $('quit-match').hidden=false;
+ if(!match){
+  $('team-title').textContent='Jouer en équipes';
+  $('match-deck').textContent=pool().length+' cartes · '+$('family-info').textContent+' · '+$('dare-info').textContent;
+  configureMatch();
+ }else{
+  const {order,leaders}=standings();
+  $('team-title').textContent=finished()?'Classement final':'Scores';
+  $('standing-note').textContent=finished()?
+   (leaders.length>1?'Égalité ! '+leaders.map(i=>match.names[i]).join(' · '):'Victoire de l’équipe « '+match.names[leaders[0]]+' » !'):
+   roundLabel()+' · '+match.names[activeTeam()];
+  for(let rank=0;rank<4;rank++){
+   const row=$('score-'+rank),i=order[rank];
+   row.hidden=i===undefined;
+   if(row.hidden)continue;
+   row.setAttribute('data-team',i);
+   row.classList.toggle('leading',finished()?leaders.includes(i):i===activeTeam());
+   $('rank-'+rank).textContent=match.names[i];
+   $('points-'+rank).textContent=points(match.scores[i]);
+  }
+  $('resume-match').hidden=Boolean(finished());
+  $('rematch').hidden=!finished();
+ }
+ $('team-dialog').showModal();
+ render();
+}
+function points(n){return n+' pt'+(n>1?'s':'');}
+function startMatch(names,rounds){
+ match={names,rounds,turn:0,scores:names.map(()=>0)};
+ $('team-dialog').close();
+ resetGame();
+ $('reveal').focus({preventScroll:true});
+}
+function quitMatch(){
+ match=null;
+ $('team-dialog').close();
+ resetGame();
+ $('draw').focus({preventScroll:true});
+}
+function nextTurn(){
+ match.turn++;
+ prepareTurn();
+ if(finished())openTeams();
+ else $('reveal').focus({preventScroll:true});
+}
+function renderTeams(welcome){
+ $('team-launch').hidden=Boolean(match)||!welcome;
+ $('selectors').hidden=Boolean(match);
+ $('score-bar').hidden=!match;
+ $('settings-team').textContent=match?'Voir les scores':'Jouer en équipes';
+ $('reset').hidden=Boolean(match);
+ if(!storageBlocked)$('storage-note').textContent=match?'Les scores sont conservés jusqu’à la fin de la partie ou au rechargement.':'Les réglages restent sur cet appareil. Une nouvelle partie remet tous les tirages à zéro.';
+ $('kids-only').disabled=Boolean(match && current);
+ $('kids-note').textContent=$('kids-only').disabled?'Modifie le filtre entre deux tours, avant de révéler la carte.':'Sélection indicative de mots simples et de situations concrètes, sans expressions grivoises.';
+ $('reveal').textContent='Voir ma carte';
+ if(!match)return;
+ const done=finished();
+ const i=activeTeam();
+ $('match-round').textContent=done?'Partie terminée':roundLabel();
+ $('match-name').textContent=done?'Classement':match.names[i];
+ $('match-score').textContent=done?'Voir ›':points(match.scores[i])+' ›';
+ $('score-bar').setAttribute('aria-label',done?'Voir le classement':roundLabel()+', '+match.names[i]+', '+points(match.scores[i])+'. Voir les scores');
+ if(handoff){
+  $('tag').textContent=done?'Résultats':roundLabel();
+  $('prompt').textContent=done?'Partie terminée !':match.names[i];
+  $('hint').textContent=done?'Toutes les équipes ont joué.':'Passe le téléphone au mime de cette équipe.';
+  if(done)$('reveal').textContent='Voir le classement';
+ }else if(!outcome){
+  $('control-note').textContent='Trouvé = 1 point · Passer = 0 point';
+ }else{
+  const gain=outcome==='found'?'+1 point':'0 point';
+  if(!hidden&&!currentDare){
+   $('tag').textContent=outcome==='pass'?'Carte passée':outcome==='found'?'Bien joué !':'Pas trouvé';
+   $('hint').textContent=match.names[i]+' · '+gain;
+  }
+  $('bottom-note').textContent=(kidsOnly?'7 ans · ':'')+gain;
+  $('draw').textContent=lastTurn()?'Résultats':'Suivante';
+  if(!hidden)$('control-note').textContent=currentDare?'Faites le gage ou passez.':lastTurn()?'Dernier tour terminé.':'Passez au tour suivant.';
+ }
+}
+$('team-count').value='2';
+$('rounds').value='3';
+for(let i=0;i<4;i++)$('name-'+i).addEventListener('input',configureMatch);
+for(const id of ['team-count','rounds'])$(id).addEventListener('change',configureMatch);
+$('team-launch').addEventListener('click',openTeams);
+$('settings-team').addEventListener('click',()=>{$('settings').close();openTeams();});
+$('score-bar').addEventListener('click',openTeams);
+for(const id of ['close-team','resume-match'])$(id).addEventListener('click',()=>$('team-dialog').close());
+$('begin-match').addEventListener('click',()=>{
+ if(!match&&!$('begin-match').disabled)startMatch(teamNames(),Number($('rounds').value));
+});
+$('quit-match').addEventListener('click',()=>{
+ if(finished()){quitMatch();return;}
+ $('quit-match').hidden=true;
+ $('quit-confirm').hidden=false;
+ $('confirm-quit').focus();
+});
+$('confirm-quit').addEventListener('click',quitMatch);
+$('rematch').addEventListener('click',()=>{if(finished())startMatch(match.names,match.rounds);});
+
+let storageBlocked=false;
 function storageWarning(){
+ storageBlocked=true;
  $('storage-note').textContent='Stockage indisponible. Vérifie le filtre 7 ans à chaque ouverture.';
 }
 function restorePreferences(){
@@ -1191,7 +1396,7 @@ function savePreferences(){
  } catch { storageWarning(); }
 }
 // L’interface d’un tour surprise reste identique avec ou sans gage.
-function needsResult(){return Boolean(current && !outcome && (surpriseTurn || isSpecial));}
+function needsResult(){return Boolean(current && !outcome && (match || surpriseTurn || isSpecial));}
 function nextSpecial(){return 4+Math.floor(Math.random()*3);}
 function shuffle(list){const out=[...list];for(let i=out.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[out[i],out[j]]=[out[j],out[i]];}return out;}
 function themePool(keys=selectedThemes){
@@ -1337,12 +1542,13 @@ function render(){
  $('control-note').textContent=note;
  $('status').textContent=count+' / '+selection.length+' cartes';
  $('bottom-note').textContent=(kidsOnly?'7 ans · ':'')+(outcome?(outcome==='found'?'Mime trouvé ✓':'Mime non trouvé'):count===selection.length?'Paquet terminé':'Sans répétition');
+ renderTeams(welcome);
  paintClock();fitCard();syncScreen();
 }
 function animate(){const card=$('card');card.classList.remove('pop');void card.offsetWidth;card.classList.add('pop');}
 function prepareTurn(){
  current=null;
- handoff=played.size>0;
+ handoff=Boolean(match)||played.size>0;
  surpriseTurn=false;
  hidden=false;
  isSpecial=false;
@@ -1373,13 +1579,15 @@ function resolve(result){
  timerState='ready';
  outcome=result;
  hidden=false;
- if(isSpecial){
+ if(match && result==='found')match.scores[activeTeam()]++;
+ if(isSpecial && result!=='pass'){
   if(!dareBag.length)dareBag=shuffle(dares);
   currentDare=dareBag.pop();
  }
  render();
  animate();
- $('announcement').textContent=!isSpecial?'Pas de gage pour ce tour.':result==='found'?'Trouvé ! Celui qui mime a un gage.':'Pas trouvé. Les autres joueurs ont un gage.';
+ const message=currentDare?(result==='found'?'Le mime a un gage.':'Les autres joueurs ont un gage.'):'Pas de gage pour ce tour.';
+ $('announcement').textContent=(match?match.names[activeTeam()]+(result==='found'?' gagne un point. ':' ne marque pas. '):'')+message;
 }
 function resetGame(){
  played.clear();
@@ -1465,12 +1673,18 @@ $('kids-only').addEventListener('change',()=>{kidsOnly=$('kids-only').checked;ch
 $('draw').addEventListener('click',()=>{
  if(handoff)return;
  if(!current){draw();return;}
+ if(match){
+  if(!outcome){resolve('pass');return;}
+  nextTurn();
+  return;
+ }
  prepareTurn();
  animate();
  $('reveal').focus({preventScroll:true});
 });
 $('reveal').addEventListener('click',()=>{
  if(!handoff)return;
+ if(finished()){openTeams();return;}
  draw();
  $('hide').focus({preventScroll:true});
 });
@@ -1510,7 +1724,7 @@ $('open-settings').addEventListener('click',()=>{
  syncScreen();
 });
 $('close-settings').addEventListener('click',()=>$('settings').close());
-for(const dialog of [$('settings'),$('theme-picker')]){
+for(const dialog of [$('settings'),$('theme-picker'),$('team-dialog')]){
  dialog.addEventListener('click',event=>{
   if(event.target!==dialog)return;
   const box=dialog.getBoundingClientRect();

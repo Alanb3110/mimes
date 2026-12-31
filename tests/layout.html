@@ -14,7 +14,7 @@ output{white-space:pre-wrap;display:block;margin:1em 0}
 <select aria-label="Format" id="size"></select>
 <button id="run">Tester tous les formats</button>
 <output id="report"></output>
-<iframe title="Jeu" width="390" height="664" src="../index.html?v=1.5"></iframe>
+<iframe title="Jeu" width="390" height="664" src="../index.html?v=2.0"></iframe>
 <script>
 const sizes=['390x664','320x568','360x600','390x844','430x740','568x320','667x375','844x390','1280x800'];
 const chooser=document.querySelector('select'), frame=document.querySelector('iframe');
@@ -83,6 +83,17 @@ run.onclick=async()=>{
    item('tag').textContent='Le défi d’après-mime';
    sample('Présentez la météo ensemble. Chacun joue un phénomène météo différent.', 'C’était « Essayer de danser discrètement dans un ascenseur qui s’ouvre »');
    await check('Gage long');
+   click('reset');
+   click('team-launch');
+   click('begin-match');
+   await check('Équipe suivante');
+   click('reveal');
+   await check('Jeu en équipes');
+   click('found');
+   await check('Point marqué');
+   click('score-bar');
+   click('quit-match');
+   click('confirm-quit');
   }
   click('reset');
   report.textContent=checks+' écrans testés · '+log.length+' débordement(s)\n'+log.join('\n');

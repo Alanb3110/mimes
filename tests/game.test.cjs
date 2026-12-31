@@ -17,7 +17,7 @@ function game(storage = new Map(), navigator = {}) {
     const handlers = {};
     elements[id] = {
       checked: tag.includes(' checked'), hidden: tag.includes(' hidden'),
-      disabled: tag.includes(' disabled'), textContent: '',
+      disabled: tag.includes(' disabled'), textContent: '', value: '',
       classList: { add() {}, remove() {}, toggle() {} },
       setAttribute(key, value) { this[key]=value; }, showModal() {}, close() {}, focus() {},
       addEventListener(event, fn) { handlers[event] = fn; },
@@ -495,4 +495,129 @@ test('Le navigateur compatible peut proposer son installation sur action du joue
   await flush();
   assert.equal(prompted,1);
   assert.equal(ui['install-manual'].hidden,false);
+});
+
+function begin(ui,count=2,rounds=3){
+  ui['team-launch'].click();
+  ui['team-count'].change(String(count));
+  ui.rounds.change(String(rounds));
+  ui['begin-match'].click();
+}
+
+test('Équipes : chaque manche fait jouer chaque équipe une fois, même sans gage',()=>{
+  for(const count of [2,3,4])for(const rounds of [1,3,5,10]){
+    const {ui,read}=game();
+    ui.specials.change(false);
+    begin(ui,count,rounds);
+    assert.equal(ui.selectors.hidden,true);
+    const totals=Array(count).fill(0);
+    for(let turn=0;turn<count*rounds;turn++){
+      const team=turn%count;
+      assert.equal(read('activeTeam()'),team);
+      assert.equal(ui['match-round'].textContent,'Manche '+(1+Math.floor(turn/count))+'/'+rounds);
+      assert.equal(ui.prompt.textContent,read('match.names[activeTeam()]'));
+      assert.equal(read('current'),null);
+      ui.reveal.click();
+      assert.equal(ui.outcomes.hidden,false);
+      if(team===count-1){
+        ui.found.click();
+        totals[team]++;
+        ui.found.click();
+        ui.missed.click();
+      }else if(turn%2===0){
+        ui.draw.click();
+        assert.equal(read('outcome'),'pass');
+      }else ui.missed.click();
+      assert.deepEqual(Array.from(read('match.scores')),totals);
+      ui.draw.click();
+    }
+    assert.equal(read('finished()'),true);
+    assert.equal(ui['team-title'].textContent,'Classement final');
+    assert.equal(ui['rank-0'].textContent,read('match.names.at(-1)'));
+    assert.match(ui['standing-note'].textContent,/Victoire/);
+    ui['close-team'].click();
+    ui.reveal.click();
+    assert.equal(read('current'),null);
+    ui.rematch.click();
+    assert.equal(read('match.turn'),0);
+    assert.deepEqual(Array.from(read('match.scores')),Array(count).fill(0));
+    assert.equal(read('played.size'),0);
+  }
+});
+
+test('Égalité, noms personnalisés et retour au jeu libre',()=>{
+  const {ui,read}=game();
+  ui['name-0'].value='Lunes';
+  ui['name-1'].value=' lunes ';
+  begin(ui,2,1);
+  assert.equal(ui['begin-match'].disabled,true);
+  assert.equal(read('match'),null);
+  ui['name-1'].value='Étoiles';
+  ui.rounds.change('1');
+  ui['begin-match'].click();
+  for(const name of ['Lunes','Étoiles']){
+    assert.equal(ui.prompt.textContent,name);
+    ui.reveal.click();
+    ui.found.click();
+    ui.draw.click();
+  }
+  assert.match(ui['standing-note'].textContent,/Égalité.*Lunes.*Étoiles/);
+  ui['quit-match'].click();
+  assert.equal(read('match'),null);
+  assert.equal(ui.selectors.hidden,false);
+  assert.equal(ui['score-bar'].hidden,true);
+  ui.draw.click();
+  assert.equal(ui.outcomes.hidden,true);
+});
+
+test('Consulter les scores masque le mime, met le chrono en pause et ne consomme aucun tour',()=>{
+  const {ui,read,advance}=game();
+  choose(ui,'expressions','animals','daily');
+  ui['kids-only'].change(true);
+  begin(ui);
+  ui.reveal.click();
+  const id=read('current.id');
+  ui.start.click();
+  advance(12000);
+  ui['score-bar'].click();
+  assert.equal(read('timerState'),'paused');
+  assert.equal(read('hidden'),true);
+  assert.equal(ui.clock.textContent,'0:48');
+  ui['quit-match'].click();
+  assert.equal(ui['quit-confirm'].hidden,false);
+  ui['resume-match'].click();
+  assert.equal(read('current.id'),id);
+  ui.start.click();
+  advance(48000);
+  assert.equal(read('match.turn'),0);
+  assert.equal(read('timerState'),'ended');
+  ui.missed.click();
+  ui.draw.click();
+  assert.equal(read('match.turn'),1);
+  ui['score-bar'].click();
+  ui['quit-match'].click();
+  ui['confirm-quit'].click();
+  assert.equal(read('match'),null);
+  assert.equal(ui.status.textContent,'0 / 130 cartes');
+});
+
+test('Les gages surprises respectent les résultats, y compris au dernier tour',()=>{
+  for(const result of ['found','missed','pass']){
+    const {ui,read}=game();
+    ui.surprise.change(true);
+    begin(ui,2,1);
+    ui.reveal.click();
+    ui.missed.click();
+    ui.draw.click();
+    read('untilSpecial=1');
+    ui.reveal.click();
+    assert.equal(ui['special-badge'].hidden,true);
+    ui[result==='pass'?'draw':result].click();
+    assert.equal(ui.draw.textContent,'Résultats');
+    assert.equal(read('match.scores[1]'),result==='found'?1:0);
+    if(result==='pass')assert.equal(read('currentDare'),null);
+    else assert.equal(ui.recipient.textContent,result==='found'?'Le mime a un gage':'Les autres joueurs ont un gage');
+    ui.draw.click();
+    assert.equal(read('finished()'),true);
+  }
 });
