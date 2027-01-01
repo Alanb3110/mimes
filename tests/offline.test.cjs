@@ -58,7 +58,7 @@ test('Démarrage hors ligne depuis l’icône, le lien versionné et index.html'
   await app.start();
   assert.deepEqual(app.removed,['mime-a-la-carte-0.8']);
   app.offline();
-  for(const url of [scope,scope+'?v=2.1',entry,entry+'?v=1.4']){
+  for(const url of [scope,scope+'?v=2.2',entry,entry+'?v=1.4']){
     const response=await app.get(url);
     assert.equal(await response.text(),read('index.html').toString());
   }

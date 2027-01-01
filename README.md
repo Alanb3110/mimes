@@ -4,9 +4,13 @@
 
 Ouvre `index.html` dans un navigateur. Tire une carte, puis cache-la pour faire deviner le mime. Le chrono facultatif masque aussi la carte. Touche **Suivante** et passe le téléphone. Le prochain joueur touche **Voir ma carte**.
 
-Touche le menu des thèmes, coche un ou plusieurs thèmes et valide. Le total indiqué tient compte du filtre 7 ans. Avec plusieurs thèmes, le jeu mélange toutes leurs catégories et chaque carte a la même probabilité d’être tirée. Avec un seul thème, tu peux choisir une catégorie. Le navigateur mémorise les thèmes sélectionnés.
+Ouvre **Thèmes et catégories** en haut de l’écran. Coche un thème entier ou touche son nom pour déplier ses catégories. Tu peux par exemple mélanger **Naïm** et **En vadrouille** pour jouer avec 50 cartes. La case d’un thème partiellement sélectionné affiche un tiret.
 
-Pour jouer uniquement avec **Naïm**, désactive le filtre 7 ans, coche seulement **Expressions absurdes** puis choisis **Naïm** dans le menu des catégories. Les 30 cartes associent chacune deux expressions. Fais deviner la phrase en gros, par exemple « Tirer à la courte échelle ». Les deux expressions d’origine sont visibles en dessous jusqu’à ce que tu caches la carte. Ces cartes participent aussi aux mélanges qui incluent les expressions, hors sélection 7 ans.
+**Tout mélanger** réactive toutes les catégories des thèmes cochés. Les thèmes laissés de côté restent exclus. Le bouton **Valider** affiche le nombre de cartes disponibles avec le filtre actuel. Fermer la fenêtre sans valider annule les changements.
+
+Le filtre 7 ans écarte les catégories sans carte adaptée. Si la sélection ne contient aucune carte compatible, le jeu propose les cartes adaptées des mêmes thèmes. Désactiver le filtre rétablit la sélection initiale si elle n’a pas été modifiée.
+
+Pour jouer uniquement avec **Naïm**, désactive le filtre 7 ans, décoche les thèmes sélectionnés, ouvre **Expressions absurdes** et coche **Naïm**. Les 30 cartes associent chacune deux expressions. Fais deviner la phrase en gros, par exemple « Tirer à la courte échelle ». Les deux expressions d’origine sont visibles en dessous jusqu’à ce que tu caches la carte.
 
 Sur une carte spéciale, **Trouvé** donne un gage au mime et **Pas trouvé** donne un gage au groupe. Cacher le gage masque aussi la réponse.
 
@@ -67,3 +71,4 @@ Pour une nouvelle version, actualiser la version du cache et de l’URL de préc
 - [x] V1.5 — Installation, jeu hors connexion, maintien de l’écran allumé et vibrations facultatives.
 - [x] V2.0 — Équipes, manches, scores et classement facultatifs.
 - [x] V2.1 — Naïm, 30 mélanges de deux expressions.
+- [x] V2.2 — Choix des catégories par thème et mélange des thèmes cochés.

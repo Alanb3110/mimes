@@ -14,7 +14,7 @@ output{white-space:pre-wrap;display:block;margin:1em 0}
 <select aria-label="Format" id="size"></select>
 <button id="run">Tester tous les formats</button>
 <output id="report"></output>
-<iframe title="Jeu" width="390" height="664" src="../index.html?v=2.1"></iframe>
+<iframe title="Jeu" width="390" height="664" src="../index.html?v=2.2"></iframe>
 <script>
 const sizes=['390x664','320x568','360x600','390x844','430x740','568x320','667x375','844x390','1280x800'];
 const chooser=document.querySelector('select'), frame=document.querySelector('iframe');
@@ -39,10 +39,13 @@ run.onclick=async()=>{
    await settle();
    const root=doc.documentElement;
    const bad=[];
-   for(const node of doc.querySelectorAll('#theme-picker, .theme-list label, main, .card, .card-body, .controls, .actions, .outcomes, button, .timerbar, .prompt, .hint, .reveal, .recipient, .short-label, .selectors')){
+   for(const node of doc.querySelectorAll('#theme-picker, .theme-list label, main, .card, .card-body, .controls, .actions, .outcomes, button, .timerbar, .prompt, .hint, .reveal, .recipient, .picker-footer, .selectors')){
     const r=node.getBoundingClientRect();
     if(!r.width||!r.height)continue;
-    if(r.left < -1 || r.right>root.clientWidth+1 || r.top < -1 || r.bottom>root.clientHeight+1 ||
+    // Seule la liste de catégories défile dans la fenêtre.
+    const inList=node.closest('.theme-list');
+    const clipped=inList ? inList.scrollWidth>inList.clientWidth+1 : r.top < -1 || r.bottom>root.clientHeight+1;
+    if(r.left < -1 || r.right>root.clientWidth+1 || clipped ||
        node.scrollWidth>node.clientWidth+1 || node.scrollHeight>node.clientHeight+1)bad.push(node.id||node.className||node.tagName);
    }
    if(bad.length)log.push(frame.width+'×'+frame.height+' · '+name+' · '+bad.join(', '));
@@ -61,6 +64,8 @@ run.onclick=async()=>{
    await check('Accueil');
    click('theme');
    await check('Choix des thèmes');
+   for(const key of ['expressions','animals','halloween','daily'])click('expand-'+key);
+   await check('Catégories dépliées');
    click('cancel-themes');
    click('draw');
    await check('Tirage');

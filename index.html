@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#1b1529">
-<meta name="mimes-app" content="2.1">
+<meta name="mimes-app" content="2.2">
 <meta name="apple-mobile-web-app-title" content="Mimes">
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="manifest" href="./manifest.webmanifest">
@@ -60,52 +60,62 @@ h1{font-size:clamp(28px,7vw,35px)}
 h1 em{color:var(--hot);font-weight:normal}
 .icon-button,.timer-reset{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:50%;background:#ffffff0b;border:1px solid var(--line)}
 .icon-button svg{width:22px}
-.selectors{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);gap:10px}
+.selectors{min-width:0;container-type:inline-size}
 .select-wrap{position:relative;min-width:0}
 .select-wrap:after{content:'';position:absolute;right:15px;top:calc(50% - 6px);width:7px;height:7px;border:solid var(--lav);border-width:0 2px 2px 0;transform:rotate(45deg);pointer-events:none}
 select,.theme-trigger{appearance:none;-webkit-appearance:none;background:var(--panel);border:1px solid var(--line);border-radius:15px;width:100%;height:50px;padding:0 34px 0 15px;font-size:15px;text-overflow:ellipsis}
-.category select{color:#eadffc}
-.theme-trigger{overflow:hidden;white-space:nowrap;text-align:left}
+.theme-trigger{display:flex;align-items:center;justify-content:space-between;gap:8px;white-space:nowrap}
 #short-theme{display:none}
-.selectors.mixed{grid-template-columns:minmax(0,1fr)}
-.theme-list{display:grid;gap:8px;padding:16px 18px 0}
-.theme-list label{
- display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:10px;align-items:center;
- padding:12px;min-height:56px;border:1px solid var(--line);border-radius:15px;
- background:#322840;cursor:pointer;font-size:15px;font-weight:650
+#category-label{padding-left:12px;border-left:1px solid var(--line);color:var(--lav)}
+@container (max-width:385px){
+ #theme-label{display:none}
+ #short-theme{display:inline}
 }
-.theme-list label:has(:checked){background:#49354a;border-color:var(--hot)}
-.theme-list span{font-size:21px}
-.theme-list small{font-weight:550;color:var(--secondary);font-variant-numeric:tabular-nums}
-.theme-list input{width:22px;height:22px;margin:0}
-.picker-footer{padding:14px 18px 18px;text-align:center}
-#picker-info{font-size:13px;color:var(--secondary);margin-bottom:12px}
+@container (max-width:280px){
+ #category-label{padding-left:6px}
+ .selectors .theme-trigger{font-size:11px;gap:4px}
+}
+#theme-picker[open]{display:flex;flex-direction:column;overflow:hidden}
+#theme-picker .sheet-head,.picker-footer{flex:none}
+.theme-list{display:grid;gap:8px;padding:14px 16px;overflow-y:auto;overscroll-behavior:contain}
+.theme-list section{border:1px solid var(--line);border-radius:16px;background:#322840}
+.theme-list section:has(input:checked){background:#433147;border-color:var(--hot)}
+.theme-row,.theme-row button,.categories label,.mix-row{display:flex;align-items:center}
+.theme-row>label{padding:10px 11px;cursor:pointer;display:flex}
+.theme-row button{flex:1;align-self:stretch;text-align:left;gap:8px;padding:0 12px 0 0;min-height:54px;font-size:15px}
+.theme-row button:after{content:'';width:7px;height:7px;border:solid var(--lav);border-width:0 2px 2px 0;transform:rotate(45deg);margin:0 3px 4px;flex:none}
+.theme-row button[aria-expanded=true]:after{transform:rotate(225deg);margin-block:4px 0}
+.theme-row span{font-size:19px}
+.theme-list small{font-size:13px;font-weight:550;color:var(--secondary);font-variant-numeric:tabular-nums;margin-left:auto}
+.theme-list input{width:22px;height:22px;margin:0;flex:none}
+.categories{padding:0 14px 4px 32px}
+.categories label{min-height:44px;gap:10px;border-top:1px solid var(--line);cursor:pointer;font-size:14px}
+.categories label:has(:disabled){color:var(--secondary);cursor:default}
+.categories input{width:19px;height:19px}
+.picker-footer{padding:10px 16px 16px;border-top:1px solid var(--line)}
+.mix-row{gap:12px}
+#mix-all{min-height:44px;padding:7px 12px;border:1px solid var(--lav);border-radius:13px;font-size:14px;color:var(--cream);flex:none}
+#mix-all[aria-pressed=true]{background:var(--lav);color:var(--ink)}
+.mix-row span,#picker-info{font-size:13px;color:var(--secondary)}
+#picker-info{text-align:center;margin:10px 0}
 #apply-themes{width:100%;border-radius:15px;min-height:49px;color:var(--ink);background:var(--hot);font-weight:800}
 @media(max-width:370px),(max-height:490px){
- .theme-list{gap:6px;padding:10px 10px 0}
- .theme-list label{font-size:13px;gap:6px;min-height:46px;padding:8px}
- .picker-footer{padding:10px}
+ .theme-list{gap:6px;padding:9px}
+ .theme-row button{font-size:13px;gap:6px;min-height:46px;padding-right:8px}
+ .theme-row>label{padding-inline:9px}
+ .picker-footer{padding:8px 10px 10px}
  #theme-picker .sheet-head{padding:6px 12px}
- #theme-picker h2{font-size:24px}
+ #theme-picker h2{font-size:23px}
+ .mix-row{gap:8px}
+ .mix-row span,#picker-info{font-size:12px}
 }
 @media(min-width:500px) and (max-height:490px){
- .theme-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .theme-list{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
  #theme-picker{width:min(650px,95vw)}
+ .picker-footer{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:0 10px}
+ #apply-themes{grid-column:2;grid-row:1}
+ #picker-info{grid-column:1/-1;margin:4px 0 0}
 }
-.short-label{display:none}
-.selectors .select-wrap{container-type:inline-size}
-@container (max-width:232px){
- #theme-label{display:none}
- #theme #short-theme{display:inline}
-}
-@container (max-width:146px){
- .selectors .category>select{color:transparent}
- .selectors .category>.short-label{display:block}
-}
-.selectors option{background:var(--panel);color:var(--cream)}
-.selectors option:disabled{color:#b4a4c6}
-.short-label{position:absolute;top:50%;left:10px;transform:translateY(-50%);pointer-events:none;color:var(--cream);font-weight:700;font-size:clamp(11px,8cqw,14px)}
-@media(forced-colors:active){.selectors .select-wrap .short-label{display:none}}
 .card{
  --paper:#fff1d4;--trim:#b06146;
  position:relative;display:grid;grid-template-rows:auto minmax(0,1fr) auto;grid-template-columns:minmax(0,1fr);min-height:0;
@@ -209,7 +219,7 @@ select,.theme-trigger{appearance:none;-webkit-appearance:none;background:var(--p
 .rules h3{font-size:16px}.rules p{margin-top:9px}
 .reset-game{min-height:48px;width:100%}
 @media(max-width:440px){
- .selectors,.actions,.outcomes{gap:7px}
+ .actions,.outcomes{gap:7px}
  select,.theme-trigger{font-size:13px;padding:0 24px 0 9px}.select-wrap:after{right:11px}
  .timer-detail{display:none}.timerbar{gap:6px}.timer-copy{font-size:11px}
  .card{padding:19px 20px}.tag,.recipient{font-size:10px}.card-bottom{font-size:11px}
@@ -378,7 +388,12 @@ select,.theme-trigger{appearance:none;-webkit-appearance:none;background:var(--p
  <rect x="5" y="7" width="28" height="35" rx="6" transform="rotate(-14 19 24)" fill="#bea2ff"/>
  <g transform="rotate(10 29 24)"><rect x="15" y="5" width="28" height="37" rx="6" fill="#ff9568"/><path d="M24 17v3m10-3v3m-12 5q7 12 14 0" fill="none" stroke-width="3" stroke-linecap="round"/></g>
 </svg><h1>Mime <em>à la carte</em></h1></div><button class="icon-button" id="open-settings" aria-label="Réglages et règles" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="3" fill="#282230"/><circle cx="15" cy="17" r="3" fill="#282230"/></svg></button></header>
-<div class="selectors" id="selectors"><div class="select-wrap"><button id="theme" class="theme-trigger" aria-haspopup="dialog" aria-controls="theme-picker"><span id="theme-label"></span><span id="short-theme" aria-hidden="true"></span></button></div><div class="select-wrap category" id="category-wrap"><label class="sr-only" for="category">Catégorie</label><select id="category"><option value="all">Tout mélanger</option><option value="easy">Classiques</option><option value="scene">Bien imagées</option><option value="crazy">Grivoises</option><option value="naim">Naïm</option></select><span class="short-label" id="short-category" aria-hidden="true"></span></div></div>
+<div class="selectors" id="selectors"><div class="select-wrap">
+ <button id="theme" class="theme-trigger" aria-haspopup="dialog" aria-controls="theme-picker">
+  <span id="theme-label"></span><span id="short-theme" aria-hidden="true"></span>
+  <span id="category-label">Tout mélanger</span>
+ </button>
+</div></div>
 <button class="score-bar" id="score-bar" aria-haspopup="dialog" hidden><span id="match-round"></span><strong id="match-name"></strong><b id="match-score"></b></button>
 <section class="card" id="card" aria-label="Carte de jeu" aria-live="polite" aria-atomic="true">
 <div class="card-top"><span class="tag" id="tag">À toi de jouer</span><span class="special-badge" id="special-badge" hidden>✦ Carte à gage</span></div>
@@ -432,14 +447,59 @@ select,.theme-trigger{appearance:none;-webkit-appearance:none;background:var(--p
  </div>
 </dialog>
 <dialog class="settings" id="theme-picker" aria-labelledby="picker-title">
- <div class="sheet-head"><h2 id="picker-title">Choisis tes thèmes</h2><button class="icon-button" id="cancel-themes" aria-label="Annuler">✕</button></div>
- <div class="theme-list">
-  <label><span aria-hidden="true">💬</span>Expressions absurdes<small id="count-expressions"></small><input type="checkbox" id="pick-expressions"></label>
-  <label><span aria-hidden="true">🎃</span>Halloween<small id="count-halloween"></small><input type="checkbox" id="pick-halloween"></label>
-  <label><span aria-hidden="true">🐧</span>Animaux décalés<small id="count-animals"></small><input type="checkbox" id="pick-animals"></label>
-  <label><span aria-hidden="true">🙃</span>Petites galères<small id="count-daily"></small><input type="checkbox" id="pick-daily"></label>
+ <div class="sheet-head"><h2 id="picker-title">Thèmes et catégories</h2><button class="icon-button" id="cancel-themes" aria-label="Annuler">✕</button></div>
+ <div class="theme-list" id="theme-list">
+  <section>
+   <div class="theme-row">
+    <label><input type="checkbox" id="pick-expressions" aria-label="Tout le thème Expressions absurdes"></label>
+    <button id="expand-expressions" aria-expanded="false" aria-controls="cats-expressions"><span aria-hidden="true">💬</span>Expressions absurdes<small id="count-expressions"></small></button>
+   </div>
+   <div class="categories" id="cats-expressions" role="group" aria-label="Expressions absurdes" hidden>
+    <label><input type="checkbox" id="cat-expressions-easy">Classiques<small id="count-expressions-easy"></small></label>
+    <label><input type="checkbox" id="cat-expressions-scene">Bien imagées<small id="count-expressions-scene"></small></label>
+    <label><input type="checkbox" id="cat-expressions-crazy">Grivoises<small id="count-expressions-crazy"></small></label>
+    <label><input type="checkbox" id="cat-expressions-naim">Naïm<small id="count-expressions-naim"></small></label>
+   </div>
+  </section>
+  <section>
+   <div class="theme-row">
+    <label><input type="checkbox" id="pick-halloween" aria-label="Tout le thème Halloween"></label>
+    <button id="expand-halloween" aria-expanded="false" aria-controls="cats-halloween"><span aria-hidden="true">🎃</span>Halloween<small id="count-halloween"></small></button>
+   </div>
+   <div class="categories" id="cats-halloween" role="group" aria-label="Halloween" hidden>
+    <label><input type="checkbox" id="cat-halloween-easy">Facile<small id="count-halloween-easy"></small></label>
+    <label><input type="checkbox" id="cat-halloween-scene">Scènes<small id="count-halloween-scene"></small></label>
+    <label><input type="checkbox" id="cat-halloween-crazy">Délire<small id="count-halloween-crazy"></small></label>
+   </div>
+  </section>
+  <section>
+   <div class="theme-row">
+    <label><input type="checkbox" id="pick-animals" aria-label="Tout le thème Animaux décalés"></label>
+    <button id="expand-animals" aria-expanded="false" aria-controls="cats-animals"><span aria-hidden="true">🐧</span>Animaux décalés<small id="count-animals"></small></button>
+   </div>
+   <div class="categories" id="cats-animals" role="group" aria-label="Animaux décalés" hidden>
+    <label><input type="checkbox" id="cat-animals-easy">À la maison<small id="count-animals-easy"></small></label>
+    <label><input type="checkbox" id="cat-animals-scene">En vadrouille<small id="count-animals-scene"></small></label>
+    <label><input type="checkbox" id="cat-animals-crazy">En spectacle<small id="count-animals-crazy"></small></label>
+   </div>
+  </section>
+  <section>
+   <div class="theme-row">
+    <label><input type="checkbox" id="pick-daily" aria-label="Tout le thème Petites galères"></label>
+    <button id="expand-daily" aria-expanded="false" aria-controls="cats-daily"><span aria-hidden="true">🙃</span>Petites galères<small id="count-daily"></small></button>
+   </div>
+   <div class="categories" id="cats-daily" role="group" aria-label="Petites galères" hidden>
+    <label><input type="checkbox" id="cat-daily-easy">Chez soi<small id="count-daily-easy"></small></label>
+    <label><input type="checkbox" id="cat-daily-scene">Dehors<small id="count-daily-scene"></small></label>
+    <label><input type="checkbox" id="cat-daily-crazy">La honte<small id="count-daily-crazy"></small></label>
+   </div>
+  </section>
  </div>
- <div class="picker-footer"><p id="picker-info" role="status"></p><button id="apply-themes">Valider</button></div>
+ <div class="picker-footer">
+  <div class="mix-row"><button id="mix-all" aria-describedby="mix-help">Tout mélanger</button><span id="mix-help">Toutes les catégories des thèmes cochés</span></div>
+  <p id="picker-info" role="status"></p>
+  <button id="apply-themes">Valider</button>
+ </div>
 </dialog>
 <dialog class="settings" id="settings" aria-labelledby="settings-title"><div class="sheet-head"><h2 id="settings-title">Le jeu, à votre façon</h2><button class="icon-button" id="close-settings" aria-label="Fermer les réglages">✕</button></div><div class="sheet-body">
 <button id="settings-team" class="team-launch" aria-haspopup="dialog">Jouer en équipes</button>
@@ -462,7 +522,7 @@ select,.theme-trigger{appearance:none;-webkit-appearance:none;background:var(--p
   </details>
  </div>
 </div>
-<div class="rules"><h3>✦ Comment ça marche ?</h3><p><strong>Naïm</strong> mélange deux expressions. Mime la phrase en gros. Les deux lignes en dessous t’aident à comprendre le mélange.</p><p>Tire une carte, lis-la pour toi et cache-la avant de montrer l’écran. Démarrer le chrono la cache aussi. Après « Suivante », passe le téléphone. Le prochain joueur touche « Voir ma carte ».</p><p>En mode classique, une étoile annonce les cartes à gage. En mode surprise, rien ne les distingue avant le résultat. « Passer » saute le tour sans gage.</p><p><strong>✓ Trouvé → celui qui mime a un gage.</strong><br><strong>✕ Pas trouvé → les autres joueurs ont un gage.</strong></p><p>Ces règles s’appliquent aux cartes à gage uniquement. À zéro au chrono, vous confirmez vous-mêmes si le mime a été trouvé à temps.</p><p>Vous pouvez passer un mime ou un gage. Changer de filtre conserve les cartes déjà jouées. Quand une sélection est épuisée, elle est remélangée au prochain tirage.</p></div>
+<div class="rules"><h3>✦ Comment ça marche ?</h3><p>Coche un thème entier ou touche son nom pour choisir ses catégories. « Tout mélanger » réactive toutes les catégories des thèmes cochés.</p><p><strong>Naïm</strong> mélange deux expressions. Mime la phrase en gros. Les deux lignes en dessous t’aident à comprendre le mélange.</p><p>Tire une carte, lis-la pour toi et cache-la avant de montrer l’écran. Démarrer le chrono la cache aussi. Après « Suivante », passe le téléphone. Le prochain joueur touche « Voir ma carte ».</p><p>En mode classique, une étoile annonce les cartes à gage. En mode surprise, rien ne les distingue avant le résultat. « Passer » saute le tour sans gage.</p><p><strong>✓ Trouvé → celui qui mime a un gage.</strong><br><strong>✕ Pas trouvé → les autres joueurs ont un gage.</strong></p><p>Ces règles s’appliquent aux cartes à gage uniquement. À zéro au chrono, vous confirmez vous-mêmes si le mime a été trouvé à temps.</p><p>Vous pouvez passer un mime ou un gage. Changer de filtre conserve les cartes déjà jouées. Quand une sélection est épuisée, elle est remélangée au prochain tirage.</p></div>
 <p class="theme-note" id="storage-note">Les réglages restent sur cet appareil. Une nouvelle partie remet tous les tirages à zéro.</p>
 <button class="reset-game" id="reset">↻ Nouvelle partie</button>
 </div></dialog>
@@ -1148,7 +1208,10 @@ const $ = id => document.getElementById(id);
 const preferencesKey = 'mimes.preferences.v1';
 const themeKeys=Object.keys(themes);
 const themeIcons={expressions:'💬',halloween:'🎃',animals:'🐧',daily:'🙃'};
-let selectedThemes=['expressions'], level='all', kidsOnly=false;
+const levelsOf=key=>Object.keys(themes[key].groups);
+const categoryBox=(key,id)=>$('cat-'+key+'-'+id);
+let choices={expressions:levelsOf('expressions')}, kidsOnly=false;
+let selectedThemes=[], deck=[];
 let current=null, hidden=false, handoff=false;
 let surpriseTurn=false, isSpecial=false, outcome=null, currentDare=null, dareBag=[], untilSpecial=nextSpecial();
 let remainingMs=0, deadline=0, interval=null, timerState='ready';
@@ -1415,8 +1478,15 @@ function restorePreferences(){
  // Les versions précédentes mémorisaient un seul thème.
  const saved=Array.isArray(prefs.themes)?prefs.themes:[prefs.theme];
  const known=themeKeys.filter(key=>saved.includes(key));
- if(known.length)selectedThemes=known;
- level = valid('category',prefs.level) ? prefs.level : 'all';
+ if(known.length){
+  choices={};
+  for(const key of known){
+   const savedLevels=prefs.categories?.[key];
+   const ids=Array.isArray(savedLevels)?savedLevels:known.length===1?[prefs.level]:[];
+   const validIds=levelsOf(key).filter(id=>ids.includes(id));
+   choices[key]=validIds.length?validIds:levelsOf(key);
+  }
+ }
  kidsOnly = prefs.kidsOnly === true;
  $('kids-only').checked = kidsOnly;
  $('awake').checked = prefs.awake === true;
@@ -1430,7 +1500,7 @@ function savePreferences(){
  try {
   localStorage.setItem(preferencesKey, JSON.stringify({
    awake:$('awake').checked, buzz:$('buzz').checked,
-   themes:selectedThemes, level, kidsOnly, specials:$('specials').checked, surprise:$('surprise').checked, duration:$('duration').value
+   themes:Object.keys(choices), categories:choices, kidsOnly, specials:$('specials').checked, surprise:$('surprise').checked, duration:$('duration').value
   }));
  } catch { storageWarning(); }
 }
@@ -1438,10 +1508,28 @@ function savePreferences(){
 function needsResult(){return Boolean(current && !outcome && (match || surpriseTurn || isSpecial));}
 function nextSpecial(){return 4+Math.floor(Math.random()*3);}
 function shuffle(list){const out=[...list];for(let i=out.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[out[i],out[j]]=[out[j],out[i]];}return out;}
-function themePool(keys=selectedThemes){
- return cards.filter(c=>keys.includes(c.theme)&&(!kidsOnly||c.kidFriendly));
+function eligible(key,id){
+ return themes[key].groups[id].cards.filter(c=>!kidsOnly||c.kidFriendly).length;
 }
-function pool(){return themePool().filter(c=>level==='all'||c.level===level);}
+function availableLevels(key){
+ return levelsOf(key).filter(id=>eligible(key,id)>0);
+}
+// Conserve les préférences adultes tant que le joueur ne modifie pas sa sélection.
+function activeChoices(){
+ const active={};
+ for(const [key,ids] of Object.entries(choices)){
+  const valid=ids.filter(id=>eligible(key,id)>0);
+  if(valid.length)active[key]=valid;
+ }
+ if(!Object.keys(active).length){
+  for(const key of Object.keys(choices))active[key]=availableLevels(key);
+ }
+ return active;
+}
+function cardsFor(groups){
+ return cards.filter(c=>groups[c.theme]?.includes(c.level)&&(!kidsOnly||c.kidFriendly));
+}
+function pool(){return deck;}
 function nextCard(){
  const eligible = pool();
  let available = eligible.filter(card => !played.has(card.id));
@@ -1527,6 +1615,7 @@ function render(){
  $('control-note').hidden=welcome;
  const mixed=selectedThemes.length>1;
  const theme=current?.theme || (mixed?'mix':selectedThemes[0]);
+ const level=mixed?null:singleLevel;
  $('card').setAttribute('data-theme',hidden?'secret':theme);
  $('card').classList.toggle('welcome',welcome);
  $('card').classList.toggle('secret',hidden);
@@ -1639,83 +1728,134 @@ function resetGame(){
  untilSpecial=nextSpecial();
  prepareTurn();
 }
+let singleLevel=null;
+function allSelected(groups){
+ return Object.entries(groups).every(([key,ids])=>ids.length===availableLevels(key).length);
+}
+function adultCount(selection){
+ return selection.filter(c=>c.theme==='expressions'&&c.level==='crazy').length;
+}
 function updateTheme(){
+ const active=activeChoices();
+ selectedThemes=Object.keys(active);
+ deck=cardsFor(active);
  const mixed=selectedThemes.length>1;
  const theme=selectedThemes[0];
- // Les catégories sont propres à chaque thème (par exemple « Grivoises » et « En spectacle »).
- if(mixed)level='all';
- $('selectors').classList.toggle('mixed',mixed);
- $('category-wrap').hidden=mixed;
- $('category').disabled=mixed;
- const available=themePool();
- if(level!=='all'&&!available.some(c=>c.level===level))level='all';
- const adultCount=available.filter(c=>c.theme==='expressions' && c.level==='crazy').length;
- const detail=adultCount?' dont '+adultCount+' grivoises':'';
- const categoryHint=themes[theme].groups[level]?.hint;
- $('theme-note').textContent=kidsOnly?available.length+' cartes dans la sélection 7 ans. À adapter à l’enfant.':
-  categoryHint?pool().length+' cartes · '+categoryHint:
-  available.length+' cartes'+detail+'. '+(mixed?'Les thèmes cochés sont mélangés.':themes[theme].hint);
- const labels={all:'Tout mélanger',...Object.fromEntries(Object.entries(themes[theme].groups).map(([key,value])=>[key,value.label]))};
- for(const option of $('category').options){
-  const count=option.value==='all'?available.length:available.filter(c=>c.level===option.value).length;
-  option.hidden=!Object.hasOwn(labels,option.value);
-  option.textContent=labels[option.value] || '';
-  option.disabled=count===0;
- }
- $('category').value=level;
+ singleLevel=!mixed&&active[theme].length===1?active[theme][0]:null;
+ const group=themes[theme].groups[singleLevel];
+ const count=Object.values(active).flat().length;
+ const summary=allSelected(active)?'Tout mélanger':group?.label || count+' catégories';
  const names=selectedThemes.map(key=>themes[key].label);
  const icons=selectedThemes.map(key=>themeIcons[key]).join(' ');
- $('theme').setAttribute('aria-label','Thèmes · '+names.join(', '));
+ const shortName={expressions:'Expressions',animals:'Animaux',daily:'Galères',halloween:'Halloween'}[theme];
+ $('theme').setAttribute('aria-label','Thèmes et catégories · '+names.join(', ')+' · '+summary);
  $('theme-label').textContent=icons+'  '+(mixed?names.length+' thèmes':names[0]);
- $('short-theme').textContent=mixed?names.length+' thèmes':{expressions:'Expressions',animals:'Animaux',daily:'Galères',halloween:'Halloween'}[theme];
- const shortLabels={all:'Mélange',Classiques:'Classiques','Bien imagées':'Imagées','À la maison':'Maison','En vadrouille':'En balade','En spectacle':'Spectacle'};
- $('short-category').textContent=level==='all'?shortLabels.all:shortLabels[labels[level]]||labels[level];
+ $('short-theme').textContent=mixed?names.length+' thèmes':themeIcons[theme]+' '+shortName;
+ $('category-label').textContent=summary;
+ const adults=adultCount(deck);
+ const detail=adults?' dont '+adults+' grivoises':'';
+ $('theme-note').textContent=kidsOnly?deck.length+' cartes dans la sélection 7 ans. À adapter à l’enfant.':
+  deck.length+' cartes'+detail+' · '+(group?.hint || (mixed?names.join(', '):themes[theme].hint));
 }
 function changeSelection(){
  updateTheme();
  savePreferences();
  prepareTurn();
 }
-function checkedThemes(){
- return themeKeys.filter(key=>$('pick-'+key).checked);
+// Les cases de la fenêtre servent de brouillon jusqu’à la validation.
+function checkedLevels(key){
+ return levelsOf(key).filter(id=>{
+  const box=categoryBox(key,id);
+  return box.checked&&!box.disabled;
+ });
 }
-function sameThemes(keys){
- return keys.length===selectedThemes.length && keys.every((key,i)=>key===selectedThemes[i]);
+function draftChoices(){
+ const draft={};
+ for(const key of themeKeys){
+  const ids=checkedLevels(key);
+  if(ids.length)draft[key]=ids;
+ }
+ return draft;
 }
 function previewThemes(){
- const keys=checkedThemes();
- const selection=sameThemes(keys)?pool():themePool(keys);
- const adultCount=selection.filter(c=>c.theme==='expressions' && c.level==='crazy').length;
- const detail=kidsOnly?' · Filtre 7 ans':adultCount?' · '+adultCount+' grivoises':'';
- $('picker-info').textContent=!keys.length?'Coche au moins un thème.':
-  (keys.length>1?'Toutes les catégories':sameThemes(keys)&&level!=='all'?themes[keys[0]].groups[level].label:'Un seul thème')+detail;
- $('apply-themes').disabled=!selection.length;
- $('apply-themes').textContent=selection.length?'Valider · '+selection.length+' cartes':'Valider';
+ const draft=draftChoices();
+ for(const key of themeKeys){
+  const parent=$('pick-'+key);
+  const available=availableLevels(key);
+  const ids=draft[key]||[];
+  parent.checked=ids.length===available.length&&ids.length>0;
+  parent.indeterminate=ids.length>0&&!parent.checked;
+  const total=list=>list.reduce((sum,id)=>sum+eligible(key,id),0);
+  $('count-'+key).textContent=(parent.indeterminate?total(ids)+'/':'')+total(available);
+ }
+ const selection=cardsFor(draft);
+ const adults=adultCount(selection);
+ const count=Object.values(draft).flat().length;
+ const info=count===1?'1 catégorie':count+' catégories';
+ $('picker-info').textContent=!count?'Coche au moins une catégorie.':
+  info+(kidsOnly?' · Filtre 7 ans':adults?' · '+adults+' grivoises':'');
+ $('mix-all').disabled=!count;
+ $('mix-all').setAttribute('aria-pressed',String(count>0&&allSelected(draft)));
+ $('apply-themes').disabled=!count;
+ $('apply-themes').textContent=count?'Valider · '+selection.length+' cartes':'Valider';
+}
+function expandTheme(key,open){
+ $('cats-'+key).hidden=!open;
+ $('expand-'+key).setAttribute('aria-expanded',String(open));
+}
+function checkTheme(key,checked){
+ for(const id of levelsOf(key)){
+  const box=categoryBox(key,id);
+  box.checked=checked&&!box.disabled;
+ }
 }
 $('theme').addEventListener('click',()=>{
  if(current)hidden=true;
  pauseTimer();
  render();
+ const active=activeChoices();
  for(const key of themeKeys){
-  $('pick-'+key).checked=selectedThemes.includes(key);
-  $('count-'+key).textContent=themePool([key]).length;
+  for(const id of levelsOf(key)){
+   const box=categoryBox(key,id);
+   const count=eligible(key,id);
+   box.disabled=!count;
+   box.checked=Boolean(active[key]?.includes(id));
+   $('count-'+key+'-'+id).textContent=count||'Hors filtre 7 ans';
+  }
+  expandTheme(key,false);
  }
  previewThemes();
  $('theme-picker').showModal();
+ $('theme-list').scrollTop=0;
  syncScreen();
 });
-for(const key of themeKeys)$('pick-'+key).addEventListener('change',previewThemes);
+for(const key of themeKeys){
+ $('expand-'+key).addEventListener('click',()=>expandTheme(key,$('cats-'+key).hidden));
+ $('pick-'+key).addEventListener('change',()=>{
+  checkTheme(key,$('pick-'+key).checked);
+  previewThemes();
+ });
+ for(const id of levelsOf(key))categoryBox(key,id).addEventListener('change',previewThemes);
+}
+$('mix-all').addEventListener('click',()=>{
+ for(const key of Object.keys(draftChoices()))checkTheme(key,true);
+ previewThemes();
+});
 $('cancel-themes').addEventListener('click',()=>$('theme-picker').close());
 $('apply-themes').addEventListener('click',()=>{
- const keys=checkedThemes();
- if(!keys.length)return;
+ const draft=draftChoices();
+ if(!Object.keys(draft).length)return;
  $('theme-picker').close();
- if(sameThemes(keys))return;
- selectedThemes=keys;
- level='all';
+ const active=activeChoices();
+ if(JSON.stringify(draft)===JSON.stringify(active))return;
+ for(const [key,ids] of Object.entries(draft)){
+  // Ne modifie pas un thème déjà personnalisé si un autre thème est ajouté.
+  if(ids.join()===active[key]?.join())draft[key]=choices[key];
+  else if(ids.length===availableLevels(key).length)draft[key]=levelsOf(key);
+ }
+ choices=draft;
  changeSelection();
 });
-$('category').addEventListener('change',()=>{level=$('category').value;changeSelection();});
 $('kids-only').addEventListener('change',()=>{kidsOnly=$('kids-only').checked;changeSelection();});
 $('draw').addEventListener('click',()=>{
  if(handoff)return;
