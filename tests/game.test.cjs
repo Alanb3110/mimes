@@ -64,13 +64,31 @@ function choose(ui,...choices){
   ui['apply-themes'].click();
 }
 
-test('Catalogue et 32 sélections, sans doublon ni carte adulte dans le filtre enfant', () => {
+test('Chacune des 13 catégories propose 100 cartes distinctes et un filtre cohérent',()=>{
+  const {read}=game();
+  const cards=read('cards');
+  const groups=read('Object.values(themes).flatMap(theme=>Object.values(theme.groups))');
+  assert.equal(groups.length,13);
+  for(const group of groups){
+    assert.equal(group.cards.length,100,group.label);
+  }
+  const normalized=cards.map(c=>c.text.toLocaleLowerCase('fr').replace(/[^a-zà-ÿœ]/gu,''));
+  assert.equal(new Set(normalized).size,cards.length);
+  for(const card of cards){
+    assert.equal(card.text,card.text.trim());
+    assert.ok(card.text.length>0);
+    if(card.theme==='expressions'&&['crazy','naim'].includes(card.level))assert.ok(!card.kidFriendly);
+    if(card.level==='naim')assert.ok(card.origins.every(o=>o.trim().length>0));
+  }
+});
+
+test('Catalogue et sélections, sans doublon ni carte adulte dans le filtre enfant', () => {
   const {ui, read} = game();
   const cards = read('cards');
-  assert.equal(cards.length, 530);
-  assert.equal(new Set(cards.map(c => c.id)).size, 530);
-  assert.equal(new Set(cards.map(c => c.text)).size, 530);
-  assert.equal(cards.filter(c => c.kidFriendly).length, 235);
+  assert.equal(cards.length, 1300);
+  assert.equal(new Set(cards.map(c => c.id)).size, 1300);
+  assert.equal(new Set(cards.map(c => c.text)).size, 1300);
+  assert.equal(cards.filter(c => c.kidFriendly).length, 605);
   for (const kids of [false, true]) {
     ui['kids-only'].change(kids);
     for (const theme of ['expressions','halloween','animals','daily']) {
@@ -120,7 +138,7 @@ test('Le filtre et les réglages survivent au rechargement, sans révéler de ca
   ui.draw.click();
   ui['kids-only'].change(true);
   assert.equal(ui['category-label'].textContent, 'Tout mélanger');
-  assert.equal(ui.status.textContent, '0 / 50 cartes');
+  assert.equal(ui.status.textContent, '0 / 80 cartes');
   ui.duration.change('30');
   ui.specials.change(false);
   choose(ui,'halloween');
@@ -128,13 +146,13 @@ test('Le filtre et les réglages survivent au rechargement, sans révéler de ca
   const next = game(storage).ui;
   assert.match(next['theme-label'].textContent,/Halloween/);
   assert.equal(next['category-label'].textContent, 'Scènes');
-  assert.equal(next.status.textContent, '0 / 30 cartes');
+  assert.equal(next.status.textContent, '0 / 50 cartes');
   assert.equal(next.clock.textContent, '0:30');
   assert.equal(next.specials.checked, false);
   assert.equal(next['kids-only'].checked, true);
   choose(next,'expressions');
   assert.equal(next['cat-expressions-crazy'].disabled, true);
-  assert.equal(next.status.textContent, '0 / 50 cartes');
+  assert.equal(next.status.textContent, '0 / 80 cartes');
 });
 
 test('Le jeu fonctionne avec un stockage bloqué ou corrompu', () => {
@@ -143,7 +161,7 @@ test('Le jeu fonctionne avec un stockage bloqué ou corrompu', () => {
     const {ui} = game(storage);
     ui['kids-only'].change(true);
     ui.draw.click();
-    assert.equal(ui.status.textContent, '1 / 50 cartes');
+    assert.equal(ui.status.textContent, '1 / 80 cartes');
     assert.match(ui['storage-note'].textContent,/indisponible/);
   }
 });
@@ -162,13 +180,13 @@ test('Changement de filtre, passage du téléphone et nouvelle partie', () => {
   choose(ui,'halloween');
   ui.reveal.click();
   choose(ui,'expressions');
-  assert.equal(ui.status.textContent,'1 / 200 cartes');
+  assert.equal(ui.status.textContent,'1 / 400 cartes');
   only(ui,'easy');
-  assert.equal(ui.status.textContent,'1 / 65 cartes');
+  assert.equal(ui.status.textContent,'1 / 100 cartes');
   ui.reveal.click();
   assert.notEqual(ui.prompt.textContent,first);
   ui.reset.click();
-  assert.equal(ui.status.textContent,'0 / 65 cartes');
+  assert.equal(ui.status.textContent,'0 / 100 cartes');
   assert.equal(ui.controls.hidden,false);
 });
 
@@ -227,7 +245,7 @@ test('Les thèmes proposés et leurs effectifs correspondent aux sélections', (
   assert.equal(read('dares.length'),30);
   assert.equal(read('dares.every(d=>d.solo && d.group)'),true);
   assert.deepEqual(Object.keys(ui).filter(id=>id.startsWith('pick-')).map(id=>id.slice(5)),keys);
-  for (const [key,total,kids] of [['expressions',200,50],['halloween',210,105],['animals',60,40],['daily',60,40]]) {
+  for (const [key,total,kids] of [['expressions',400,80],['halloween',300,165],['animals',300,180],['daily',300,180]]) {
     choose(ui,key);
     assert.equal(read('pool().length'),total);
     ui['kids-only'].change(true);
@@ -352,7 +370,7 @@ test('Les menus compacts restent synchronisés avec les filtres complets',()=>{
 });
 
 test('Tous les mélanges, avec et sans filtre enfant, sans doublon ni thème exclu',()=>{
-  const counts=[200,210,60,60], family=[50,105,40,40];
+  const counts=[400,300,300,300], family=[80,165,180,180];
   for(const kids of [false,true])for(let mask=1;mask<16;mask++){
     const {ui,read}=game();
     const chosen=keys.filter((k,i)=>mask&(1<<i));
@@ -387,14 +405,14 @@ test('Le choix libre est mémorisé et les anciens réglages sont conservés',()
   assert.match(ui['theme-label'].textContent,/Animaux/);
   choose(ui,'expressions','animals','daily');
   const next=game(storage).ui;
-  assert.equal(next.status.textContent,'0 / 130 cartes');
+  assert.equal(next.status.textContent,'0 / 440 cartes');
   assert.equal(next['category-label'].textContent,'Tout mélanger');
   next.theme.click();
   assert.equal(next['pick-halloween'].checked,false);
-  assert.equal(next['apply-themes'].textContent,'Valider · 130 cartes');
+  assert.equal(next['apply-themes'].textContent,'Valider · 440 cartes');
   next['cancel-themes'].click();
   next['kids-only'].change(false);
-  assert.equal(next.status.textContent,'0 / 320 cartes');
+  assert.equal(next.status.textContent,'0 / 1000 cartes');
   choose(next,'daily');
   assert.equal(next['category-label'].textContent,'Tout mélanger');
   assert.equal(next['theme-label'].textContent.includes('Petites galères'),true);
@@ -418,9 +436,9 @@ test('Une sélection vide ou annulée et une validation sans modification prése
   ui['apply-themes'].click();
   assert.equal(read('current.id'),id);
   assert.equal(ui['category-label'].textContent,'Classiques');
-  assert.equal(ui.status.textContent,'1 / 65 cartes');
+  assert.equal(ui.status.textContent,'1 / 100 cartes');
   choose(ui,'expressions','animals');
-  assert.equal(ui.status.textContent,'1 / 260 cartes');
+  assert.equal(ui.status.textContent,'1 / 700 cartes');
   assert.equal(ui.prompt.textContent,'Passe le téléphone');
 });
 
@@ -439,7 +457,7 @@ test('Les options appareil sont facultatives et les thèmes restent enregistrés
   ui.buzz.change(true);
   const next=game(storage,navigator).ui;
   assert.ok(next.awake.checked && next.buzz.checked && next['kids-only'].checked);
-  assert.equal(next.status.textContent,'0 / 130 cartes');
+  assert.equal(next.status.textContent,'0 / 440 cartes');
 });
 
 const flush=()=>new Promise(resolve=>setImmediate(resolve));
@@ -611,7 +629,7 @@ test('Consulter les scores masque le mime, met le chrono en pause et ne consomme
   ui['quit-match'].click();
   ui['confirm-quit'].click();
   assert.equal(read('match'),null);
-  assert.equal(ui.status.textContent,'0 / 130 cartes');
+  assert.equal(ui.status.textContent,'0 / 440 cartes');
 });
 
 test('Les gages surprises respectent les résultats, y compris au dernier tour',()=>{
@@ -640,13 +658,13 @@ test('Naïm contient les deux exemples et masque les deux expressions avec le mi
   const {ui,read}=game(storage);
   only(ui,'naim');
   const deck=read('pool()');
-  assert.equal(deck.length,30);
+  assert.equal(deck.length,100);
   assert.equal(deck[0].text,'Tirer à la courte échelle');
   assert.equal(deck[1].text,'Prendre la vie par les cornes');
   assert.equal(ui['category-label'].textContent,'Naïm');
   assert.equal(game(storage).ui['category-label'].textContent,'Naïm');
   const seen=new Set();
-  for(let turn=0;turn<30;turn++){
+  for(let turn=0;turn<deck.length;turn++){
     (turn===0?ui.draw:ui.reveal).click();
     const card=read('current');
     assert.equal(card.level,'naim');
@@ -662,7 +680,7 @@ test('Naïm contient les deux exemples et masque les deux expressions avec le mi
     }
     ui.draw.click();
   }
-  assert.equal(seen.size,30);
+  assert.equal(seen.size,100);
   ui['kids-only'].change(true);
   assert.equal(ui['category-label'].textContent,'Tout mélanger');
   assert.equal(read("pool().some(c=>c.origins)"),false);
@@ -697,9 +715,9 @@ test('Ajouter un thème conserve Naïm. Le mélange rétablit uniquement les th�
   only(ui,'naim');
   ui.theme.click();
   ui['pick-animals'].change(true);
-  assert.equal(ui['apply-themes'].textContent,'Valider · 90 cartes');
+  assert.equal(ui['apply-themes'].textContent,'Valider · 400 cartes');
   ui['apply-themes'].click();
-  assert.equal(read('pool().length'),90);
+  assert.equal(read('pool().length'),400);
   ui.theme.click();
   ui['expand-animals'].click();
   assert.equal(ui['cats-animals'].hidden,false);
@@ -707,16 +725,16 @@ test('Ajouter un thème conserve Naïm. Le mélange rétablit uniquement les th�
   ui['cat-animals-easy'].change(false);
   ui['cat-animals-crazy'].change(false);
   assert.equal(ui['pick-animals'].indeterminate,true);
-  assert.equal(ui['count-animals'].textContent,'20/60');
+  assert.equal(ui['count-animals'].textContent,'100/300');
   ui['apply-themes'].click();
   const next=game(storage);
   assert.equal(next.ui['category-label'].textContent,'2 catégories');
-  assert.equal(next.read('pool().length'),50);
+  assert.equal(next.read('pool().length'),200);
   assert.ok(next.read("pool().every(c=>c.theme==='expressions'&&c.level==='naim'||c.theme==='animals'&&c.level==='scene')"));
   next.ui.theme.click();
   next.ui['mix-all'].click();
-  assert.equal(next.ui['apply-themes'].textContent,'Valider · 260 cartes');
-  assert.match(next.ui['picker-info'].textContent,/25 grivoises/);
+  assert.equal(next.ui['apply-themes'].textContent,'Valider · 700 cartes');
+  assert.match(next.ui['picker-info'].textContent,/100 grivoises/);
   next.ui['apply-themes'].click();
   assert.equal(next.ui['category-label'].textContent,'Tout mélanger');
   assert.ok(next.read("pool().every(c=>['expressions','animals'].includes(c.theme))"));
@@ -729,13 +747,13 @@ test('Le mélange tient compte du filtre 7 ans et ne réactive pas les thèmes d
   ui.theme.click();
   ui['cat-expressions-scene'].change(false);
   ui['cat-daily-crazy'].change(false);
-  assert.equal(ui['apply-themes'].textContent,'Valider · 60 cartes');
+  assert.equal(ui['apply-themes'].textContent,'Valider · 180 cartes');
   ui['mix-all'].click();
   assert.equal(ui['cat-expressions-naim'].checked,false);
   assert.equal(ui['cat-expressions-crazy'].checked,false);
   assert.equal(ui['cat-daily-crazy'].checked,true);
   ui['apply-themes'].click();
-  assert.equal(read('pool().length'),90);
+  assert.equal(read('pool().length'),260);
   assert.ok(read('pool().every(c=>c.kidFriendly)'));
 });
 
@@ -746,8 +764,8 @@ test('Une catégorie sans carte enfant ne fait pas entrer les autres catégories
   ui['cat-animals-easy'].change(true);
   ui['apply-themes'].click();
   ui['kids-only'].change(true);
-  assert.equal(read('pool().length'),15);
+  assert.equal(read('pool().length'),65);
   assert.ok(read("pool().every(c=>c.theme==='animals'&&c.kidFriendly)"));
   ui['kids-only'].change(false);
-  assert.equal(read('pool().length'),50);
+  assert.equal(read('pool().length'),200);
 });

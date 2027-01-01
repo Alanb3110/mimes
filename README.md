@@ -4,25 +4,27 @@
 
 Ouvre `index.html` dans un navigateur. Tire une carte, puis cache-la pour faire deviner le mime. Le chrono facultatif masque aussi la carte. Touche **Suivante** et passe le téléphone. Le prochain joueur touche **Voir ma carte**.
 
-Ouvre **Thèmes et catégories** en haut de l’écran. Coche un thème entier ou touche son nom pour déplier ses catégories. Tu peux par exemple mélanger **Naïm** et **En vadrouille** pour jouer avec 50 cartes. La case d’un thème partiellement sélectionné affiche un tiret.
+Ouvre **Thèmes et catégories** en haut de l’écran. Coche un thème entier ou touche son nom pour déplier ses catégories. Tu peux par exemple mélanger **Naïm** et **En vadrouille** pour jouer avec 200 cartes. La case d’un thème partiellement sélectionné affiche un tiret.
 
 **Tout mélanger** réactive toutes les catégories des thèmes cochés. Les thèmes laissés de côté restent exclus. Le bouton **Valider** affiche le nombre de cartes disponibles avec le filtre actuel. Fermer la fenêtre sans valider annule les changements.
 
 Le filtre 7 ans écarte les catégories sans carte adaptée. Si la sélection ne contient aucune carte compatible, le jeu propose les cartes adaptées des mêmes thèmes. Désactiver le filtre rétablit la sélection initiale si elle n’a pas été modifiée.
 
-Pour jouer uniquement avec **Naïm**, désactive le filtre 7 ans, décoche les thèmes sélectionnés, ouvre **Expressions absurdes** et coche **Naïm**. Les 30 cartes associent chacune deux expressions. Fais deviner la phrase en gros, par exemple « Tirer à la courte échelle ». Les deux expressions d’origine sont visibles en dessous jusqu’à ce que tu caches la carte.
+Pour jouer uniquement avec **Naïm**, désactive le filtre 7 ans, décoche les thèmes sélectionnés, ouvre **Expressions absurdes** et coche **Naïm**. Les 100 cartes associent chacune deux expressions. Fais deviner la phrase en gros, par exemple « Tirer à la courte échelle ». Les deux expressions d’origine sont visibles en dessous jusqu’à ce que tu caches la carte.
 
 Sur une carte spéciale, **Trouvé** donne un gage au mime et **Pas trouvé** donne un gage au groupe. Cacher le gage masque aussi la réponse.
 
 Les cartes à gage arrivent tous les 4 à 6 tirages. Par défaut, une étoile les signale. Dans les réglages, active **Gages surprises** pour découvrir après chaque résultat s’il y a un gage. Le changement s’applique au prochain tirage. **Passer** saute le tour sans attribuer de gage.
 
+Les 13 catégories comptent chacune 100 cartes. En cochant les trois thèmes hors Halloween, tu peux jouer avec 1 000 cartes, dont 440 dans la sélection 7 ans.
+
 | Thème | Cartes | Sélection 7 ans |
 | --- | ---: | ---: |
-| Expressions absurdes | 200 | 50 |
-| Halloween | 210 | 105 |
-| Animaux décalés | 60 | 40 |
-| Petites galères | 60 | 40 |
-| **Total** | **530** | **235** |
+| Expressions absurdes | 400 | 80 |
+| Halloween | 300 | 165 |
+| Animaux décalés | 300 | 180 |
+| Petites galères | 300 | 180 |
+| **Total** | **1 300** | **605** |
 
 Les réglages sont conservés dans le navigateur si le stockage local est disponible. La sélection 7 ans est indicative. Vérifie le filtre avant une partie en famille. Les tirages restent en mémoire pendant la partie, même en changeant de filtre. Le bouton **Nouvelle partie** ou un rechargement efface cet historique.
 
@@ -72,3 +74,4 @@ Pour une nouvelle version, actualiser la version du cache et de l’URL de préc
 - [x] V2.0 — Équipes, manches, scores et classement facultatifs.
 - [x] V2.1 — Naïm, 30 mélanges de deux expressions.
 - [x] V2.2 — Choix des catégories par thème et mélange des thèmes cochés.
+- [x] V2.3 — 770 nouveaux mimes pour atteindre 100 cartes dans chacune des 13 catégories.
